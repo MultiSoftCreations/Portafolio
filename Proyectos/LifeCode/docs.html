@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentación | LifeCode</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="lesson-page">
+    <header class="lesson-header">
+      <a href="index.html" class="back-btn" aria-label="Volver">←</a>
+      <div>
+        <div style="font-size:0.8rem;color:var(--text-muted)">LifeCode v0.2.0</div>
+        <strong style="font-size:0.95rem">Documentación</strong>
+      </div>
+    </header>
+
+    <main class="lesson-content docs-content">
+      <p class="lesson-label">Documentación</p>
+      <h1>Cómo funciona LifeCode</h1>
+
+      <h2>¿Qué es?</h2>
+      <p>
+        LifeCode es un RPG educativo en el navegador. Aprendes Python (sintaxis)
+        construyendo tu personaje y, más adelante, las reglas de tu mundo.
+      </p>
+
+      <h2>Acceso anticipado</h2>
+      <p>
+        Mientras está en desarrollo, el acceso está limitado con un código.
+        El código actual es: <code>LIFECODE</code>
+      </p>
+      <p>
+        Esto no es seguridad real (todo corre en tu navegador). Solo evita
+        visitas casuales mientras el producto no está listo para el público.
+      </p>
+
+      <h2>Progreso y guardado</h2>
+      <ul>
+        <li>El progreso de lecciones se guarda en <strong>localStorage</strong> de este navegador/dispositivo.</li>
+        <li>El código de cada lección también se guarda localmente.</li>
+        <li>No hay cuenta ni base de datos todavía (previsto para la 1.0.0).</li>
+        <li>Si borras datos del sitio o cambias de dispositivo, el progreso no se transfiere.</li>
+      </ul>
+
+      <h2>Ruta de las 10 lecciones</h2>
+      <ul>
+        <li><strong>1. Variables</strong> — Crear el personaje (nombre, edad, aspecto…)</li>
+        <li><strong>2. print()</strong> — Hacer que hable</li>
+        <li><strong>3. input()</strong> — Preguntar al jugador</li>
+        <li><strong>4. if / else</strong> — Decisiones simples</li>
+        <li><strong>5. elif</strong> — Varias opciones</li>
+        <li><strong>6. Actualizar variables</strong> — Energía, dinero, cambios de estado</li>
+        <li><strong>7. Listas</strong> — Inventario</li>
+        <li><strong>8. Diccionarios</strong> — Perfiles y otras personas</li>
+        <li><strong>9. Bucles</strong> — Rutinas del día</li>
+        <li><strong>10. Funciones</strong> — Acciones reutilizables</li>
+      </ul>
+      <p>
+        Cada lección se desbloquea al completar la anterior. En la práctica
+        puedes marcar la lección como completada cuando cumplas el objetivo.
+      </p>
+
+      <h2>Editor</h2>
+      <ul>
+        <li><strong>Escritorio:</strong> editor a la izquierda, resultado a la derecha.</li>
+        <li><strong>Móvil:</strong> resultado arriba, editor abajo.</li>
+        <li>Atajo: <code>Ctrl + Enter</code> (o Cmd + Enter) para ejecutar.</li>
+        <li>El botón <strong>¿Necesitas ayuda?</strong> muestra ejemplos y valores válidos.</li>
+      </ul>
+
+      <h2>Personaje (lección 1)</h2>
+      <p>Valores aceptados en la versión actual:</p>
+      <ul>
+        <li><strong>género:</strong> hombre, mujer, otro</li>
+        <li><strong>piel:</strong> clara, media, oscura</li>
+        <li><strong>pelo:</strong> negro, castaño, rubio, pelirrojo, blanco, azul, rosa, verde</li>
+        <li><strong>peinado:</strong> corto, largo, recogido, rapado, rizado</li>
+      </ul>
+
+      <h2>Limitaciones actuales (0.2.0)</h2>
+      <ul>
+        <li>El “Python” del editor es una simulación ligera (no ejecuta Python real todavía).</li>
+        <li><code>input()</code> no abre un cuadro real; se usa para aprender la sintaxis.</li>
+        <li>No hay mapa, modo automático ni otros personajes jugables aún.</li>
+        <li>No hay sincronización en la nube.</li>
+      </ul>
+
+      <h2>Próximos pasos (visión)</h2>
+      <ul>
+        <li>Integrar ejecución real con Pyodide</li>
+        <li>Más profundidad en el mundo 2D</li>
+        <li>Modo automático vs control manual</li>
+        <li>Cuenta y guardado en la nube (1.0.0)</li>
+      </ul>
+
+      <div class="lesson-actions">
+        <a href="lecciones.html" class="btn btn-primary">Ir a las lecciones</a>
+        <a href="index.html" class="btn btn-secondary">Inicio</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

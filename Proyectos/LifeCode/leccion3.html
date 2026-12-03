@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lección 3 — input() | LifeCode</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="lesson-page">
+    <header class="lesson-header">
+      <a href="lecciones.html" class="back-btn" aria-label="Volver">←</a>
+      <div>
+        <div style="font-size:0.8rem;color:var(--text-muted)">LifeCode · Lección 3</div>
+        <strong style="font-size:0.95rem">input()</strong>
+      </div>
+    </header>
+
+    <main class="lesson-content">
+      <p class="lesson-label">Lección 3</p>
+      <h1>input(): escuchar al jugador</h1>
+      
+      <p>
+        Hasta ahora tu personaje solo habla. Con <code>input()</code> puede
+        <strong>preguntar</strong> y guardar la respuesta del jugador.
+      </p>
+      <h2>Cómo se escribe</h2>
+      <div class="code-block">
+        nombre_amigo = input(<span class="string">"¿Cómo te llamas?"</span>)<br>
+        print(<span class="string">"Encantado de conocerte"</span>)
+      </div>
+      <p>
+        <code>input()</code> muestra una pregunta y espera una respuesta.
+        Esa respuesta se guarda en una variable.
+      </p>
+      <h2>Tu misión</h2>
+      <p>
+        Haz que tu personaje pregunte algo al jugador (por ejemplo su nombre o cómo está)
+        y luego responda usando <code>print()</code>.
+      </p>
+    
+      <div class="lesson-actions">
+        <a href="crear.html?l=3" class="btn btn-primary" id="btn-practice">Practicar input() →</a>
+        <a href="lecciones.html" class="btn btn-secondary">Ver todas las lecciones</a>
+      </div>
+    </main>
+  </div>
+  <script src="js/access.js"></script>
+  <script src="js/lessons.js"></script>
+  <script>
+    if (!hasAccess()) location.href = 'index.html';
+    if (!isLessonUnlocked(3)) location.href = 'lecciones.html';
+  </script>
+</body>
+</html>

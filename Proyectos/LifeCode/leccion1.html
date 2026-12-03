@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lección 1 — Variables | LifeCode</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="lesson-page">
+    <header class="lesson-header">
+      <a href="lecciones.html" class="back-btn" aria-label="Volver">←</a>
+      <div>
+        <div style="font-size:0.8rem;color:var(--text-muted)">LifeCode · Lección 1</div>
+        <strong style="font-size:0.95rem">Variables</strong>
+      </div>
+    </header>
+
+    <main class="lesson-content">
+      <p class="lesson-label">Lección 1</p>
+      <h1>Variables: los datos de tu personaje</h1>
+      
+      <p>
+        En programación, una <strong>variable</strong> es como una caja con un nombre donde guardas información.
+        Esa información puede ser un nombre, un número, un color… lo que necesites.
+      </p>
+      <p>
+        En LifeCode vas a usar variables para definir cómo se ve y quién es tu personaje.
+        Tú escribes el código. Nosotros nos encargamos de dibujarlo.
+      </p>
+      <h2>¿Cómo se escribe una variable?</h2>
+      <p>En Python se escribe así:</p>
+      <div class="code-block">
+        <span class="comment"># Esto es un comentario (no afecta el código)</span><br>
+        nombre = <span class="string">"Alex"</span><br>
+        edad = <span class="number">17</span>
+      </div>
+      <p>
+        A la izquierda va el <strong>nombre</strong> de la variable.<br>
+        Después el signo <code>=</code>.<br>
+        A la derecha va el <strong>valor</strong> que quieres guardar.
+      </p>
+      <h2>Lo que vas a crear ahora</h2>
+      <p>Tu primera misión es crear tu personaje base usando estas variables:</p>
+      <div class="code-block">
+        nombre = <span class="string">""</span><br>
+        edad = <span class="number">0</span><br>
+        cumpleaños = <span class="string">""</span><br>
+        género = <span class="string">""</span><br>
+        pelo = <span class="string">""</span><br>
+        piel = <span class="string">""</span><br>
+        peinado = <span class="string">""</span>
+      </div>
+      <p>
+        Cuando termines esta lección entrarás al editor. Ahí podrás cambiar esos valores
+        y ver cómo tu personaje se forma en tiempo real.
+      </p>
+    
+      <div class="lesson-actions">
+        <a href="crear.html?l=1" class="btn btn-primary" id="btn-practice">Crear mi personaje →</a>
+        <a href="lecciones.html" class="btn btn-secondary">Ver todas las lecciones</a>
+      </div>
+    </main>
+  </div>
+  <script src="js/access.js"></script>
+  <script src="js/lessons.js"></script>
+  <script>
+    if (!hasAccess()) location.href = 'index.html';
+    if (!isLessonUnlocked(1)) location.href = 'lecciones.html';
+  </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lección 2 — print() | LifeCode</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="lesson-page">
+    <header class="lesson-header">
+      <a href="lecciones.html" class="back-btn" aria-label="Volver">←</a>
+      <div>
+        <div style="font-size:0.8rem;color:var(--text-muted)">LifeCode · Lección 2</div>
+        <strong style="font-size:0.95rem">print()</strong>
+      </div>
+    </header>
+
+    <main class="lesson-content">
+      <p class="lesson-label">Lección 2</p>
+      <h1>print(): hacer que tu personaje hable</h1>
+      
+      <p>
+        Ya tienes un personaje. Ahora vamos a hacer que <strong>diga cosas</strong>.
+      </p>
+      <p>
+        En Python, <code>print()</code> muestra un mensaje en pantalla.
+        En LifeCode lo usamos para que tu personaje hable o piense en voz alta.
+      </p>
+      <h2>Cómo se escribe</h2>
+      <div class="code-block">
+        print(<span class="string">"Hola, me llamo Alex"</span>)<br>
+        print(<span class="string">"Estoy aprendiendo a programar"</span>)
+      </div>
+      <p>
+        Todo lo que pongas entre comillas dentro de <code>print()</code> se mostrará
+        como diálogo de tu personaje.
+      </p>
+      <h2>Tu misión</h2>
+      <p>
+        Escribe al menos dos <code>print()</code> con frases que diría tu personaje.
+        Puedes usar su nombre si ya lo definiste en la lección anterior.
+      </p>
+    
+      <div class="lesson-actions">
+        <a href="crear.html?l=2" class="btn btn-primary" id="btn-practice">Practicar print() →</a>
+        <a href="lecciones.html" class="btn btn-secondary">Ver todas las lecciones</a>
+      </div>
+    </main>
+  </div>
+  <script src="js/access.js"></script>
+  <script src="js/lessons.js"></script>
+  <script>
+    if (!hasAccess()) location.href = 'index.html';
+    if (!isLessonUnlocked(2)) location.href = 'lecciones.html';
+  </script>
+</body>
+</html>

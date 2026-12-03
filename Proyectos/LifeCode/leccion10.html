@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lección 10 — Funciones | LifeCode</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="lesson-page">
+    <header class="lesson-header">
+      <a href="lecciones.html" class="back-btn" aria-label="Volver">←</a>
+      <div>
+        <div style="font-size:0.8rem;color:var(--text-muted)">LifeCode · Lección 10</div>
+        <strong style="font-size:0.95rem">Funciones</strong>
+      </div>
+    </header>
+
+    <main class="lesson-content">
+      <p class="lesson-label">Lección 10</p>
+      <h1>Funciones: acciones reutilizables</h1>
+      
+      <p>
+        Una <strong>función</strong> empaqueta código con nombre para reutilizarlo.
+        Ideal para acciones como hablar, dormir, trabajar o saludar.
+      </p>
+      <h2>Cómo se escribe</h2>
+      <div class="code-block">
+        def saludar(nombre):<br>
+        &nbsp;&nbsp;print(<span class="string">"Hola,"</span>, nombre)<br>
+        &nbsp;&nbsp;print(<span class="string">"¡Bienvenido a mi mundo!"</span>)<br><br>
+        saludar(<span class="string">"Alex"</span>)<br>
+        saludar(<span class="string">"María"</span>)
+      </div>
+      <p>
+        Defines la función una vez con <code>def</code> y la llamas las veces que quieras.
+      </p>
+      <h2>Tu misión</h2>
+      <p>
+        Crea al menos una función (por ejemplo <code>hablar</code>, <code>dormir</code>
+        o <code>trabajar</code>) y llámala una o más veces.
+      </p>
+      <p>
+        Con esto cierras las 10 lecciones base de LifeCode. A partir de aquí
+        podrás combinar todo para construir tu propia vida en código.
+      </p>
+    
+      <div class="lesson-actions">
+        <a href="crear.html?l=10" class="btn btn-primary" id="btn-practice">Practicar funciones →</a>
+        <a href="lecciones.html" class="btn btn-secondary">Ver todas las lecciones</a>
+      </div>
+    </main>
+  </div>
+  <script src="js/access.js"></script>
+  <script src="js/lessons.js"></script>
+  <script>
+    if (!hasAccess()) location.href = 'index.html';
+    if (!isLessonUnlocked(10)) location.href = 'lecciones.html';
+  </script>
+</body>
+</html>

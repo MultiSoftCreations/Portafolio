@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lección 5 — elif | LifeCode</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="lesson-page">
+    <header class="lesson-header">
+      <a href="lecciones.html" class="back-btn" aria-label="Volver">←</a>
+      <div>
+        <div style="font-size:0.8rem;color:var(--text-muted)">LifeCode · Lección 5</div>
+        <strong style="font-size:0.95rem">elif</strong>
+      </div>
+    </header>
+
+    <main class="lesson-content">
+      <p class="lesson-label">Lección 5</p>
+      <h1>elif: varias opciones</h1>
+      
+      <p>
+        A veces no bastan dos caminos. Con <code>elif</code> (else if) puedes
+        encadenar varias condiciones.
+      </p>
+      <h2>Cómo se escribe</h2>
+      <div class="code-block">
+        humor = <span class="string">"triste"</span><br><br>
+        if humor == <span class="string">"feliz"</span>:<br>
+        &nbsp;&nbsp;print(<span class="string">"¡Qué buen día!"</span>)<br>
+        elif humor == <span class="string">"triste"</span>:<br>
+        &nbsp;&nbsp;print(<span class="string">"Necesito un abrazo..."</span>)<br>
+        else:<br>
+        &nbsp;&nbsp;print(<span class="string">"No sé cómo me siento"</span>)
+      </div>
+      <p>
+        Se revisan en orden. La primera condición verdadera es la que se ejecuta.
+      </p>
+      <h2>Tu misión</h2>
+      <p>
+        Usa <code>if / elif / else</code> con al menos tres caminos distintos
+        (por ejemplo según el humor, la hora o el dinero).
+      </p>
+    
+      <div class="lesson-actions">
+        <a href="crear.html?l=5" class="btn btn-primary" id="btn-practice">Practicar elif →</a>
+        <a href="lecciones.html" class="btn btn-secondary">Ver todas las lecciones</a>
+      </div>
+    </main>
+  </div>
+  <script src="js/access.js"></script>
+  <script src="js/lessons.js"></script>
+  <script>
+    if (!hasAccess()) location.href = 'index.html';
+    if (!isLessonUnlocked(5)) location.href = 'lecciones.html';
+  </script>
+</body>
+</html>

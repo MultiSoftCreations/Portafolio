@@ -1,0 +1,424 @@
+/* CODEVERSE LIVE — estilos del editor */
+
+.live-page {
+  overflow: hidden;
+  height: 100vh;
+}
+
+.live-main {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--header-h));
+  margin-top: var(--header-h);
+}
+
+/* Toolbar */
+.live-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.live-toolbar__left,
+.live-toolbar__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.live-toolbar__brand {
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--accent-hover);
+}
+
+.live-toolbar__sep {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+}
+
+.live-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.live-tab {
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-radius: 6px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.live-tab:hover {
+  color: var(--text);
+  background: var(--bg-elevated);
+}
+
+.live-tab.active {
+  color: white;
+  background: var(--accent);
+}
+
+.live-status {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+}
+
+/* Workspace */
+.live-workspace {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex: 1;
+  min-height: 0;
+}
+
+.live-panel {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.live-panel--editor {
+  border-right: 1px solid var(--border);
+  background: #0d0d14;
+}
+
+.editor-host {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.editor-host .cm-editor {
+  height: 100%;
+}
+
+.editor-host .cm-scroller {
+  font-family: var(--font-mono) !important;
+}
+
+/* Right panel: preview + console */
+.live-panel--right {
+  display: grid;
+  grid-template-rows: 1fr 160px;
+  min-height: 0;
+}
+
+.preview-wrap,
+.console-wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.preview-wrap {
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-label {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.preview-frame {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: #fff;
+  min-height: 0;
+}
+
+.console-output {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  background: #0a0a10;
+  color: var(--text-muted);
+}
+
+.console-line {
+  margin-bottom: 4px;
+  word-break: break-word;
+}
+
+.console-time {
+  color: var(--text-dim);
+  margin-right: 6px;
+}
+
+.console-log .console-msg { color: var(--text-muted); }
+.console-info .console-msg { color: var(--cyan); }
+.console-warn .console-msg { color: var(--yellow); }
+.console-error .console-msg { color: var(--red); }
+.console-debug .console-msg { color: var(--text-dim); }
+
+/* Responsive: apilar en móvil */
+@media (max-width: 800px) {
+  .live-workspace {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .live-panel--editor {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .live-panel--right {
+    grid-template-rows: 1fr 120px;
+  }
+
+  .live-toolbar {
+    padding: 8px 12px;
+  }
+
+  .live-toolbar__brand {
+    display: none;
+  }
+
+  .live-toolbar__sep {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .live-tab {
+    padding: 5px 8px;
+    font-size: 0.75rem;
+  }
+
+  .btn--sm {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+}
+
+
+/* Herramientas LIVE y adaptación a pantallas pequeñas */
+.live-toolbar__right { flex-wrap: wrap; justify-content: flex-end; }
+.live-toolbar .btn { white-space: nowrap; }
+.live-page.theme-light {
+  --bg: #f4f5fb;
+  --bg-elevated: #e9eaf2;
+  --bg-card: #ffffff;
+  --border: #d5d7e2;
+  --border-subtle: #e2e3eb;
+  --text: #171827;
+  --text-muted: #45485b;
+  --text-dim: #686b7d;
+}
+.live-page.theme-light .live-toolbar,
+.live-page.theme-light .panel-label { background: #fff; }
+.live-page.theme-light .live-panel--editor { background: #f8f8fc; }
+.live-page.theme-light .console-output { background: #f1f2f8; color: #252638; }
+.live-page.theme-light .preview-frame { background: #fff; }
+.live-page.theme-light .live-status { color: #45485b; }
+
+@media (max-width: 800px) {
+  .live-page { height: 100dvh; }
+  .live-main { height: calc(100dvh - var(--header-h)); }
+  .live-toolbar { align-items: flex-start; }
+  .live-toolbar__left, .live-toolbar__right { width: 100%; }
+  .live-toolbar__right { justify-content: flex-start; gap: 6px; }
+  .live-toolbar__right .live-status { width: 100%; }
+  .live-toolbar__right .btn { padding: 6px 9px; font-size: .72rem; }
+  .live-tabs { flex-wrap: wrap; }
+}
+
+/* ===== Cloud projects modal ===== */
+.cloud-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.cloud-modal[hidden] { display: none !important; }
+.cloud-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+}
+.cloud-modal__panel {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 85vh;
+  overflow: auto;
+  background: #14141e;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 1.25rem 1.35rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.cloud-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.cloud-modal__header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.cloud-modal__close {
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 1.5rem;
+  cursor: pointer;
+  line-height: 1;
+}
+.cloud-modal__toolbar {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.cloud-modal__toolbar input {
+  flex: 1;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.35);
+  color: #fff;
+}
+.cloud-projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 80px;
+}
+.cloud-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+}
+.cloud-item.is-active {
+  border-color: rgba(108,92,231,0.5);
+  background: rgba(108,92,231,0.12);
+}
+.cloud-item__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.cloud-item__main strong {
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cloud-item__date {
+  font-size: 0.75rem;
+  color: #888;
+}
+.cloud-item__actions {
+  display: flex;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+.cloud-empty {
+  color: #888;
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 1rem 0;
+}
+.cloud-modal__hint {
+  margin: 1rem 0 0;
+  font-size: 0.78rem;
+  color: #666;
+}
+body.theme-light .cloud-modal__panel {
+  background: #f6f6fa;
+  border-color: rgba(0,0,0,0.08);
+}
+body.theme-light .cloud-modal__toolbar input {
+  background: #fff;
+  color: #111;
+  border-color: rgba(0,0,0,0.12);
+}
+body.theme-light .cloud-item {
+  background: #fff;
+  border-color: rgba(0,0,0,0.08);
+}
+
+/* ===== Python engine progress in console ===== */
+.console-progress {
+  padding: 0.55rem 0.65rem !important;
+}
+.py-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.py-progress__label {
+  color: var(--cyan, #67e8f9);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+.py-progress__bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  overflow: hidden;
+}
+.py-progress__fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6c5ce7, #67e8f9);
+  transition: width 0.25s ease;
+}
+.py-progress__meta {
+  font-size: 0.75rem;
+  color: var(--text-muted, #999);
+  font-family: 'JetBrains Mono', monospace;
+}
+body.theme-light .py-progress__bar {
+  background: rgba(0,0,0,0.08);
+}
+
+/* Cloud language badges */
+.cloud-item__langs { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 0.2rem; }
+.cloud-lang {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.12rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  color: #bbb;
+}
+.cloud-lang--html { background: rgba(227,76,38,0.2); color: #ff8a65; }
+.cloud-lang--css { background: rgba(38,77,228,0.2); color: #82b1ff; }
+.cloud-lang--js { background: rgba(247,223,30,0.18); color: #f0d000; }
+.cloud-lang--python { background: rgba(55,118,171,0.25); color: #64b5f6; }

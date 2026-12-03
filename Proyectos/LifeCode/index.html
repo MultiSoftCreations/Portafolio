@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeCode — Crea tu vida programando</title>
+  <meta name="description" content="RPG pixel art donde aprendes a programar construyendo tu propia vida. Empieza con Python.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="landing">
+    <header class="landing-header">
+      <div class="logo">
+        <div class="logo-mark">LC</div>
+        <span>LifeCode</span>
+      </div>
+      <span style="font-size:0.8rem;color:var(--text-muted)">v0.2.0 · Acceso anticipado</span>
+    </header>
+
+    <section class="hero">
+      <span class="hero-badge">Acceso anticipado</span>
+      <h1>Crea tu vida<br>programando</h1>
+      <p class="hero-sub">
+        Un RPG pixel art donde aprendes a programar construyendo tu propio personaje,
+        tu ciudad y las reglas de tu mundo. Empieza con Python.
+      </p>
+
+      <form id="access-form" class="access-form" autocomplete="off">
+        <label for="access-code" class="access-label">Código de acceso</label>
+        <div class="access-row">
+          <input type="text" id="access-code" name="code" placeholder="Escribe el código" maxlength="20" required>
+          <button type="submit" class="btn btn-primary">Entrar</button>
+        </div>
+        <p id="access-error" class="access-error" style="display:none"></p>
+        <p class="access-hint">Acceso limitado mientras está en desarrollo.</p>
+      </form>
+    </section>
+
+    <section class="features">
+      <div class="feature-card">
+        <h3>10 lecciones</h3>
+        <p>Desde variables hasta funciones. Cada una desbloquea una herramienta real.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Tu personaje, tu código</h3>
+        <p>Defines cómo se ve y cómo actúa. Nosotros nos encargamos de que cobre vida.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Todo en el navegador</h3>
+        <p>Sin instalar nada. Tu progreso se guarda en este dispositivo.</p>
+      </div>
+    </section>
+
+    <footer class="landing-footer">
+      © <span id="year"></span> MultiSoftCreations · LifeCode ·
+      <a href="docs.html" style="color:var(--text-muted);text-decoration:underline">Documentación</a>
+    </footer>
+  </div>
+
+  <script src="js/access.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    initAccessGate();
+  </script>
+</body>
+</html>
