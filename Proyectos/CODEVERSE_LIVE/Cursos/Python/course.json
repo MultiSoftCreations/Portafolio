@@ -2,8 +2,8 @@
   "id": "python",
   "title": "Introducción a Python",
   "shortTitle": "Python",
-  "description": "Lógica con Python: print, variables, condiciones, bucles, listas y funciones. Prácticas con editor (tú escribes el código) y se guarda entre pasos. Incluye Nivel 2 (pasos 21–40).",
-  "level": "Principiante → Nivel 2",
+  "description": "Lógica con Python: print, variables, condiciones, bucles, listas y funciones. Prácticas con editor (tú escribes el código) y se guarda entre pasos. Incluye Nivel 2 (pasos 21–40). Incluye Niveles 3 y 4 (pasos 41–80) y sistema de EXP. N3–N4 ampliados (hasta paso 100).",
+  "level": "Principiante → N4+",
   "language": "Python",
   "lessons": [
     {
@@ -284,6 +284,426 @@
       "file": "40-examen-final-n2.html",
       "title": "Examen final N2 · Python intermedio",
       "summary": "while, dicts, strings, errores y comprehensions. Mínimo 70%.",
+      "type": "exam"
+    },
+    {
+      "id": "41-files-idea",
+      "file": "41-files-idea.html",
+      "title": "Nivel 3 · Archivos (idea)",
+      "summary": "open/read concepto",
+      "type": "lesson"
+    },
+    {
+      "id": "42-practica-lines",
+      "file": "42-practica-lines.html",
+      "title": "Práctica N3 · Procesar líneas",
+      "summary": "splitlines",
+      "type": "practice"
+    },
+    {
+      "id": "43-practica-count-words",
+      "file": "43-practica-count-words.html",
+      "title": "Práctica N3 · Contar palabras",
+      "summary": "split y len",
+      "type": "practice"
+    },
+    {
+      "id": "44-dict-methods",
+      "file": "44-dict-methods.html",
+      "title": "Métodos de dict",
+      "summary": "get, keys, values",
+      "type": "lesson"
+    },
+    {
+      "id": "45-practica-get",
+      "file": "45-practica-get.html",
+      "title": "Práctica N3 · dict.get",
+      "summary": "Default seguro",
+      "type": "practice"
+    },
+    {
+      "id": "46-practica-invert",
+      "file": "46-practica-invert.html",
+      "title": "Práctica N3 · Invertir dict",
+      "summary": "Clave↔valor simple",
+      "type": "practice"
+    },
+    {
+      "id": "47-sorted",
+      "file": "47-sorted.html",
+      "title": "sorted y key",
+      "summary": "Ordenar con criterio",
+      "type": "lesson"
+    },
+    {
+      "id": "48-practica-sorted",
+      "file": "48-practica-sorted.html",
+      "title": "Práctica N3 · Ordenar",
+      "summary": "Lista de números/texto",
+      "type": "practice"
+    },
+    {
+      "id": "49-practica-sorted-key",
+      "file": "49-practica-sorted-key.html",
+      "title": "Práctica N3 · Ordenar por longitud",
+      "summary": "key=len",
+      "type": "practice"
+    },
+    {
+      "id": "50-examen-parcial-n3-py",
+      "file": "50-examen-parcial-n3-py.html",
+      "title": "Examen parcial N3 Python",
+      "summary": "Dicts y orden",
+      "type": "exam"
+    },
+    {
+      "id": "51-oop-idea",
+      "file": "51-oop-idea.html",
+      "title": "Nivel 4 · Clases en Python",
+      "summary": "class y __init__",
+      "type": "lesson"
+    },
+    {
+      "id": "52-practica-class-py",
+      "file": "52-practica-class-py.html",
+      "title": "Práctica N4 · Clase Persona",
+      "summary": "nombre y saludo",
+      "type": "practice"
+    },
+    {
+      "id": "53-practica-class-counter",
+      "file": "53-practica-class-counter.html",
+      "title": "Práctica N4 · Contador",
+      "summary": "Atributo valor",
+      "type": "practice"
+    },
+    {
+      "id": "54-modules-py",
+      "file": "54-modules-py.html",
+      "title": "Módulos y import",
+      "summary": "import math",
+      "type": "lesson"
+    },
+    {
+      "id": "55-practica-math",
+      "file": "55-practica-math.html",
+      "title": "Práctica N4 · math",
+      "summary": "Raíz o pi",
+      "type": "practice"
+    },
+    {
+      "id": "56-practica-random",
+      "file": "56-practica-random.html",
+      "title": "Práctica N4 · random",
+      "summary": "Número al azar",
+      "type": "practice"
+    },
+    {
+      "id": "57-comprehend-dict",
+      "file": "57-comprehend-dict.html",
+      "title": "Dict comprehensions",
+      "summary": "{{k:v for ...}}",
+      "type": "lesson"
+    },
+    {
+      "id": "58-practica-dict-comp",
+      "file": "58-practica-dict-comp.html",
+      "title": "Práctica N4 · Dict comp",
+      "summary": "Cuadrados en dict",
+      "type": "practice"
+    },
+    {
+      "id": "59-practica-integradora-py-n4",
+      "file": "59-practica-integradora-py-n4.html",
+      "title": "Integradora N4 Python",
+      "summary": "Mini proyecto",
+      "type": "practice"
+    },
+    {
+      "id": "60-examen-n3n4-py",
+      "file": "60-examen-n3n4-py.html",
+      "title": "Examen N3–N4 Python",
+      "summary": "OOP y módulos",
+      "type": "exam"
+    },
+    {
+      "id": "61-repaso-py",
+      "file": "61-repaso-py.html",
+      "title": "Repaso Python 61",
+      "summary": "Afianza lógica",
+      "type": "practice"
+    },
+    {
+      "id": "62-repaso-py",
+      "file": "62-repaso-py.html",
+      "title": "Repaso Python 62",
+      "summary": "Afianza lógica",
+      "type": "practice"
+    },
+    {
+      "id": "63-repaso-py",
+      "file": "63-repaso-py.html",
+      "title": "Repaso Python 63",
+      "summary": "Afianza lógica",
+      "type": "practice"
+    },
+    {
+      "id": "64-repaso-py",
+      "file": "64-repaso-py.html",
+      "title": "Repaso Python 64",
+      "summary": "Afianza lógica",
+      "type": "practice"
+    },
+    {
+      "id": "65-repaso-py",
+      "file": "65-repaso-py.html",
+      "title": "Repaso Python 65",
+      "summary": "Afianza lógica",
+      "type": "practice"
+    },
+    {
+      "id": "66-repaso-py",
+      "file": "66-repaso-py.html",
+      "title": "Repaso Python 66",
+      "summary": "Afianza lógica",
+      "type": "practice"
+    },
+    {
+      "id": "67-repaso-py",
+      "file": "67-repaso-py.html",
+      "title": "Repaso Python 67",
+      "summary": "Afianza lógica",
+      "type": "practice"
+    },
+    {
+      "id": "68-repaso-py",
+      "file": "68-repaso-py.html",
+      "title": "Repaso Python 68",
+      "summary": "Afianza lógica",
+      "type": "practice"
+    },
+    {
+      "id": "69-repaso-py",
+      "file": "69-repaso-py.html",
+      "title": "Repaso Python 69",
+      "summary": "Afianza lógica",
+      "type": "practice"
+    },
+    {
+      "id": "70-repaso-py",
+      "file": "70-repaso-py.html",
+      "title": "Repaso Python 70",
+      "summary": "Afianza lógica",
+      "type": "practice"
+    },
+    {
+      "id": "71-repaso-py",
+      "file": "71-repaso-py.html",
+      "title": "Repaso Python 71",
+      "summary": "Afianza lógica",
+      "type": "practice"
+    },
+    {
+      "id": "72-repaso-py",
+      "file": "72-repaso-py.html",
+      "title": "Repaso Python 72",
+      "summary": "Afianza lógica",
+      "type": "practice"
+    },
+    {
+      "id": "73-repaso-py",
+      "file": "73-repaso-py.html",
+      "title": "Repaso Python 73",
+      "summary": "Afianza lógica",
+      "type": "practice"
+    },
+    {
+      "id": "74-repaso-py",
+      "file": "74-repaso-py.html",
+      "title": "Repaso Python 74",
+      "summary": "Afianza lógica",
+      "type": "practice"
+    },
+    {
+      "id": "75-repaso-py",
+      "file": "75-repaso-py.html",
+      "title": "Repaso Python 75",
+      "summary": "Afianza lógica",
+      "type": "practice"
+    },
+    {
+      "id": "76-repaso-py",
+      "file": "76-repaso-py.html",
+      "title": "Repaso Python 76",
+      "summary": "Afianza lógica",
+      "type": "practice"
+    },
+    {
+      "id": "77-repaso-py",
+      "file": "77-repaso-py.html",
+      "title": "Repaso Python 77",
+      "summary": "Afianza lógica",
+      "type": "practice"
+    },
+    {
+      "id": "78-repaso-py",
+      "file": "78-repaso-py.html",
+      "title": "Repaso Python 78",
+      "summary": "Afianza lógica",
+      "type": "practice"
+    },
+    {
+      "id": "79-repaso-py",
+      "file": "79-repaso-py.html",
+      "title": "Repaso Python 79",
+      "summary": "Afianza lógica",
+      "type": "practice"
+    },
+    {
+      "id": "80-cierre-py",
+      "file": "80-cierre-py.html",
+      "title": "Examen cierre Python",
+      "summary": "Evaluación global Python",
+      "type": "exam"
+    },
+    {
+      "id": "81-enumerate-zip",
+      "file": "81-enumerate-zip.html",
+      "title": "N3+ · enumerate y zip",
+      "summary": "Índices y pares",
+      "type": "lesson"
+    },
+    {
+      "id": "82-practica-enumerate",
+      "file": "82-practica-enumerate.html",
+      "title": "Práctica · enumerate",
+      "summary": "Lista numerada",
+      "type": "practice"
+    },
+    {
+      "id": "83-practica-zip",
+      "file": "83-practica-zip.html",
+      "title": "Práctica · zip",
+      "summary": "Emparejar",
+      "type": "practice"
+    },
+    {
+      "id": "84-fstrings-adv",
+      "file": "84-fstrings-adv.html",
+      "title": "f-strings y formato",
+      "summary": "Texto claro",
+      "type": "lesson"
+    },
+    {
+      "id": "85-practica-fstring",
+      "file": "85-practica-fstring.html",
+      "title": "Práctica · Reporte",
+      "summary": "Texto formateado",
+      "type": "practice"
+    },
+    {
+      "id": "86-practica-table-print",
+      "file": "86-practica-table-print.html",
+      "title": "Práctica · Tabla texto",
+      "summary": "Columnas simples",
+      "type": "practice"
+    },
+    {
+      "id": "87-functions-args",
+      "file": "87-functions-args.html",
+      "title": "Argumentos y defaults",
+      "summary": "def f(x=0)",
+      "type": "lesson"
+    },
+    {
+      "id": "88-practica-defaults",
+      "file": "88-practica-defaults.html",
+      "title": "Práctica · Defaults",
+      "summary": "Saludo opcional",
+      "type": "practice"
+    },
+    {
+      "id": "89-practica-kwargs-idea",
+      "file": "89-practica-kwargs-idea.html",
+      "title": "Práctica · Config dict",
+      "summary": "Opciones",
+      "type": "practice"
+    },
+    {
+      "id": "90-examen-ampliado-py",
+      "file": "90-examen-ampliado-py.html",
+      "title": "Examen ampliado Python N3–N4",
+      "summary": "enumerate/zip",
+      "type": "exam"
+    },
+    {
+      "id": "91-algo-idea",
+      "file": "91-algo-idea.html",
+      "title": "N4+ · Pensar algoritmos",
+      "summary": "Pasos claros",
+      "type": "lesson"
+    },
+    {
+      "id": "92-practica-max-min",
+      "file": "92-practica-max-min.html",
+      "title": "Práctica · max/min manual",
+      "summary": "Sin trampa",
+      "type": "practice"
+    },
+    {
+      "id": "93-practica-search",
+      "file": "93-practica-search.html",
+      "title": "Práctica · Búsqueda",
+      "summary": "Existe elemento",
+      "type": "practice"
+    },
+    {
+      "id": "94-practica-histogram",
+      "file": "94-practica-histogram.html",
+      "title": "Práctica · Histograma",
+      "summary": "Conteo",
+      "type": "practice"
+    },
+    {
+      "id": "95-readability",
+      "file": "95-readability.html",
+      "title": "Código legible",
+      "summary": "Nombres y funciones",
+      "type": "lesson"
+    },
+    {
+      "id": "96-practica-refactor-py",
+      "file": "96-practica-refactor-py.html",
+      "title": "Práctica · Refactor Python",
+      "summary": "Funciones",
+      "type": "practice"
+    },
+    {
+      "id": "97-practica-cli-idea",
+      "file": "97-practica-cli-idea.html",
+      "title": "Práctica · Menú texto",
+      "summary": "Mini CLI",
+      "type": "practice"
+    },
+    {
+      "id": "98-practica-capstone-py-plus",
+      "file": "98-practica-capstone-py-plus.html",
+      "title": "Capstone+ Python",
+      "summary": "Programa completo",
+      "type": "practice"
+    },
+    {
+      "id": "99-practica-variante-py",
+      "file": "99-practica-variante-py.html",
+      "title": "Variante creativa Python",
+      "summary": "Otro problema",
+      "type": "practice"
+    },
+    {
+      "id": "100-examen-maestro-py",
+      "file": "100-examen-maestro-py.html",
+      "title": "Examen maestro Python",
+      "summary": "Cierre ampliado",
       "type": "exam"
     }
   ]

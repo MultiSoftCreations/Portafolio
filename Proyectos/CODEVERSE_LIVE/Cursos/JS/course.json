@@ -2,8 +2,8 @@
   "id": "js",
   "title": "Introducción a JavaScript",
   "shortTitle": "JS",
-  "description": "Comportamiento en la web: variables, condiciones, funciones, DOM y eventos. Prácticas con editor HTML+JS (el JS lo escribes tú) y tu programa se guarda entre pasos. Incluye Nivel 2 (pasos 21–40).",
-  "level": "Principiante → Nivel 2",
+  "description": "Comportamiento en la web: variables, condiciones, funciones, DOM y eventos. Prácticas con editor HTML+JS (el JS lo escribes tú) y tu programa se guarda entre pasos. Incluye Nivel 2 (pasos 21–40). Incluye Niveles 3 y 4 (pasos 41–80) y sistema de EXP. N3–N4 ampliados (hasta paso 100).",
+  "level": "Principiante → N4+",
   "language": "JavaScript",
   "lessons": [
     {
@@ -284,6 +284,426 @@
       "file": "40-examen-final-n2.html",
       "title": "Examen final N2 · JavaScript intermedio",
       "summary": "Arrays, objetos, DOM y storage. Mínimo 70%.",
+      "type": "exam"
+    },
+    {
+      "id": "41-map-filter",
+      "file": "41-map-filter.html",
+      "title": "Nivel 3 · map y filter",
+      "summary": "Transformar arrays",
+      "type": "lesson"
+    },
+    {
+      "id": "42-practica-map",
+      "file": "42-practica-map.html",
+      "title": "Práctica N3 · map",
+      "summary": "Lista en mayúsculas",
+      "type": "practice"
+    },
+    {
+      "id": "43-practica-filter",
+      "file": "43-practica-filter.html",
+      "title": "Práctica N3 · filter",
+      "summary": "Filtra números",
+      "type": "practice"
+    },
+    {
+      "id": "44-destructuring",
+      "file": "44-destructuring.html",
+      "title": "Desestructuración",
+      "summary": "const {a} = obj",
+      "type": "lesson"
+    },
+    {
+      "id": "45-practica-destruct",
+      "file": "45-practica-destruct.html",
+      "title": "Práctica N3 · Destructurar",
+      "summary": "Objeto usuario",
+      "type": "practice"
+    },
+    {
+      "id": "46-practica-spread",
+      "file": "46-practica-spread.html",
+      "title": "Práctica N3 · spread",
+      "summary": "Copiar arrays",
+      "type": "practice"
+    },
+    {
+      "id": "47-modules-idea",
+      "file": "47-modules-idea.html",
+      "title": "Módulos (idea)",
+      "summary": "import/export concepto",
+      "type": "lesson"
+    },
+    {
+      "id": "48-practica-fn-pure",
+      "file": "48-practica-fn-pure.html",
+      "title": "Práctica N3 · Función pura",
+      "summary": "Sin tocar DOM primero",
+      "type": "practice"
+    },
+    {
+      "id": "49-practica-json",
+      "file": "49-practica-json.html",
+      "title": "Práctica N3 · JSON",
+      "summary": "parse/stringify",
+      "type": "practice"
+    },
+    {
+      "id": "50-examen-parcial-n3-js",
+      "file": "50-examen-parcial-n3-js.html",
+      "title": "Examen parcial N3 JS",
+      "summary": "map/filter y más",
+      "type": "exam"
+    },
+    {
+      "id": "51-fetch-idea",
+      "file": "51-fetch-idea.html",
+      "title": "Nivel 4 · fetch (intro)",
+      "summary": "Pedir datos",
+      "type": "lesson"
+    },
+    {
+      "id": "52-practica-promise",
+      "file": "52-practica-promise.html",
+      "title": "Práctica N4 · Promise then",
+      "summary": "Simular async",
+      "type": "practice"
+    },
+    {
+      "id": "53-practica-async",
+      "file": "53-practica-async.html",
+      "title": "Práctica N4 · async/await idea",
+      "summary": "Escribir flujo claro",
+      "type": "practice"
+    },
+    {
+      "id": "54-errors-js",
+      "file": "54-errors-js.html",
+      "title": "try/catch en JS",
+      "summary": "Errores controlados",
+      "type": "lesson"
+    },
+    {
+      "id": "55-practica-try-js",
+      "file": "55-practica-try-js.html",
+      "title": "Práctica N4 · try/catch",
+      "summary": "JSON.parse seguro",
+      "type": "practice"
+    },
+    {
+      "id": "56-practica-debounce-idea",
+      "file": "56-practica-debounce-idea.html",
+      "title": "Práctica N4 · input en vivo",
+      "summary": "Leer mientras escribes",
+      "type": "practice"
+    },
+    {
+      "id": "57-classes-idea",
+      "file": "57-classes-idea.html",
+      "title": "Clases (intro)",
+      "summary": "class y constructor",
+      "type": "lesson"
+    },
+    {
+      "id": "58-practica-class",
+      "file": "58-practica-class.html",
+      "title": "Práctica N4 · Mini clase",
+      "summary": "Contador en clase",
+      "type": "practice"
+    },
+    {
+      "id": "59-practica-integradora-js-n4",
+      "file": "59-practica-integradora-js-n4.html",
+      "title": "Integradora N4 JS",
+      "summary": "App pequeña",
+      "type": "practice"
+    },
+    {
+      "id": "60-examen-n3n4-js",
+      "file": "60-examen-n3n4-js.html",
+      "title": "Examen N3–N4 JS",
+      "summary": "Async y arrays",
+      "type": "exam"
+    },
+    {
+      "id": "61-repaso-js",
+      "file": "61-repaso-js.html",
+      "title": "Repaso JS 61",
+      "summary": "Afianza DOM y arrays",
+      "type": "practice"
+    },
+    {
+      "id": "62-repaso-js",
+      "file": "62-repaso-js.html",
+      "title": "Repaso JS 62",
+      "summary": "Afianza DOM y arrays",
+      "type": "practice"
+    },
+    {
+      "id": "63-repaso-js",
+      "file": "63-repaso-js.html",
+      "title": "Repaso JS 63",
+      "summary": "Afianza DOM y arrays",
+      "type": "practice"
+    },
+    {
+      "id": "64-repaso-js",
+      "file": "64-repaso-js.html",
+      "title": "Repaso JS 64",
+      "summary": "Afianza DOM y arrays",
+      "type": "practice"
+    },
+    {
+      "id": "65-repaso-js",
+      "file": "65-repaso-js.html",
+      "title": "Repaso JS 65",
+      "summary": "Afianza DOM y arrays",
+      "type": "practice"
+    },
+    {
+      "id": "66-repaso-js",
+      "file": "66-repaso-js.html",
+      "title": "Repaso JS 66",
+      "summary": "Afianza DOM y arrays",
+      "type": "practice"
+    },
+    {
+      "id": "67-repaso-js",
+      "file": "67-repaso-js.html",
+      "title": "Repaso JS 67",
+      "summary": "Afianza DOM y arrays",
+      "type": "practice"
+    },
+    {
+      "id": "68-repaso-js",
+      "file": "68-repaso-js.html",
+      "title": "Repaso JS 68",
+      "summary": "Afianza DOM y arrays",
+      "type": "practice"
+    },
+    {
+      "id": "69-repaso-js",
+      "file": "69-repaso-js.html",
+      "title": "Repaso JS 69",
+      "summary": "Afianza DOM y arrays",
+      "type": "practice"
+    },
+    {
+      "id": "70-repaso-js",
+      "file": "70-repaso-js.html",
+      "title": "Repaso JS 70",
+      "summary": "Afianza DOM y arrays",
+      "type": "practice"
+    },
+    {
+      "id": "71-repaso-js",
+      "file": "71-repaso-js.html",
+      "title": "Repaso JS 71",
+      "summary": "Afianza DOM y arrays",
+      "type": "practice"
+    },
+    {
+      "id": "72-repaso-js",
+      "file": "72-repaso-js.html",
+      "title": "Repaso JS 72",
+      "summary": "Afianza DOM y arrays",
+      "type": "practice"
+    },
+    {
+      "id": "73-repaso-js",
+      "file": "73-repaso-js.html",
+      "title": "Repaso JS 73",
+      "summary": "Afianza DOM y arrays",
+      "type": "practice"
+    },
+    {
+      "id": "74-repaso-js",
+      "file": "74-repaso-js.html",
+      "title": "Repaso JS 74",
+      "summary": "Afianza DOM y arrays",
+      "type": "practice"
+    },
+    {
+      "id": "75-repaso-js",
+      "file": "75-repaso-js.html",
+      "title": "Repaso JS 75",
+      "summary": "Afianza DOM y arrays",
+      "type": "practice"
+    },
+    {
+      "id": "76-repaso-js",
+      "file": "76-repaso-js.html",
+      "title": "Repaso JS 76",
+      "summary": "Afianza DOM y arrays",
+      "type": "practice"
+    },
+    {
+      "id": "77-repaso-js",
+      "file": "77-repaso-js.html",
+      "title": "Repaso JS 77",
+      "summary": "Afianza DOM y arrays",
+      "type": "practice"
+    },
+    {
+      "id": "78-repaso-js",
+      "file": "78-repaso-js.html",
+      "title": "Repaso JS 78",
+      "summary": "Afianza DOM y arrays",
+      "type": "practice"
+    },
+    {
+      "id": "79-repaso-js",
+      "file": "79-repaso-js.html",
+      "title": "Repaso JS 79",
+      "summary": "Afianza DOM y arrays",
+      "type": "practice"
+    },
+    {
+      "id": "80-cierre-js",
+      "file": "80-cierre-js.html",
+      "title": "Examen cierre JS",
+      "summary": "Evaluación global JS",
+      "type": "exam"
+    },
+    {
+      "id": "81-reduce",
+      "file": "81-reduce.html",
+      "title": "N3+ · reduce",
+      "summary": "Acumular valores",
+      "type": "lesson"
+    },
+    {
+      "id": "82-practica-reduce",
+      "file": "82-practica-reduce.html",
+      "title": "Práctica · Suma con reduce",
+      "summary": "Total de números",
+      "type": "practice"
+    },
+    {
+      "id": "83-practica-reduce-obj",
+      "file": "83-practica-reduce-obj.html",
+      "title": "Práctica · Contar con reduce",
+      "summary": "Frecuencias",
+      "type": "practice"
+    },
+    {
+      "id": "84-set-map-js",
+      "file": "84-set-map-js.html",
+      "title": "Set y Map (intro)",
+      "summary": "Colecciones especiales",
+      "type": "lesson"
+    },
+    {
+      "id": "85-practica-set",
+      "file": "85-practica-set.html",
+      "title": "Práctica · Set",
+      "summary": "Únicos",
+      "type": "practice"
+    },
+    {
+      "id": "86-practica-map-structure",
+      "file": "86-practica-map-structure.html",
+      "title": "Práctica · Map",
+      "summary": "Clave valor",
+      "type": "practice"
+    },
+    {
+      "id": "87-events-delegation",
+      "file": "87-events-delegation.html",
+      "title": "Delegación de eventos",
+      "summary": "Un listener padre",
+      "type": "lesson"
+    },
+    {
+      "id": "88-practica-delegation",
+      "file": "88-practica-delegation.html",
+      "title": "Práctica · Lista delegada",
+      "summary": "Clic en ítems",
+      "type": "practice"
+    },
+    {
+      "id": "89-practica-todo-mini",
+      "file": "89-practica-todo-mini.html",
+      "title": "Práctica · Mini TODO",
+      "summary": "Alta y lista",
+      "type": "practice"
+    },
+    {
+      "id": "90-examen-ampliado-js",
+      "file": "90-examen-ampliado-js.html",
+      "title": "Examen ampliado JS N3–N4",
+      "summary": "reduce y eventos",
+      "type": "exam"
+    },
+    {
+      "id": "91-modules-practice",
+      "file": "91-modules-practice.html",
+      "title": "N4+ · Organización del código",
+      "summary": "Funciones pequeñas",
+      "type": "lesson"
+    },
+    {
+      "id": "92-practica-refactor",
+      "file": "92-practica-refactor.html",
+      "title": "Práctica · Refactor",
+      "summary": "Separa funciones",
+      "type": "practice"
+    },
+    {
+      "id": "93-practica-state",
+      "file": "93-practica-state.html",
+      "title": "Práctica · Estado simple",
+      "summary": "Objeto state",
+      "type": "practice"
+    },
+    {
+      "id": "94-practica-filter-ui",
+      "file": "94-practica-filter-ui.html",
+      "title": "Práctica · Filtro en UI",
+      "summary": "Buscar en lista",
+      "type": "practice"
+    },
+    {
+      "id": "95-debug-idea",
+      "file": "95-debug-idea.html",
+      "title": "Depurar con criterio",
+      "summary": "console y casos",
+      "type": "lesson"
+    },
+    {
+      "id": "96-practica-guards",
+      "file": "96-practica-guards.html",
+      "title": "Práctica · Validaciones",
+      "summary": "Guards",
+      "type": "practice"
+    },
+    {
+      "id": "97-practica-persist-list",
+      "file": "97-practica-persist-list.html",
+      "title": "Práctica · Lista persistente",
+      "summary": "localStorage lista",
+      "type": "practice"
+    },
+    {
+      "id": "98-practica-capstone-js-plus",
+      "file": "98-practica-capstone-js-plus.html",
+      "title": "Capstone+ JS",
+      "summary": "Mini app completa",
+      "type": "practice"
+    },
+    {
+      "id": "99-practica-variante-js",
+      "file": "99-practica-variante-js.html",
+      "title": "Variante creativa JS",
+      "summary": "Otra app corta",
+      "type": "practice"
+    },
+    {
+      "id": "100-examen-maestro-js",
+      "file": "100-examen-maestro-js.html",
+      "title": "Examen maestro JS",
+      "summary": "Cierre ampliado",
       "type": "exam"
     }
   ]

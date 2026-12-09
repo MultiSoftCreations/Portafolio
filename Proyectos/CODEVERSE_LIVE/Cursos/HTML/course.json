@@ -2,8 +2,8 @@
   "id": "html",
   "title": "Introducción a HTML",
   "shortTitle": "HTML",
-  "description": "Curso práctico de HTML desde cero: lecciones, prácticas en dos partes, mini editor y exámenes. Aprende haciendo, no solo leyendo. Incluye Nivel 2 (pasos 21–40) con temas intermedios.",
-  "level": "Principiante → Nivel 2",
+  "description": "Curso práctico de HTML desde cero: lecciones, prácticas en dos partes, mini editor y exámenes. Aprende haciendo, no solo leyendo. Incluye Nivel 2 (pasos 21–40) con temas intermedios. Incluye Niveles 3 y 4 (pasos 41–80) y sistema de EXP. N3–N4 ampliados (hasta paso 100).",
+  "level": "Principiante → N4+",
   "language": "HTML",
   "lessons": [
     {
@@ -284,6 +284,426 @@
       "file": "40-examen-final-n2.html",
       "title": "Examen final N2 · HTML intermedio",
       "summary": "Semántica, formularios, tablas y a11y. Mínimo 70%.",
+      "type": "exam"
+    },
+    {
+      "id": "41-meta-seo",
+      "file": "41-meta-seo.html",
+      "title": "Nivel 3 · Meta y SEO básico",
+      "summary": "description y viewport",
+      "type": "lesson"
+    },
+    {
+      "id": "42-practica-meta",
+      "file": "42-practica-meta.html",
+      "title": "Práctica N3 · Head completo",
+      "summary": "title + meta",
+      "type": "practice"
+    },
+    {
+      "id": "43-practica-og",
+      "file": "43-practica-og.html",
+      "title": "Práctica N3 · og:title",
+      "summary": "Open Graph básico",
+      "type": "practice"
+    },
+    {
+      "id": "44-multimedia",
+      "file": "44-multimedia.html",
+      "title": "Audio y video",
+      "summary": "controls nativo",
+      "type": "lesson"
+    },
+    {
+      "id": "45-practica-video",
+      "file": "45-practica-video.html",
+      "title": "Práctica N3 · Video",
+      "summary": "video+controls",
+      "type": "practice"
+    },
+    {
+      "id": "46-practica-audio",
+      "file": "46-practica-audio.html",
+      "title": "Práctica N3 · Audio",
+      "summary": "audio+controls",
+      "type": "practice"
+    },
+    {
+      "id": "47-details",
+      "file": "47-details.html",
+      "title": "details y summary",
+      "summary": "Desplegable nativo",
+      "type": "lesson"
+    },
+    {
+      "id": "48-practica-details",
+      "file": "48-practica-details.html",
+      "title": "Práctica N3 · FAQ",
+      "summary": "Varios details",
+      "type": "practice"
+    },
+    {
+      "id": "49-practica-dialog",
+      "file": "49-practica-dialog.html",
+      "title": "Práctica N3 · dialog",
+      "summary": "Etiqueta dialog",
+      "type": "practice"
+    },
+    {
+      "id": "50-examen-parcial-n3",
+      "file": "50-examen-parcial-n3.html",
+      "title": "Examen parcial N3 · HTML",
+      "summary": "Meta y media",
+      "type": "exam"
+    },
+    {
+      "id": "51-iframe",
+      "file": "51-iframe.html",
+      "title": "Nivel 4 · iframes",
+      "summary": "Ventana dentro de ventana",
+      "type": "lesson"
+    },
+    {
+      "id": "52-practica-iframe",
+      "file": "52-practica-iframe.html",
+      "title": "Práctica N4 · iframe",
+      "summary": "title obligatorio",
+      "type": "practice"
+    },
+    {
+      "id": "53-practica-sandbox",
+      "file": "53-practica-sandbox.html",
+      "title": "Práctica N4 · sandbox",
+      "summary": "Limitar iframe",
+      "type": "practice"
+    },
+    {
+      "id": "54-template",
+      "file": "54-template.html",
+      "title": "template HTML",
+      "summary": "Molde inerte",
+      "type": "lesson"
+    },
+    {
+      "id": "55-practica-template",
+      "file": "55-practica-template.html",
+      "title": "Práctica N4 · template",
+      "summary": "Tarjeta molde",
+      "type": "practice"
+    },
+    {
+      "id": "56-practica-picture",
+      "file": "56-practica-picture.html",
+      "title": "Práctica N4 · picture",
+      "summary": "Imagen responsiva",
+      "type": "practice"
+    },
+    {
+      "id": "57-aria",
+      "file": "57-aria.html",
+      "title": "ARIA básica",
+      "summary": "aria-label",
+      "type": "lesson"
+    },
+    {
+      "id": "58-practica-aria",
+      "file": "58-practica-aria.html",
+      "title": "Práctica N4 · aria-label",
+      "summary": "Botón accesible",
+      "type": "practice"
+    },
+    {
+      "id": "59-practica-integradora-html-n4",
+      "file": "59-practica-integradora-html-n4.html",
+      "title": "Integradora N4 HTML",
+      "summary": "Combina ideas",
+      "type": "practice"
+    },
+    {
+      "id": "60-examen-n3n4-html",
+      "file": "60-examen-n3n4-html.html",
+      "title": "Examen N3–N4 HTML",
+      "summary": "Cierre intermedio",
+      "type": "exam"
+    },
+    {
+      "id": "61-data-attrs",
+      "file": "61-data-attrs.html",
+      "title": "data-*",
+      "summary": "Datos en HTML",
+      "type": "lesson"
+    },
+    {
+      "id": "62-practica-data",
+      "file": "62-practica-data.html",
+      "title": "Práctica data-id",
+      "summary": "Atributos data",
+      "type": "practice"
+    },
+    {
+      "id": "63-practica-time",
+      "file": "63-practica-time.html",
+      "title": "time datetime",
+      "summary": "Fechas semánticas",
+      "type": "practice"
+    },
+    {
+      "id": "64-forms-adv",
+      "file": "64-forms-adv.html",
+      "title": "required y pattern",
+      "summary": "Validación nativa",
+      "type": "lesson"
+    },
+    {
+      "id": "65-practica-required",
+      "file": "65-practica-required.html",
+      "title": "Práctica required",
+      "summary": "Campos obligatorios",
+      "type": "practice"
+    },
+    {
+      "id": "66-practica-fieldset",
+      "file": "66-practica-fieldset.html",
+      "title": "fieldset/legend",
+      "summary": "Agrupar campos",
+      "type": "practice"
+    },
+    {
+      "id": "67-progress",
+      "file": "67-progress.html",
+      "title": "progress",
+      "summary": "Barra nativa",
+      "type": "lesson"
+    },
+    {
+      "id": "68-practica-progress",
+      "file": "68-practica-progress.html",
+      "title": "Práctica progress",
+      "summary": "value y max",
+      "type": "practice"
+    },
+    {
+      "id": "69-capstone-html",
+      "file": "69-capstone-html.html",
+      "title": "Capstone HTML",
+      "summary": "Proyecto final",
+      "type": "practice"
+    },
+    {
+      "id": "70-examen-final-html",
+      "file": "70-examen-final-html.html",
+      "title": "Examen final HTML N4",
+      "summary": "Cierre del curso HTML",
+      "type": "exam"
+    },
+    {
+      "id": "71-repaso-html",
+      "file": "71-repaso-html.html",
+      "title": "Repaso HTML 71",
+      "summary": "Afianza conceptos",
+      "type": "practice"
+    },
+    {
+      "id": "72-repaso-html",
+      "file": "72-repaso-html.html",
+      "title": "Repaso HTML 72",
+      "summary": "Afianza conceptos",
+      "type": "practice"
+    },
+    {
+      "id": "73-repaso-html",
+      "file": "73-repaso-html.html",
+      "title": "Repaso HTML 73",
+      "summary": "Afianza conceptos",
+      "type": "practice"
+    },
+    {
+      "id": "74-repaso-html",
+      "file": "74-repaso-html.html",
+      "title": "Repaso HTML 74",
+      "summary": "Afianza conceptos",
+      "type": "practice"
+    },
+    {
+      "id": "75-repaso-html",
+      "file": "75-repaso-html.html",
+      "title": "Repaso HTML 75",
+      "summary": "Afianza conceptos",
+      "type": "practice"
+    },
+    {
+      "id": "76-repaso-html",
+      "file": "76-repaso-html.html",
+      "title": "Repaso HTML 76",
+      "summary": "Afianza conceptos",
+      "type": "practice"
+    },
+    {
+      "id": "77-repaso-html",
+      "file": "77-repaso-html.html",
+      "title": "Repaso HTML 77",
+      "summary": "Afianza conceptos",
+      "type": "practice"
+    },
+    {
+      "id": "78-repaso-html",
+      "file": "78-repaso-html.html",
+      "title": "Repaso HTML 78",
+      "summary": "Afianza conceptos",
+      "type": "practice"
+    },
+    {
+      "id": "79-repaso-html",
+      "file": "79-repaso-html.html",
+      "title": "Repaso HTML 79",
+      "summary": "Afianza conceptos",
+      "type": "practice"
+    },
+    {
+      "id": "80-cierre-html",
+      "file": "80-cierre-html.html",
+      "title": "Examen cierre HTML",
+      "summary": "Evaluación global",
+      "type": "exam"
+    },
+    {
+      "id": "81-web-components-idea",
+      "file": "81-web-components-idea.html",
+      "title": "N3+ · Componentes web (idea)",
+      "summary": "Custom elements concepto",
+      "type": "lesson"
+    },
+    {
+      "id": "82-practica-card-component",
+      "file": "82-practica-card-component.html",
+      "title": "Práctica · Tarjeta reutilizable",
+      "summary": "Estructura de card",
+      "type": "practice"
+    },
+    {
+      "id": "83-practica-list-patterns",
+      "file": "83-practica-list-patterns.html",
+      "title": "Práctica · Patrones de lista",
+      "summary": "nav + main + aside idea",
+      "type": "practice"
+    },
+    {
+      "id": "84-seo-structure",
+      "file": "84-seo-structure.html",
+      "title": "N4+ · Estructura para SEO",
+      "summary": "Jerarquía y enlaces",
+      "type": "lesson"
+    },
+    {
+      "id": "85-practica-seo-page",
+      "file": "85-practica-seo-page.html",
+      "title": "Práctica · Página lista para SEO",
+      "summary": "h1 + description mental",
+      "type": "practice"
+    },
+    {
+      "id": "86-practica-breadcrumbs",
+      "file": "86-practica-breadcrumbs.html",
+      "title": "Práctica · Migas de pan",
+      "summary": "nav de ruta",
+      "type": "practice"
+    },
+    {
+      "id": "87-tables-adv",
+      "file": "87-tables-adv.html",
+      "title": "Tablas accesibles",
+      "summary": "scope y caption",
+      "type": "lesson"
+    },
+    {
+      "id": "88-practica-table-a11y",
+      "file": "88-practica-table-a11y.html",
+      "title": "Práctica · Tabla accesible",
+      "summary": "caption + th",
+      "type": "practice"
+    },
+    {
+      "id": "89-practica-form-ux",
+      "file": "89-practica-form-ux.html",
+      "title": "Práctica · Formulario UX",
+      "summary": "placeholders y labels",
+      "type": "practice"
+    },
+    {
+      "id": "90-examen-ampliado-html",
+      "file": "90-examen-ampliado-html.html",
+      "title": "Examen ampliado HTML N3–N4",
+      "summary": "Estructura y a11y",
+      "type": "exam"
+    },
+    {
+      "id": "91-microdata-idea",
+      "file": "91-microdata-idea.html",
+      "title": "N4+ · Datos estructurados (idea)",
+      "summary": "schema en la web",
+      "type": "lesson"
+    },
+    {
+      "id": "92-practica-article-complete",
+      "file": "92-practica-article-complete.html",
+      "title": "Práctica · Artículo completo",
+      "summary": "Blog post",
+      "type": "practice"
+    },
+    {
+      "id": "93-practica-product-page",
+      "file": "93-practica-product-page.html",
+      "title": "Práctica · Ficha de producto",
+      "summary": "Producto simple",
+      "type": "practice"
+    },
+    {
+      "id": "94-practica-profile",
+      "file": "94-practica-profile.html",
+      "title": "Práctica · Perfil",
+      "summary": "Card de persona",
+      "type": "practice"
+    },
+    {
+      "id": "95-html-performance",
+      "file": "95-html-performance.html",
+      "title": "HTML y rendimiento (idea)",
+      "summary": "Menos es más",
+      "type": "lesson"
+    },
+    {
+      "id": "96-practica-clean-markup",
+      "file": "96-practica-clean-markup.html",
+      "title": "Práctica · Markup limpio",
+      "summary": "Sin div inútil",
+      "type": "practice"
+    },
+    {
+      "id": "97-practica-checklist-html",
+      "file": "97-practica-checklist-html.html",
+      "title": "Práctica · Checklist final",
+      "summary": "Repaso guiado",
+      "type": "practice"
+    },
+    {
+      "id": "98-practica-capstone-html-plus",
+      "file": "98-practica-capstone-html-plus.html",
+      "title": "Capstone+ HTML",
+      "summary": "Proyecto amplio",
+      "type": "practice"
+    },
+    {
+      "id": "99-practica-variante",
+      "file": "99-practica-variante.html",
+      "title": "Variante creativa",
+      "summary": "Libertad controlada",
+      "type": "practice"
+    },
+    {
+      "id": "100-examen-maestro-html",
+      "file": "100-examen-maestro-html.html",
+      "title": "Examen maestro HTML",
+      "summary": "Cierre ampliado",
       "type": "exam"
     }
   ]

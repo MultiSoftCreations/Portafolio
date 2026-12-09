@@ -2,8 +2,8 @@
   "id": "css",
   "title": "Introducción a CSS",
   "shortTitle": "CSS",
-  "description": "Aprende a dar estilo al HTML: colores, selectores, clases, tipografía y cajas. Prácticas con editor HTML+CSS (CSS lo escribes tú) y tu página se guarda entre pasos. Incluye Nivel 2 (pasos 21–40) con temas intermedios.",
-  "level": "Principiante → Nivel 2",
+  "description": "Aprende a dar estilo al HTML: colores, selectores, clases, tipografía y cajas. Prácticas con editor HTML+CSS (CSS lo escribes tú) y tu página se guarda entre pasos. Incluye Nivel 2 (pasos 21–40) con temas intermedios. Incluye Niveles 3 y 4 (pasos 41–80) y sistema de EXP. N3–N4 ampliados (hasta paso 100).",
+  "level": "Principiante → N4+",
   "language": "CSS",
   "lessons": [
     {
@@ -284,6 +284,426 @@
       "file": "40-examen-final-n2.html",
       "title": "Examen final N2 · CSS intermedio",
       "summary": "Caja, flex/grid, variables, responsive y hover. Mínimo 70%.",
+      "type": "exam"
+    },
+    {
+      "id": "41-position",
+      "file": "41-position.html",
+      "title": "Nivel 3 · Position",
+      "summary": "relative/absolute",
+      "type": "lesson"
+    },
+    {
+      "id": "42-practica-position",
+      "file": "42-practica-position.html",
+      "title": "Práctica N3 · Badge absolute",
+      "summary": "Esquina de tarjeta",
+      "type": "practice"
+    },
+    {
+      "id": "43-practica-sticky",
+      "file": "43-practica-sticky.html",
+      "title": "Práctica N3 · sticky",
+      "summary": "Cabecera pegajosa",
+      "type": "practice"
+    },
+    {
+      "id": "44-zindex",
+      "file": "44-zindex.html",
+      "title": "z-index y apilado",
+      "summary": "Quién queda encima",
+      "type": "lesson"
+    },
+    {
+      "id": "45-practica-z",
+      "file": "45-practica-z.html",
+      "title": "Práctica N3 · Capas",
+      "summary": "Dos cajas superpuestas",
+      "type": "practice"
+    },
+    {
+      "id": "46-practica-shadow",
+      "file": "46-practica-shadow.html",
+      "title": "Práctica N3 · Sombras",
+      "summary": "box-shadow",
+      "type": "practice"
+    },
+    {
+      "id": "47-filters",
+      "file": "47-filters.html",
+      "title": "Filtros CSS",
+      "summary": "brightness/contrast",
+      "type": "lesson"
+    },
+    {
+      "id": "48-practica-filter",
+      "file": "48-practica-filter.html",
+      "title": "Práctica N3 · filter",
+      "summary": "Hover con filter",
+      "type": "practice"
+    },
+    {
+      "id": "49-practica-opacity",
+      "file": "49-practica-opacity.html",
+      "title": "Práctica N3 · opacity",
+      "summary": "Transparencia",
+      "type": "practice"
+    },
+    {
+      "id": "50-examen-parcial-n3-css",
+      "file": "50-examen-parcial-n3-css.html",
+      "title": "Examen parcial N3 CSS",
+      "summary": "Position y capas",
+      "type": "exam"
+    },
+    {
+      "id": "51-clamp",
+      "file": "51-clamp.html",
+      "title": "Nivel 4 · clamp y fluid",
+      "summary": "Tipografía fluida",
+      "type": "lesson"
+    },
+    {
+      "id": "52-practica-clamp",
+      "file": "52-practica-clamp.html",
+      "title": "Práctica N4 · Título fluido",
+      "summary": "font-size clamp",
+      "type": "practice"
+    },
+    {
+      "id": "53-practica-min-max",
+      "file": "53-practica-min-max.html",
+      "title": "Práctica N4 · min/max width",
+      "summary": "Anchos acotados",
+      "type": "practice"
+    },
+    {
+      "id": "54-container",
+      "file": "54-container.html",
+      "title": "Contenedores y secciones",
+      "summary": "max-width layout",
+      "type": "lesson"
+    },
+    {
+      "id": "55-practica-layout",
+      "file": "55-practica-layout.html",
+      "title": "Práctica N4 · Layout de página",
+      "summary": "Header + main",
+      "type": "practice"
+    },
+    {
+      "id": "56-practica-card-grid",
+      "file": "56-practica-card-grid.html",
+      "title": "Práctica N4 · Grid de cards",
+      "summary": "3 tarjetas",
+      "type": "practice"
+    },
+    {
+      "id": "57-animation",
+      "file": "57-animation.html",
+      "title": "Animaciones simples",
+      "summary": "@keyframes",
+      "type": "lesson"
+    },
+    {
+      "id": "58-practica-anim",
+      "file": "58-practica-anim.html",
+      "title": "Práctica N4 · Fade-in",
+      "summary": "Animación entrada",
+      "type": "practice"
+    },
+    {
+      "id": "59-practica-integradora-css-n4",
+      "file": "59-practica-integradora-css-n4.html",
+      "title": "Integradora N4 CSS",
+      "summary": "UI pulida",
+      "type": "practice"
+    },
+    {
+      "id": "60-examen-n3n4-css",
+      "file": "60-examen-n3n4-css.html",
+      "title": "Examen N3–N4 CSS",
+      "summary": "Position a animación",
+      "type": "exam"
+    },
+    {
+      "id": "61-repaso-css",
+      "file": "61-repaso-css.html",
+      "title": "Repaso CSS 61",
+      "summary": "Afianza layout",
+      "type": "practice"
+    },
+    {
+      "id": "62-repaso-css",
+      "file": "62-repaso-css.html",
+      "title": "Repaso CSS 62",
+      "summary": "Afianza layout",
+      "type": "practice"
+    },
+    {
+      "id": "63-repaso-css",
+      "file": "63-repaso-css.html",
+      "title": "Repaso CSS 63",
+      "summary": "Afianza layout",
+      "type": "practice"
+    },
+    {
+      "id": "64-repaso-css",
+      "file": "64-repaso-css.html",
+      "title": "Repaso CSS 64",
+      "summary": "Afianza layout",
+      "type": "practice"
+    },
+    {
+      "id": "65-repaso-css",
+      "file": "65-repaso-css.html",
+      "title": "Repaso CSS 65",
+      "summary": "Afianza layout",
+      "type": "practice"
+    },
+    {
+      "id": "66-repaso-css",
+      "file": "66-repaso-css.html",
+      "title": "Repaso CSS 66",
+      "summary": "Afianza layout",
+      "type": "practice"
+    },
+    {
+      "id": "67-repaso-css",
+      "file": "67-repaso-css.html",
+      "title": "Repaso CSS 67",
+      "summary": "Afianza layout",
+      "type": "practice"
+    },
+    {
+      "id": "68-repaso-css",
+      "file": "68-repaso-css.html",
+      "title": "Repaso CSS 68",
+      "summary": "Afianza layout",
+      "type": "practice"
+    },
+    {
+      "id": "69-repaso-css",
+      "file": "69-repaso-css.html",
+      "title": "Repaso CSS 69",
+      "summary": "Afianza layout",
+      "type": "practice"
+    },
+    {
+      "id": "70-repaso-css",
+      "file": "70-repaso-css.html",
+      "title": "Repaso CSS 70",
+      "summary": "Afianza layout",
+      "type": "practice"
+    },
+    {
+      "id": "71-repaso-css",
+      "file": "71-repaso-css.html",
+      "title": "Repaso CSS 71",
+      "summary": "Afianza layout",
+      "type": "practice"
+    },
+    {
+      "id": "72-repaso-css",
+      "file": "72-repaso-css.html",
+      "title": "Repaso CSS 72",
+      "summary": "Afianza layout",
+      "type": "practice"
+    },
+    {
+      "id": "73-repaso-css",
+      "file": "73-repaso-css.html",
+      "title": "Repaso CSS 73",
+      "summary": "Afianza layout",
+      "type": "practice"
+    },
+    {
+      "id": "74-repaso-css",
+      "file": "74-repaso-css.html",
+      "title": "Repaso CSS 74",
+      "summary": "Afianza layout",
+      "type": "practice"
+    },
+    {
+      "id": "75-repaso-css",
+      "file": "75-repaso-css.html",
+      "title": "Repaso CSS 75",
+      "summary": "Afianza layout",
+      "type": "practice"
+    },
+    {
+      "id": "76-repaso-css",
+      "file": "76-repaso-css.html",
+      "title": "Repaso CSS 76",
+      "summary": "Afianza layout",
+      "type": "practice"
+    },
+    {
+      "id": "77-repaso-css",
+      "file": "77-repaso-css.html",
+      "title": "Repaso CSS 77",
+      "summary": "Afianza layout",
+      "type": "practice"
+    },
+    {
+      "id": "78-repaso-css",
+      "file": "78-repaso-css.html",
+      "title": "Repaso CSS 78",
+      "summary": "Afianza layout",
+      "type": "practice"
+    },
+    {
+      "id": "79-repaso-css",
+      "file": "79-repaso-css.html",
+      "title": "Repaso CSS 79",
+      "summary": "Afianza layout",
+      "type": "practice"
+    },
+    {
+      "id": "80-cierre-css",
+      "file": "80-cierre-css.html",
+      "title": "Examen cierre CSS",
+      "summary": "Evaluación global CSS",
+      "type": "exam"
+    },
+    {
+      "id": "81-custom-props-adv",
+      "file": "81-custom-props-adv.html",
+      "title": "N3+ · Variables avanzadas",
+      "summary": "Temas con :root",
+      "type": "lesson"
+    },
+    {
+      "id": "82-practica-theme",
+      "file": "82-practica-theme.html",
+      "title": "Práctica · Tema claro/oscuro",
+      "summary": "Dos paletas",
+      "type": "practice"
+    },
+    {
+      "id": "83-practica-buttons-system",
+      "file": "83-practica-buttons-system.html",
+      "title": "Práctica · Sistema de botones",
+      "summary": "primary/ghost",
+      "type": "practice"
+    },
+    {
+      "id": "84-container-queries-idea",
+      "file": "84-container-queries-idea.html",
+      "title": "N4+ · Container queries (idea)",
+      "summary": "El padre manda",
+      "type": "lesson"
+    },
+    {
+      "id": "85-practica-responsive-card",
+      "file": "85-practica-responsive-card.html",
+      "title": "Práctica · Card responsiva",
+      "summary": "De columna a fila",
+      "type": "practice"
+    },
+    {
+      "id": "86-practica-holy-grail",
+      "file": "86-practica-holy-grail.html",
+      "title": "Práctica · Layout clásico",
+      "summary": "Header/main/aside/footer",
+      "type": "practice"
+    },
+    {
+      "id": "87-scroll-snap",
+      "file": "87-scroll-snap.html",
+      "title": "scroll-snap (intro)",
+      "summary": "Carruseles suaves",
+      "type": "lesson"
+    },
+    {
+      "id": "88-practica-snap",
+      "file": "88-practica-snap.html",
+      "title": "Práctica · Secciones snap",
+      "summary": "Paneles al scroll",
+      "type": "practice"
+    },
+    {
+      "id": "89-practica-focus",
+      "file": "89-practica-focus.html",
+      "title": "Práctica · :focus-visible",
+      "summary": "Accesibilidad de foco",
+      "type": "practice"
+    },
+    {
+      "id": "90-examen-ampliado-css",
+      "file": "90-examen-ampliado-css.html",
+      "title": "Examen ampliado CSS N3–N4",
+      "summary": "Temas y layout",
+      "type": "exam"
+    },
+    {
+      "id": "91-aspect-ratio",
+      "file": "91-aspect-ratio.html",
+      "title": "aspect-ratio",
+      "summary": "Cajas proporcionales",
+      "type": "lesson"
+    },
+    {
+      "id": "92-practica-ratio",
+      "file": "92-practica-ratio.html",
+      "title": "Práctica · Media con ratio",
+      "summary": "16/9 o 1/1",
+      "type": "practice"
+    },
+    {
+      "id": "93-practica-navbar",
+      "file": "93-practica-navbar.html",
+      "title": "Práctica · Navbar",
+      "summary": "Barra superior",
+      "type": "practice"
+    },
+    {
+      "id": "94-practica-hero",
+      "file": "94-practica-hero.html",
+      "title": "Práctica · Hero",
+      "summary": "Bloque de impacto",
+      "type": "practice"
+    },
+    {
+      "id": "95-css-architecture",
+      "file": "95-css-architecture.html",
+      "title": "Arquitectura CSS (idea)",
+      "summary": "Orden y nombres",
+      "type": "lesson"
+    },
+    {
+      "id": "96-practica-bem-idea",
+      "file": "96-practica-bem-idea.html",
+      "title": "Práctica · Nombres claros",
+      "summary": "bloque__elemento",
+      "type": "practice"
+    },
+    {
+      "id": "97-practica-polish",
+      "file": "97-practica-polish.html",
+      "title": "Práctica · Pulido visual",
+      "summary": "Spacing y ritmo",
+      "type": "practice"
+    },
+    {
+      "id": "98-practica-capstone-css-plus",
+      "file": "98-practica-capstone-css-plus.html",
+      "title": "Capstone+ CSS",
+      "summary": "UI completa",
+      "type": "practice"
+    },
+    {
+      "id": "99-practica-variante-css",
+      "file": "99-practica-variante-css.html",
+      "title": "Variante creativa CSS",
+      "summary": "Otro estilo",
+      "type": "practice"
+    },
+    {
+      "id": "100-examen-maestro-css",
+      "file": "100-examen-maestro-css.html",
+      "title": "Examen maestro CSS",
+      "summary": "Cierre ampliado",
       "type": "exam"
     }
   ]
