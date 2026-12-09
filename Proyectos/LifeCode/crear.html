@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Práctica | LifeCode</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="create-page">
+    <header class="create-header">
+      <div class="create-header-left">
+        <a href="lecciones.html" class="back-btn" aria-label="Volver" style="width:36px;height:36px;font-size:1rem;">←</a>
+        <span class="create-title" id="create-title">Práctica</span>
+      </div>
+      <div class="create-header-actions">
+        <button type="button" class="btn btn-sm btn-help" id="btn-help">¿Necesitas ayuda?</button>
+        <button type="button" class="btn btn-sm btn-secondary" id="btn-complete" style="display:none">Marcar completada</button>
+        <button type="button" class="btn btn-sm btn-run" id="btn-run">Ejecutar</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="preview-panel">
+        <div class="panel-label">Resultado</div>
+        <div class="preview-area">
+          <div class="goal-box" id="goal-box" style="display:none;width:100%;max-width:280px;text-align:left"></div>
+          <div class="character-stage" id="character-stage">
+            <div class="character-empty" id="character-empty">
+              Escribe tu código y pulsa<br><strong>Ejecutar</strong>
+            </div>
+            <div class="char-body" id="char-body" style="display:none;">
+              <div class="char-hair" id="char-hair"></div>
+              <div class="char-head" id="char-head">
+                <div class="char-eyes">
+                  <div class="char-eye"></div>
+                  <div class="char-eye"></div>
+                </div>
+              </div>
+              <div class="char-torso" id="char-torso"></div>
+              <div class="char-legs">
+                <div class="char-leg"></div>
+                <div class="char-leg"></div>
+              </div>
+            </div>
+          </div>
+          <div class="character-info" id="character-info" style="display:none;">
+            <div class="char-name" id="info-nombre">—</div>
+            <div class="char-meta" id="info-meta">—</div>
+          </div>
+          <div id="output-log" style="width:100%;max-width:280px;margin-top:0.75rem;font-family:monospace;font-size:0.85rem;color:var(--text-muted);text-align:left;max-height:120px;overflow:auto;"></div>
+        </div>
+      </section>
+
+      <section class="editor-panel">
+        <div class="panel-label">Editor · Python (simulado)</div>
+        <div class="editor-wrapper">
+          <textarea id="code-editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+          <div class="editor-status" id="editor-status">Listo. Escribe tu código y pulsa Ejecutar.</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="help-modal">
+    <div class="modal">
+      <h2 id="help-title">¿Necesitas ayuda?</h2>
+      <div id="help-body"></div>
+      <button type="button" class="btn btn-primary modal-close" id="close-help">Entendido</button>
+    </div>
+  </div>
+
+  <script src="js/access.js"></script>
+  <script src="js/lessons.js"></script>
+  <script src="js/character.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

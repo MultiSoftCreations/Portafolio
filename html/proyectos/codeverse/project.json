@@ -1,0 +1,26 @@
+{
+  "id": "codeverse",
+  "name": "CODEVERSE",
+  "brand": "MultiSoftCreations",
+  "category": "Educación",
+  "status": "early_access",
+  "visibility": "public",
+  "featured": true,
+  "description": "Plataforma educativa de programación (v1.6.1). Academia con cursos de HTML/CSS, editor LIVE real (HTML, CSS, JS y Python con Pyodide), login con Google, progreso en la nube, túnel IA y panel de administración. Producto principal de MultiSoftCreations.",
+  "image": "img/portada.png",
+  "technologies": [
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "Python",
+    "Firebase"
+  ],
+  "links": {
+    "demo": "Proyectos/CODEVERSE_LIVE/index.html",
+    "repository": ""
+  },
+  "release": {
+    "type": "public",
+    "label": "Abrir CODEVERSE"
+  }
+}

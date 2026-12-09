@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecciones | LifeCode</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="lesson-page">
+    <header class="lesson-header">
+      <a href="index.html" class="back-btn" aria-label="Inicio">←</a>
+      <div>
+        <div style="font-size:0.8rem;color:var(--text-muted)">LifeCode v0.2.0</div>
+        <strong style="font-size:0.95rem">Tus lecciones</strong>
+      </div>
+      <a href="docs.html" class="btn btn-sm btn-secondary" style="margin-left:auto">Docs</a>
+    </header>
+
+    <main class="lesson-content" style="max-width:720px">
+      <p class="lesson-label">Ruta de aprendizaje</p>
+      <h1 style="margin-bottom:0.5rem">10 lecciones para crear tu vida</h1>
+      <p style="margin-bottom:2rem">Completa cada lección para desbloquear la siguiente. Todo se guarda en este dispositivo.</p>
+
+      <div id="lessons-list" class="lessons-list"></div>
+
+      <div style="margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--border)">
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.75rem">
+          Progreso: <strong id="progress-text">0 / 10</strong>
+        </p>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/access.js"></script>
+  <script src="js/lessons.js"></script>
+  <script>
+    if (!hasAccess()) { location.href = 'index.html'; }
+
+    const list = document.getElementById('lessons-list');
+    const progress = loadProgress();
+
+    LESSONS.forEach(lesson => {
+      const unlocked = isLessonUnlocked(lesson.id);
+      const completed = isLessonCompleted(lesson.id);
+
+      const card = document.createElement('a');
+      card.className = 'lesson-card' + (unlocked ? '' : ' locked') + (completed ? ' completed' : '');
+      card.href = unlocked ? lesson.file : '#';
+      if (!unlocked) card.addEventListener('click', e => e.preventDefault());
+
+      card.innerHTML = `
+        <div class="lesson-card-num">${lesson.id}</div>
+        <div class="lesson-card-body">
+          <div class="lesson-card-title">${lesson.title}</div>
+          <div class="lesson-card-sub">${lesson.subtitle}</div>
+        </div>
+        <div class="lesson-card-status">
+          ${completed ? '✓' : unlocked ? '→' : '🔒'}
+        </div>
+      `;
+      list.appendChild(card);
+    });
+
+    const done = progress.completed.length;
+    document.getElementById('progress-text').textContent = `${done} / 10`;
+    document.getElementById('progress-fill').style.width = `${(done / 10) * 100}%`;
+  </script>
+</body>
+</html>

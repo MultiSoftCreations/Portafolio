@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lección 9 — Bucles | LifeCode</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="lesson-page">
+    <header class="lesson-header">
+      <a href="lecciones.html" class="back-btn" aria-label="Volver">←</a>
+      <div>
+        <div style="font-size:0.8rem;color:var(--text-muted)">LifeCode · Lección 9</div>
+        <strong style="font-size:0.95rem">Bucles</strong>
+      </div>
+    </header>
+
+    <main class="lesson-content">
+      <p class="lesson-label">Lección 9</p>
+      <h1>Bucles: rutinas que se repiten</h1>
+      
+      <p>
+        Los <strong>bucles</strong> repiten acciones. Perfectos para simular los días,
+        una lista de tareas o recorrer el inventario.
+      </p>
+      <h2>for — recorrer una lista</h2>
+      <div class="code-block">
+        tareas = [<span class="string">"despertar"</span>, <span class="string">"comer"</span>, <span class="string">"estudiar"</span>]<br>
+        for tarea in tareas:<br>
+        &nbsp;&nbsp;print(<span class="string">"Ahora toca:"</span>, tarea)
+      </div>
+      <h2>while — repetir mientras se cumpla algo</h2>
+      <div class="code-block">
+        energía = <span class="number">30</span><br>
+        while energía &lt; <span class="number">100</span>:<br>
+        &nbsp;&nbsp;print(<span class="string">"Descansando..."</span>)<br>
+        &nbsp;&nbsp;energía += <span class="number">20</span>
+      </div>
+      <h2>Tu misión</h2>
+      <p>
+        Usa un <code>for</code> o un <code>while</code> para simular una rutina
+        o recorrer una lista de tu mundo.
+      </p>
+    
+      <div class="lesson-actions">
+        <a href="crear.html?l=9" class="btn btn-primary" id="btn-practice">Practicar bucles →</a>
+        <a href="lecciones.html" class="btn btn-secondary">Ver todas las lecciones</a>
+      </div>
+    </main>
+  </div>
+  <script src="js/access.js"></script>
+  <script src="js/lessons.js"></script>
+  <script>
+    if (!hasAccess()) location.href = 'index.html';
+    if (!isLessonUnlocked(9)) location.href = 'lecciones.html';
+  </script>
+</body>
+</html>

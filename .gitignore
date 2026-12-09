@@ -1,0 +1,38 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Local env / secrets (never commit real keys)
+.env
+.env.local
+firebase-adminsdk*.json
+**/serviceAccount*.json
+
+# Logs
+*.log
+npm-debug.log*
+# No subir READMEs ni documentación (no son código)
+**/README.md
+**/*.md
+**/*.txt
+
+# Túnel privado de IA (solo para Jarvis, nunca publicar)
+Proyectos/CODEVERSE_LIVE/ai-tunnel.html
+Proyectos/CODEVERSE_LIVE/CODEVERSE_AI_Tunnel.zip
+Proyectos/CODEVERSE_LIVE/CODEVERSE_Login_Google.zip
+Proyectos/SPACE_STRIKE/AI_ACCESS/
+
+# Backend y despliegue que no van en GitHub Pages
+Proyectos/Jarvis-Vortex/
+Proyectos/SPACE_STRIKE/netlify/
+Proyectos/SPACE_STRIKE/firestore.rules
+
+# Códigos y panel de administrador de Space Strike
+Proyectos/SPACE_STRIKE/html/admin-codes.html
+Proyectos/SPACE_STRIKE/javascript/managers/admin-control.js

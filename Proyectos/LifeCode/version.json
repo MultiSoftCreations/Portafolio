@@ -1,0 +1,9 @@
+{
+  "name": "LifeCode",
+  "version": "0.2.0",
+  "status": "early_access",
+  "description": "RPG pixel art sandbox donde aprendes a programar construyendo tu propia vida",
+  "release_date": "2026-12-01",
+  "access_code": "LIFECODE",
+  "lessons": 10
+}

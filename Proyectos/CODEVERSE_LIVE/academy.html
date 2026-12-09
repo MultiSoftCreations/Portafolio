@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script src="js/cache-version.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Academia CODEVERSE — Cursos y ejercicios de programación." />
+  <meta name="theme-color" content="#0a0a0f" />
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <title>Academia — CODEVERSE</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/courses.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <img src="assets/img/codeverse-logo.png" alt="CODEVERSE" class="logo__img" />
+        <span class="logo__text">CODEVERSE</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="index.html" class="nav__link">Inicio</a>
+        <a href="academy.html" class="nav__link active">Academia</a>
+        <a href="live.html" class="nav__link">LIVE</a>
+        <a href="community.html" class="nav__link">Comunidad</a>
+        <a href="dashboard.html" class="nav__link">Dashboard</a>
+        <a href="live.html" class="nav__link nav__link--cta">Abrir LIVE</a>
+      </nav>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <div class="page__header">
+        <p class="page__eyebrow">Academia</p>
+        <h1 class="page__title">Aprende haciendo</h1>
+        <p class="page__desc">
+          Cursos por niveles. Las lecciones se desbloquean en orden y tu progreso se guarda en la nube.
+        </p>
+      </div>
+
+      <div id="courses-root">
+        <p class="meta">Cargando cursos…</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand-block">
+          <div class="footer__product">
+            <img src="assets/img/codeverse-logo.png" alt="CODEVERSE" class="footer__logo-product" />
+            <div><strong>CODEVERSE</strong><span>Aprender · Programar · Comprender · Compartir</span></div>
+          </div>
+          <div class="footer__brand">
+            <img src="assets/img/msc-logo.jpg" alt="MultiSoftCreations" class="footer__logo-brand" />
+            <div><strong>MultiSoftCreations</strong><span>Software · Solutions · Innovation</span></div>
+          </div>
+        </div>
+        <div class="footer__links">
+          <a href="privacidad.html">Aviso de Privacidad</a>
+          <a href="terminos.html">Términos de Uso</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2026 CODEVERSE · Un producto de <strong>MultiSoftCreations</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { protectPage } from "./js/auth-guard.js";
+    import { loadCourse, loadProgress, isLessonUnlocked, isLessonCompleted, courseFolder } from "./js/courses.js";
+    import { gatePage, evaluateAccess, showAccessBlock } from "./js/site-access.js";
+
+    await protectPage({ allowAI: true });
+
+    const root = document.getElementById("courses-root");
+    // Comprobar acceso a cursos SIN cortar el módulo a ciegas:
+    // si está bloqueado, mostramos el aviso y un mensaje claro (no "Cargando…").
+    const access = await evaluateAccess("courses");
+    if (!access.ok) {
+      showAccessBlock({ title: access.title, message: access.message });
+      if (root) {
+        root.innerHTML = `<div class="course-hero"><h2>${access.title || "Cursos no disponibles"}</h2><p class="meta">${access.message || ""}</p></div>`;
+      }
+    } else {
+    const params = new URLSearchParams(window.location.search);
+    const focus = (params.get("course") || "").toLowerCase();
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    const typeLabel = (t) => ({ lesson: "Lección", practice: "Práctica", exam: "Examen" }[t] || "Paso");
+
+    async function renderCourse(courseId, openByDefault) {
+      const course = await loadCourse(courseId);
+      const progress = await loadProgress(courseId);
+      const total = course.lessons.length;
+      const done = (progress.completedLessons || []).filter((id) =>
+        course.lessons.some((l) => l.id === id)
+      ).length;
+
+      const rows = course.lessons
+        .map((lesson, index) => {
+          const unlocked = isLessonUnlocked(course, progress, lesson.id);
+          const completed = isLessonCompleted(progress, lesson.id);
+          const href = unlocked ? `Cursos/${courseFolder(courseId)}/${lesson.file}` : "#";
+          const state = completed ? "Completada" : unlocked ? "Disponible" : "Bloqueada";
+          const cls = [
+            "lesson-row",
+            completed ? "is-done" : "",
+            !unlocked ? "is-locked" : ""
+          ].filter(Boolean).join(" ");
+          const tag = unlocked ? "a" : "div";
+          const kind = typeLabel(lesson.type);
+          const typeCls = escapeHtml(lesson.type || "lesson");
+          return `<${tag} class="${cls}" ${unlocked ? `href="${href}"` : `aria-disabled="true"`}>
+            <div class="lesson-row__main">
+              <strong><span class="type-pill type-pill--${typeCls}">${kind}</span> ${index + 1}. ${escapeHtml(lesson.title)}</strong>
+              <span>${escapeHtml(lesson.summary || "")}</span>
+            </div>
+            <span class="lesson-row__state">${state}</span>
+          </${tag}>`;
+        })
+        .join("");
+
+      const src =
+        progress.source === "cloud"
+          ? "· guardado en la nube"
+          : progress.source === "ai_tunnel"
+            ? "· progreso sesión IA (pruebas)"
+            : "· inicia sesión para sincronizar";
+
+      const isOpen = !!openByDefault;
+      return `
+        <section class="course-acc" id="course-${escapeHtml(courseId)}" data-course-acc>
+          <button type="button" class="course-acc__btn" aria-expanded="${isOpen ? "true" : "false"}" data-acc-toggle>
+            <div class="course-acc__btn-main">
+              <span class="course-hero__badge">${escapeHtml(course.level)} · ${escapeHtml(course.language)}</span>
+              <h2 class="course-acc__title">${escapeHtml(course.title)}</h2>
+              <p class="course-acc__desc">${escapeHtml(course.description)}</p>
+              <p class="course-progress">Progreso: <strong>${done}</strong> de <strong>${total}</strong> pasos ${src}</p>
+            </div>
+            <span class="course-acc__chev" aria-hidden="true">${isOpen ? "▾" : "▸"}</span>
+          </button>
+          <div class="course-acc__panel" ${isOpen ? "" : "hidden"}>
+            <div class="lessons-list">${rows}</div>
+          </div>
+        </section>`;
+    }
+
+    try {
+      const ids = ["html", "css", "js", "python"];
+      const blocks = [];
+      for (const id of ids) {
+        try {
+          blocks.push(await renderCourse(id, focus === id));
+        } catch (err) {
+          blocks.push(`<section class="course-acc"><h2>${id.toUpperCase()}</h2><p class="meta">No disponible: ${escapeHtml(err.message || "")}</p></section>`);
+        }
+      }
+      root.innerHTML = `<div class="course-acc-list">${blocks.join("")}</div>`;
+
+      root.querySelectorAll("[data-acc-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const section = btn.closest("[data-course-acc]");
+          const panel = section.querySelector(".course-acc__panel");
+          const open = btn.getAttribute("aria-expanded") === "true";
+          // Cerrar otros (acordeón: uno abierto a la vez)
+          root.querySelectorAll("[data-course-acc]").forEach((s) => {
+            const b = s.querySelector("[data-acc-toggle]");
+            const p = s.querySelector(".course-acc__panel");
+            const chev = s.querySelector(".course-acc__chev");
+            if (s === section) return;
+            if (b) b.setAttribute("aria-expanded", "false");
+            if (p) p.hidden = true;
+            if (chev) chev.textContent = "▸";
+          });
+          btn.setAttribute("aria-expanded", open ? "false" : "true");
+          if (panel) panel.hidden = open;
+          const chev = btn.querySelector(".course-acc__chev");
+          if (chev) chev.textContent = open ? "▸" : "▾";
+          if (!open && section) {
+            section.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      if (["html", "css", "js", "python"].includes(focus)) {
+        const el = document.getElementById("course-" + focus);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    } catch (err) {
+      console.error(err);
+      root.innerHTML = `<p class="meta">No se pudieron cargar los cursos. ${escapeHtml(err.message || "")}</p>`;
+    }
+    } // fin acceso permitido
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>
