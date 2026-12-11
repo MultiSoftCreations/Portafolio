@@ -1,6 +1,6 @@
 {
-  "version": "1.12.2",
+  "version": "1.13.0",
   "name": "CODEVERSE LIVE",
   "updatedAt": "2026-12-11",
-  "notes": "Jarvis audit: economía no bloquea Academia; course.json cacheable; render progresivo; +EXP visible; textos y móvil"
+  "notes": "Firebase unificado multisoftcreationsdatabase; botón Mudar datos de Google; reglas y migración legacy→CODEVERSE"
 }
