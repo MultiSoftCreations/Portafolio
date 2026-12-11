@@ -4,6 +4,8 @@
 import { onUserChanged, getCurrentUser, hasValidAITunnelSession, getAITunnelInfo } from "./auth.js";
 import { gatePage } from "./site-access.js";
 import { getCourseProgress, saveCourseProgress } from "./projects.js";
+import { levelProgress, xpRewardForLesson, applyXp } from "./xp.js";
+import { loadWallet, grantCoins, coinsForLesson, activeXpMultiplier } from "./economy.js";
 
 
 /**
@@ -30,7 +32,11 @@ export function courseFolder(courseId) {
     html: "HTML",
     css: "CSS",
     js: "JS",
-    python: "Python"
+    python: "Python",
+    "html-int": "HTML2",
+    "css-int": "CSS2",
+    "js-int": "JS2",
+    "python-int": "Python2"
   };
   const id = String(courseId || "").toLowerCase();
   return map[id] || String(courseId || "").toUpperCase();
@@ -68,7 +74,10 @@ export function emptyProgress() {
   return {
     completedLessons: [],
     currentLessonId: null,
-    updatedAt: null
+    updatedAt: null,
+    xp: 0,
+    /** Multiplicadores opcionales (eventos, racha, tiempo). Ej: { event: 1.5 } */
+    xpMultipliers: {}
   };
 }
 
@@ -102,12 +111,16 @@ export async function loadProgress(courseId) {
   try {
     const remote = await getCourseProgress(courseId);
     if (!remote) return { ...local, source: "local" };
+    const remoteXp = Math.max(0, Math.floor(Number(remote.xp) || 0));
+    const localXp = Math.max(0, Math.floor(Number(local.xp) || 0));
     const merged = {
       completedLessons: Array.isArray(remote.completedLessons)
         ? remote.completedLessons
         : local.completedLessons || [],
       currentLessonId: remote.currentLessonId || local.currentLessonId || null,
       updatedAt: remote.updatedAt || null,
+      xp: Math.max(remoteXp, localXp),
+      xpMultipliers: remote.xpMultipliers || local.xpMultipliers || {},
       source: "cloud"
     };
     try {
@@ -126,7 +139,9 @@ export async function loadProgress(courseId) {
 export async function persistProgress(courseId, progress) {
   const payload = {
     completedLessons: progress.completedLessons || [],
-    currentLessonId: progress.currentLessonId || null
+    currentLessonId: progress.currentLessonId || null,
+    xp: Math.max(0, Math.floor(Number(progress.xp) || 0)),
+    xpMultipliers: progress.xpMultipliers || {}
   };
   const localKey = progressStorageKey(courseId);
   try {
@@ -179,15 +194,53 @@ export function isLessonCompleted(progress, lessonId) {
 export async function completeLesson(course, lessonId) {
   const progress = await loadProgress(course.id);
   const completed = new Set(progress.completedLessons || []);
-  completed.add(lessonId);
-
+  const already = completed.has(lessonId);
   const idx = lessonIndex(course, lessonId);
-  const next = course.lessons[idx + 1];
+  const lesson = (course.lessons || []).find((l) => l.id === lessonId) || { type: "lesson" };
+
+  let gained = 0;
+  let leveledUp = false;
+  let prevLevel = levelProgress(progress.xp || 0).level;
+  let coinsGained = 0;
+  if (!already && idx >= 0) {
+    completed.add(lessonId);
+    const base = xpRewardForLesson(lesson, idx, {});
+    let mults = { ...(progress.xpMultipliers || {}) };
+    try {
+      const wallet = await loadWallet();
+      const boost = activeXpMultiplier(wallet);
+      if (boost > 1) mults.shopBoost = boost;
+    } catch (_) {}
+    gained = applyXp(base, mults);
+    progress.xp = Math.max(0, Math.floor(Number(progress.xp) || 0)) + gained;
+    coinsGained = coinsForLesson(lesson);
+    try { await grantCoins(coinsGained); } catch (_) {}
+  }
+  const nextLevel = levelProgress(progress.xp || 0).level;
+  leveledUp = nextLevel > prevLevel;
+
+  const lessons = course.lessons || [];
+  let currentLessonId = progress.currentLessonId;
+  if (idx >= 0 && idx + 1 < lessons.length) {
+    currentLessonId = lessons[idx + 1].id;
+  } else if (idx >= 0) {
+    currentLessonId = lessonId;
+  }
+
   const updated = {
+    ...progress,
     completedLessons: Array.from(completed),
-    currentLessonId: next ? next.id : lessonId
+    currentLessonId,
+    xp: Math.max(0, Math.floor(Number(progress.xp) || 0))
   };
-  return persistProgress(course.id, updated);
+  const saved = await persistProgress(course.id, updated);
+  return {
+    ...saved,
+    xpGained: gained,
+    coinsGained: coinsGained || 0,
+    leveledUp,
+    levelInfo: levelProgress(saved.xp || updated.xp || 0)
+  };
 }
 
 /**
@@ -237,3 +290,7 @@ export async function guardLessonPage(courseId, lessonId) {
 export function courseListPath() {
   return "academy.html";
 }
+
+
+/** Reexport del sistema de niveles (Academia / lecciones) */
+export { levelProgress, xpRewardForLesson, applyXp } from "./xp.js";

@@ -441,3 +441,116 @@
 .course-acc__panel .lessons-list {
   margin-top: 12px;
 }
+
+
+/* EXP / niveles por curso */
+.xp-block {
+  margin-top: 10px;
+  max-width: 320px;
+}
+.xp-block__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.xp-block__level {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #c4b5fd;
+}
+.xp-block__xp {
+  font-size: 0.8rem;
+  color: #a0a0b0;
+  font-variant-numeric: tabular-nums;
+}
+.xp-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: #1c1c28;
+  overflow: hidden;
+  border: 1px solid #2a2a3a;
+}
+.xp-bar__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6366f1, #a78bfa);
+  transition: width 0.35s ease;
+}
+.xp-block__hint {
+  margin: 4px 0 0;
+  font-size: 0.72rem;
+  color: #6b6b7b;
+}
+
+/* Economía / tienda / donaciones */
+.economy-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.1rem;
+  margin: 0 0 1.25rem;
+  border-radius: 12px;
+  background: rgba(196, 30, 58, 0.08);
+  border: 1px solid rgba(196, 30, 58, 0.25);
+}
+.economy-bar__label {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+}
+.economy-bar__coins strong,
+.economy-bar__boost strong {
+  font-size: 1.15rem;
+}
+.economy-bar__actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.shop-panel {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.15rem;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.shop-panel__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+.shop-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.donate-card {
+  margin: 2rem 0 1rem;
+  padding: 1.25rem 1.25rem;
+  border-radius: 14px;
+  border: 1px dashed rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.02);
+}
+.course-acc--lang > .course-acc__btn--lang {
+  background: linear-gradient(180deg, rgba(196,30,58,0.12), rgba(255,255,255,0.02));
+}
+.course-acc-list--nested {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.5rem 0 0.25rem;
+}
+.course-acc--track .course-acc__title {
+  font-size: 1.05rem;
+}
