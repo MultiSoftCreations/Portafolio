@@ -108,7 +108,7 @@
             name: "ASALTO CEMPASÚCHIL",
             desc: "Asalto en tonos de ofrenda. Solo naves no especiales.",
             ships: ["assault", "phoenix"],
-            sprite: "../img/texturas-especiales/evento-muertos/assault.png",
+            sprite: "../img/texturas-especiales/assault.png",
             event: "dia_muertos"
         },
         muertos_interceptor: {
@@ -116,7 +116,7 @@
             name: "INTERCEPTOR OFRENDA",
             desc: "Interceptor temático Día de Muertos.",
             ships: ["interceptor", "voidrunner"],
-            sprite: "../img/texturas-especiales/evento-muertos/interceptor.png",
+            sprite: "../img/texturas-especiales/interceptor.png",
             event: "dia_muertos"
         },
         muertos_tank: {
@@ -124,7 +124,7 @@
             name: "TANQUE CALAVERA",
             desc: "Tanque en colores de altar.",
             ships: ["tank", "vt03"],
-            sprite: "../img/texturas-especiales/evento-muertos/tank.png",
+            sprite: "../img/texturas-especiales/tank.png",
             event: "dia_muertos"
         },
         muertos_spectre: {
@@ -132,7 +132,7 @@
             name: "SPECTRE VELADA",
             desc: "Spectre en púrpura y cempasúchil.",
             ships: ["spectre", "voidrunner"],
-            sprite: "../img/texturas-especiales/evento-muertos/spectre.png",
+            sprite: "../img/texturas-especiales/spectre.png",
             event: "dia_muertos"
         },
         muertos_destroyer: {
@@ -140,7 +140,7 @@
             name: "DESTRUCTOR ALTAREÑO",
             desc: "Destructor temático del evento.",
             ships: ["destroyer", "vt03", "phoenix"],
-            sprite: "../img/texturas-especiales/evento-muertos/destroyer.png",
+            sprite: "../img/texturas-especiales/destroyer.png",
             event: "dia_muertos"
         },
         muertos_vt03: {
@@ -148,7 +148,7 @@
             name: "VT-03 NOCHE DE MUERTOS",
             desc: "Skin premium VT-03 del evento.",
             ships: ["vt03"],
-            sprite: "../img/texturas-especiales/evento-muertos/vt03.png",
+            sprite: "../img/texturas-especiales/vt03.png",
             event: "dia_muertos"
         },
         muertos_phoenix: {
@@ -156,7 +156,7 @@
             name: "PHOENIX OFRENDA",
             desc: "Skin premium Phoenix del evento.",
             ships: ["phoenix"],
-            sprite: "../img/texturas-especiales/evento-muertos/phoenix.png",
+            sprite: "../img/texturas-especiales/phoenix.png",
             event: "dia_muertos"
         },
         muertos_voidrunner: {
@@ -164,7 +164,7 @@
             name: "VOID RUNNER VELATORIO",
             desc: "Skin premium Void Runner del evento.",
             ships: ["voidrunner"],
-            sprite: "../img/texturas-especiales/evento-muertos/voidrunner.png",
+            sprite: "../img/texturas-especiales/voidrunner.png",
             event: "dia_muertos"
         },
 

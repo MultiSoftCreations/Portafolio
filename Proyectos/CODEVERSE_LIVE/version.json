@@ -1,6 +1,6 @@
 {
-  "version": "1.13.0",
+  "version": "1.13.1",
   "name": "CODEVERSE LIVE",
   "updatedAt": "2026-12-11",
-  "notes": "Firebase unificado multisoftcreationsdatabase; botón Mudar datos de Google; reglas y migración legacy→CODEVERSE"
+  "notes": "Hotfix: botón Mudar datos en login; guard null; academy </script>; Space unificado + skins paths"
 }

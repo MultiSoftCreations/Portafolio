@@ -71,14 +71,14 @@
         "img/texturas-especiales/skins/horror_delta.png",
         "img/texturas-especiales/skins/horror_freddy_heavy.png",
         "img/texturas-especiales/skins/horror_freddy_delta.png",
-        "img/texturas-especiales/evento-muertos/assault.png",
-        "img/texturas-especiales/evento-muertos/interceptor.png",
-        "img/texturas-especiales/evento-muertos/tank.png",
-        "img/texturas-especiales/evento-muertos/spectre.png",
-        "img/texturas-especiales/evento-muertos/destroyer.png",
-        "img/texturas-especiales/evento-muertos/vt03.png",
-        "img/texturas-especiales/evento-muertos/phoenix.png",
-        "img/texturas-especiales/evento-muertos/voidrunner.png"
+        "img/texturas-especiales/assault.png",
+        "img/texturas-especiales/interceptor.png",
+        "img/texturas-especiales/tank.png",
+        "img/texturas-especiales/spectre.png",
+        "img/texturas-especiales/destroyer.png",
+        "img/texturas-especiales/vt03.png",
+        "img/texturas-especiales/phoenix.png",
+        "img/texturas-especiales/voidrunner.png"
     ];
 
     var state = {

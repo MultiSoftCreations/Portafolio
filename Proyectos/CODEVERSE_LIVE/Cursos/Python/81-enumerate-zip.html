@@ -97,7 +97,7 @@
           }
           const idx = course.lessons.findIndex((l) => l.id === LESSON_ID);
           const next = course.lessons[idx + 1];
-          if (next) setTimeout(() => { window.location.href = next.file; }, result.xpGained ? 700 : 0);
+          if (next) setTimeout(() => { window.location.href = next.file; }, result.xpGained ? 2000 : 0);
           else {
             status.textContent = (status.textContent ? status.textContent + " · " : "") + "¡Curso completado!";
             setTimeout(() => { window.location.href = "../../academy.html?course=python"; }, 1200);

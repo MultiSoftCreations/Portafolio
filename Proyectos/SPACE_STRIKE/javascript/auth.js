@@ -1,6 +1,17 @@
 /* SPACE STRIKE 2.4.0 — Google Auth + cloud progress (Firebase) */
 (function () {
+    /* Base unificada MultiSoftCreations (1.13.1) */
     var firebaseConfig = {
+        apiKey: "AIzaSyDXRR0MVoc-2dLABjEZjbqZoHOXtqP2n-4",
+        authDomain: "multisoftcreationsdatabase.firebaseapp.com",
+        projectId: "multisoftcreationsdatabase",
+        storageBucket: "multisoftcreationsdatabase.firebasestorage.app",
+        messagingSenderId: "448107615117",
+        appId: "1:448107615117:web:bdce9c1cf6108bac88e3c4",
+        measurementId: "G-PQFHCBG6EZ"
+    };
+    /* Legacy solo para mudanza de datos */
+    var legacyFirebaseConfig = {
         apiKey: "AIzaSyAvphMu9hP94TxCWbhiyAHZJtUHiwBrU1Y",
         authDomain: "space-strike-2b542.firebaseapp.com",
         projectId: "space-strike-2b542",
@@ -9,6 +20,7 @@
         appId: "1:274515632428:web:c72fb66c2df01929128c89",
         measurementId: "G-96LB3982K3"
     };
+    var SPACE_COLLECTION = "Space_Strike";
 
     var auth = null;
     var db = null;
@@ -187,7 +199,9 @@
         var data = collectLocalProgress();
         data.email = u.email || null;
         data.uid = u.uid;
-        return db.collection("users").doc(u.uid).set(data, { merge: true }).then(function () {
+        var w1 = db.collection("users").doc(u.uid).set(data, { merge: true });
+        var w2 = db.collection(SPACE_COLLECTION).doc(u.uid).set(data, { merge: true });
+        return Promise.all([w1, w2]).then(function () {
             return { ok: true };
         }).catch(function (err) {
             console.warn("[Auth] push", err);
@@ -273,6 +287,54 @@
         queuePush: queuePush,
         pull: pullCloud,
         isLoggedIn: function () { return !!currentUser(); }
+    };
+
+
+    /** Mudar datos desde space-strike-2b542 → base unificada */
+    window.migrateSpaceStrikeFromGoogle = function (onProgress) {
+        var log = function (m) { if (typeof onProgress === "function") onProgress(m); };
+        return init().then(function () {
+            log("Conectando base legacy…");
+            var legacyApp;
+            try { legacyApp = firebase.app("space-legacy"); }
+            catch (e) { legacyApp = firebase.initializeApp(legacyFirebaseConfig, "space-legacy"); }
+            var legAuth = legacyApp.auth();
+            var legDb = legacyApp.firestore();
+            var provider = new firebase.auth.GoogleAuthProvider();
+            var pLeg = legAuth.currentUser
+                ? Promise.resolve(legAuth.currentUser)
+                : legAuth.signInWithPopup(provider).then(function (c) { return c.user; });
+            return pLeg.then(function (legUser) {
+                log("Legacy: " + (legUser.email || legUser.uid));
+                var pNew = auth.currentUser
+                    ? Promise.resolve(auth.currentUser)
+                    : auth.signInWithPopup(provider).then(function (c) { return c.user; });
+                return pNew.then(function (newUser) {
+                    if (legUser.email && newUser.email &&
+                        legUser.email.toLowerCase() !== newUser.email.toLowerCase()) {
+                        throw new Error("Usa la misma cuenta de Google en ambas bases.");
+                    }
+                    log("Copiando progreso…");
+                    return legDb.collection("users").doc(legUser.uid).get().then(function (snap) {
+                        var data = snap.exists ? snap.data() : {};
+                        data.migratedAt = firebase.firestore.FieldValue.serverTimestamp();
+                        data.migratedFrom = "space-strike-2b542";
+                        data.legacyUid = legUser.uid;
+                        return Promise.all([
+                            db.collection(SPACE_COLLECTION).doc(newUser.uid).set(data, { merge: true }),
+                            db.collection("users").doc(newUser.uid).set({
+                                email: newUser.email || null,
+                                displayName: newUser.displayName || null,
+                                migration: { spaceStrike: { done: true, legacyUid: legUser.uid } }
+                            }, { merge: true })
+                        ]).then(function () {
+                            log("Mudanza completada.");
+                            return { legacyUid: legUser.uid, newUid: newUser.uid };
+                        });
+                    });
+                });
+            });
+        });
     };
 
     init();

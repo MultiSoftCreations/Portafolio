@@ -104,7 +104,7 @@ a:hover { color: gold; }</code></pre>
           status.textContent = parts.join(" · ") || "Guardado";
           const idx = course.lessons.findIndex((l) => l.id === LESSON_ID);
           const next = course.lessons[idx + 1];
-          if (next) setTimeout(() => { window.location.href = next.file; }, parts.length ? 900 : 0);
+          if (next) setTimeout(() => { window.location.href = next.file; }, parts.length ? 2000 : 0);
           else {
             status.textContent = (status.textContent ? status.textContent + " · " : "") + "¡Curso completado!";
             setTimeout(() => { window.location.href = "../../academy.html?course=" + COURSE_ID; }, 1200);
