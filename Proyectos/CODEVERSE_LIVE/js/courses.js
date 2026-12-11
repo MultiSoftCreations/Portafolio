@@ -5,7 +5,6 @@ import { onUserChanged, getCurrentUser, hasValidAITunnelSession, getAITunnelInfo
 import { gatePage } from "./site-access.js";
 import { getCourseProgress, saveCourseProgress } from "./projects.js";
 import { levelProgress, xpRewardForLesson, applyXp } from "./xp.js";
-import { loadWallet, grantCoins, coinsForLesson, activeXpMultiplier } from "./economy.js";
 
 
 /**
@@ -61,8 +60,13 @@ export function courseManifestPath(courseId, basePath) {
 export async function loadCourse(courseId, basePath = `Cursos/${courseId.toUpperCase()}`) {
   // Rutas siempre desde la raíz de CODEVERSE_LIVE (no relativas a la lección)
   const rel = courseManifestPath(courseId, basePath);
-  const url = liveUrl(rel) + "?t=" + Date.now();
-  const res = await fetch(url, { cache: "no-store" });
+  // Caché normal + ?v=versión (cache-version.js invalida al cambiar version.json)
+  const ver = (typeof window !== "undefined" && window.CODEVERSE_VERSION)
+    ? String(window.CODEVERSE_VERSION)
+    : "";
+  const q = ver ? ("?v=" + encodeURIComponent(ver)) : "";
+  const url = liveUrl(rel) + q;
+  const res = await fetch(url);
   if (!res.ok) throw new Error("No se pudo cargar el curso: " + courseId + " (" + url + ")");
   return res.json();
 }
@@ -206,15 +210,17 @@ export async function completeLesson(course, lessonId) {
     completed.add(lessonId);
     const base = xpRewardForLesson(lesson, idx, {});
     let mults = { ...(progress.xpMultipliers || {}) };
+    // Economía opcional: si falla o no está el archivo, el curso sigue
     try {
-      const wallet = await loadWallet();
-      const boost = activeXpMultiplier(wallet);
+      const eco = await import("./economy.js");
+      const wallet = await eco.loadWallet();
+      const boost = eco.activeXpMultiplier(wallet);
       if (boost > 1) mults.shopBoost = boost;
+      coinsGained = eco.coinsForLesson(lesson);
+      if (coinsGained) await eco.grantCoins(coinsGained);
     } catch (_) {}
     gained = applyXp(base, mults);
     progress.xp = Math.max(0, Math.floor(Number(progress.xp) || 0)) + gained;
-    coinsGained = coinsForLesson(lesson);
-    try { await grantCoins(coinsGained); } catch (_) {}
   }
   const nextLevel = levelProgress(progress.xp || 0).level;
   leveledUp = nextLevel > prevLevel;

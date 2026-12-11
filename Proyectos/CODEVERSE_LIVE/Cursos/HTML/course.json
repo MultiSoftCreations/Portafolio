@@ -2,8 +2,8 @@
   "id": "html",
   "title": "Introducción a HTML",
   "shortTitle": "HTML",
-  "description": "Curso práctico de HTML desde cero: lecciones, prácticas en dos partes, mini editor y exámenes. Aprende haciendo, no solo leyendo. Incluye Nivel 2 (pasos 21–40) con temas intermedios. Incluye Niveles 3 y 4 (pasos 41–80) y sistema de EXP. N3–N4 ampliados (hasta paso 100).",
-  "level": "Principiante → N4+",
+  "description": "Curso práctico de HTML desde cero: lecciones, prácticas en dos partes, mini editor y exámenes. Aprende haciendo, no solo leyendo. 100 pasos, con sistema de EXP y monedas.",
+  "level": "Principiante",
   "language": "HTML",
   "lessons": [
     {
@@ -569,7 +569,7 @@
     {
       "id": "81-web-components-idea",
       "file": "81-web-components-idea.html",
-      "title": "N3+ · Componentes web (idea)",
+      "title": "N3+ · Componentes web",
       "summary": "Custom elements concepto",
       "type": "lesson"
     },
@@ -639,7 +639,7 @@
     {
       "id": "91-microdata-idea",
       "file": "91-microdata-idea.html",
-      "title": "N4+ · Datos estructurados (idea)",
+      "title": "N4+ · Datos estructurados",
       "summary": "schema en la web",
       "type": "lesson"
     },
@@ -667,7 +667,7 @@
     {
       "id": "95-html-performance",
       "file": "95-html-performance.html",
-      "title": "HTML y rendimiento (idea)",
+      "title": "HTML y rendimiento",
       "summary": "Menos es más",
       "type": "lesson"
     },
@@ -706,5 +706,7 @@
       "summary": "Cierre ampliado",
       "type": "exam"
     }
-  ]
+  ],
+  "track": "principiante",
+  "totalLessons": 100
 }

@@ -554,3 +554,41 @@
 .course-acc--track .course-acc__title {
   font-size: 1.05rem;
 }
+
+
+/* Filas de lección en móvil: número + título juntos */
+.lesson-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+.lesson-row__main {
+  min-width: 0;
+  flex: 1;
+}
+.lesson-row__main strong {
+  display: inline;
+  line-height: 1.35;
+}
+.lesson-row__main strong .type-pill {
+  margin-right: 0.25rem;
+}
+.lesson-row__num {
+  white-space: nowrap;
+}
+.lesson-row__state {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  opacity: 0.85;
+  margin-top: 0.15rem;
+}
+@media (max-width: 480px) {
+  .lesson-row {
+    flex-wrap: nowrap;
+  }
+  .lesson-row__state {
+    max-width: 34%;
+    text-align: right;
+  }
+}

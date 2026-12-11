@@ -80,7 +80,7 @@
     {
       "id": "11-async-idea",
       "file": "11-async-idea.html",
-      "title": "Asincronía (idea)",
+      "title": "Asincronía",
       "summary": "no bloquear",
       "type": "lesson"
     },
@@ -276,7 +276,7 @@
     {
       "id": "39-practica-debounce-idea",
       "file": "39-practica-debounce-idea.html",
-      "title": "Práctica · Debounce (idea)",
+      "title": "Práctica · Debounce",
       "summary": "No reaccionar a cada tecla.",
       "type": "practice"
     },
@@ -500,7 +500,7 @@
     {
       "id": "71-debounce-idea-r2",
       "file": "71-debounce-idea-r2.html",
-      "title": "Debounce (idea) (parte 2)",
+      "title": "Debounce (parte 2)",
       "summary": "No reaccionar a cada tecla.",
       "type": "lesson"
     },

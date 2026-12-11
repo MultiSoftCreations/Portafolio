@@ -97,13 +97,18 @@ print("Total:", len(items))</code></pre>
         btn.disabled = true;
         btn.textContent = "Guardando…";
         try {
-          await completeLesson(course, LESSON_ID);
+          const result = await completeLesson(course, LESSON_ID);
+          const parts = [];
+          if (result.xpGained) parts.push("+" + result.xpGained + " EXP");
+          if (result.coinsGained) parts.push("+" + result.coinsGained + " monedas");
+          if (result.leveledUp && result.levelInfo) parts.push("¡Subiste a " + result.levelInfo.title + "!");
+          status.textContent = parts.join(" · ") || "Guardado";
           const idx = course.lessons.findIndex((l) => l.id === LESSON_ID);
           const next = course.lessons[idx + 1];
-          if (next) window.location.href = next.file;
+          if (next) setTimeout(() => { window.location.href = next.file; }, parts.length ? 900 : 0);
           else {
-            status.textContent = "¡Curso completado!";
-            setTimeout(() => { window.location.href = "../../academy.html?course=python"; }, 1000);
+            status.textContent = (status.textContent ? status.textContent + " · " : "") + "¡Curso completado!";
+            setTimeout(() => { window.location.href = "../../academy.html?course=" + COURSE_ID; }, 1200);
           }
         } catch (err) {
           status.textContent = err.message || "Error al guardar";

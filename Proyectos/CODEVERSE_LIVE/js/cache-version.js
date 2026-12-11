@@ -103,6 +103,17 @@
   // Evitar bucle de recarga
   if (isReloading()) {
     clearReloadFlag();
+    // Cosmético: quitar ?_cv= de la barra sin recargar
+    try {
+      if (window.history && history.replaceState) {
+        var u = new URL(window.location.href);
+        if (u.searchParams.has('_cv')) {
+          u.searchParams.delete('_cv');
+          var clean = u.pathname + (u.search ? u.search : '') + u.hash;
+          history.replaceState(null, '', clean);
+        }
+      }
+    } catch (_) {}
     return;
   }
 

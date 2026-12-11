@@ -157,7 +157,7 @@
     {
       "id": "22-practica-theme-idea",
       "file": "22-practica-theme-idea.html",
-      "title": "Práctica · Cambio de tema (idea)",
+      "title": "Práctica · Cambio de tema",
       "summary": "Clase en body + variables.",
       "type": "practice"
     },
@@ -192,7 +192,7 @@
     {
       "id": "27-auto-fit",
       "file": "27-auto-fit.html",
-      "title": "auto-fit (idea)",
+      "title": "auto-fit",
       "summary": "Grids adaptables.",
       "type": "lesson"
     },
@@ -206,7 +206,7 @@
     {
       "id": "29-practica-container-idea",
       "file": "29-practica-container-idea.html",
-      "title": "Práctica · Container queries (idea)",
+      "title": "Práctica · Container queries",
       "summary": "Componente según su caja.",
       "type": "practice"
     },
@@ -290,7 +290,7 @@
     {
       "id": "41-naming-bem",
       "file": "41-naming-bem.html",
-      "title": "Nombres BEM (idea)",
+      "title": "Nombres BEM",
       "summary": "bloque__elemento.",
       "type": "lesson"
     },
@@ -381,7 +381,7 @@
     {
       "id": "54-theme-idea-r2",
       "file": "54-theme-idea-r2.html",
-      "title": "Cambio de tema (idea) (parte 2)",
+      "title": "Cambio de tema (parte 2)",
       "summary": "Clase en body + variables.",
       "type": "lesson"
     },
@@ -416,7 +416,7 @@
     {
       "id": "59-practica-auto-fit-r2",
       "file": "59-practica-auto-fit-r2.html",
-      "title": "Práctica · auto-fit (idea) (parte 2)",
+      "title": "Práctica · auto-fit (parte 2)",
       "summary": "Grids adaptables.",
       "type": "practice"
     },
@@ -430,7 +430,7 @@
     {
       "id": "61-container-idea-r2",
       "file": "61-container-idea-r2.html",
-      "title": "Container queries (idea) (parte 2)",
+      "title": "Container queries (parte 2)",
       "summary": "Componente según su caja.",
       "type": "lesson"
     },
@@ -514,7 +514,7 @@
     {
       "id": "73-practica-naming-bem-r2",
       "file": "73-practica-naming-bem-r2.html",
-      "title": "Práctica · Nombres BEM (idea) (parte 2)",
+      "title": "Práctica · Nombres BEM (parte 2)",
       "summary": "bloque__elemento.",
       "type": "practice"
     },
@@ -605,7 +605,7 @@
     {
       "id": "86-practica-theme-idea-r3",
       "file": "86-practica-theme-idea-r3.html",
-      "title": "Práctica · Cambio de tema (idea) (parte 3)",
+      "title": "Práctica · Cambio de tema (parte 3)",
       "summary": "Clase en body + variables.",
       "type": "practice"
     },
@@ -640,7 +640,7 @@
     {
       "id": "91-auto-fit-r3",
       "file": "91-auto-fit-r3.html",
-      "title": "auto-fit (idea) (parte 3)",
+      "title": "auto-fit (parte 3)",
       "summary": "Grids adaptables.",
       "type": "lesson"
     },
@@ -654,7 +654,7 @@
     {
       "id": "93-practica-container-idea-r3",
       "file": "93-practica-container-idea-r3.html",
-      "title": "Práctica · Container queries (idea) (parte 3)",
+      "title": "Práctica · Container queries (parte 3)",
       "summary": "Componente según su caja.",
       "type": "practice"
     },

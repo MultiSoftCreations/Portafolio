@@ -2,8 +2,8 @@
   "id": "css",
   "title": "Introducción a CSS",
   "shortTitle": "CSS",
-  "description": "Aprende a dar estilo al HTML: colores, selectores, clases, tipografía y cajas. Prácticas con editor HTML+CSS (CSS lo escribes tú) y tu página se guarda entre pasos. Incluye Nivel 2 (pasos 21–40) con temas intermedios. Incluye Niveles 3 y 4 (pasos 41–80) y sistema de EXP. N3–N4 ampliados (hasta paso 100).",
-  "level": "Principiante → N4+",
+  "description": "Aprende a dar estilo al HTML: colores, selectores, clases, tipografía y cajas. Prácticas con editor HTML+CSS (el CSS lo escribes tú) y tu página se guarda entre pasos. 100 pasos, con sistema de EXP y monedas.",
+  "level": "Principiante",
   "language": "CSS",
   "lessons": [
     {
@@ -590,7 +590,7 @@
     {
       "id": "84-container-queries-idea",
       "file": "84-container-queries-idea.html",
-      "title": "N4+ · Container queries (idea)",
+      "title": "N4+ · Container queries",
       "summary": "El padre manda",
       "type": "lesson"
     },
@@ -667,7 +667,7 @@
     {
       "id": "95-css-architecture",
       "file": "95-css-architecture.html",
-      "title": "Arquitectura CSS (idea)",
+      "title": "Arquitectura CSS",
       "summary": "Orden y nombres",
       "type": "lesson"
     },
@@ -706,5 +706,7 @@
       "summary": "Cierre ampliado",
       "type": "exam"
     }
-  ]
+  ],
+  "track": "principiante",
+  "totalLessons": 100
 }

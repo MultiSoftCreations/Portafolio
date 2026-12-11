@@ -2,8 +2,8 @@
   "id": "python",
   "title": "Introducción a Python",
   "shortTitle": "Python",
-  "description": "Lógica con Python: print, variables, condiciones, bucles, listas y funciones. Prácticas con editor (tú escribes el código) y se guarda entre pasos. Incluye Nivel 2 (pasos 21–40). Incluye Niveles 3 y 4 (pasos 41–80) y sistema de EXP. N3–N4 ampliados (hasta paso 100).",
-  "level": "Principiante → N4+",
+  "description": "Lógica con Python: print, variables, condiciones, bucles, listas y funciones. Prácticas con editor (tú escribes el código) y se guarda entre pasos. 100 pasos, con sistema de EXP y monedas.",
+  "level": "Principiante",
   "language": "Python",
   "lessons": [
     {
@@ -289,7 +289,7 @@
     {
       "id": "41-files-idea",
       "file": "41-files-idea.html",
-      "title": "Nivel 3 · Archivos (idea)",
+      "title": "Nivel 3 · Archivos",
       "summary": "open/read concepto",
       "type": "lesson"
     },
@@ -706,5 +706,7 @@
       "summary": "Cierre ampliado",
       "type": "exam"
     }
-  ]
+  ],
+  "track": "principiante",
+  "totalLessons": 100
 }

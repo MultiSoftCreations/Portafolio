@@ -227,7 +227,7 @@
     {
       "id": "32-practica-picture-idea",
       "file": "32-practica-picture-idea.html",
-      "title": "Práctica · Imágenes responsivas (idea)",
+      "title": "Práctica · Imágenes responsivas",
       "summary": "Elegir recurso según contexto.",
       "type": "practice"
     },
@@ -269,7 +269,7 @@
     {
       "id": "38-practica-skip-links",
       "file": "38-practica-skip-links.html",
-      "title": "Práctica · Skip links (idea)",
+      "title": "Práctica · Skip links",
       "summary": "Atajos para teclado.",
       "type": "practice"
     },
@@ -311,7 +311,7 @@
     {
       "id": "44-share-preview",
       "file": "44-share-preview.html",
-      "title": "Vista al compartir (idea)",
+      "title": "Vista al compartir",
       "summary": "Qué necesita la página.",
       "type": "lesson"
     },
@@ -472,7 +472,7 @@
     {
       "id": "67-picture-idea-r2",
       "file": "67-picture-idea-r2.html",
-      "title": "Imágenes responsivas (idea) (parte 2)",
+      "title": "Imágenes responsivas (parte 2)",
       "summary": "Elegir recurso según contexto.",
       "type": "lesson"
     },
@@ -514,7 +514,7 @@
     {
       "id": "73-practica-skip-links-r2",
       "file": "73-practica-skip-links-r2.html",
-      "title": "Práctica · Skip links (idea) (parte 2)",
+      "title": "Práctica · Skip links (parte 2)",
       "summary": "Atajos para teclado.",
       "type": "practice"
     },
@@ -556,7 +556,7 @@
     {
       "id": "79-practica-share-preview-r2",
       "file": "79-practica-share-preview-r2.html",
-      "title": "Práctica · Vista al compartir (idea) (parte 2)",
+      "title": "Práctica · Vista al compartir (parte 2)",
       "summary": "Qué necesita la página.",
       "type": "practice"
     },

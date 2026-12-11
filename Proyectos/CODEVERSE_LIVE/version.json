@@ -1,6 +1,6 @@
 {
-  "version": "1.12.1",
+  "version": "1.12.2",
   "name": "CODEVERSE LIVE",
   "updatedAt": "2026-12-11",
-  "notes": "Hotfix: subir economy.js + courses.js + courses.css (academia rota sin economy)"
+  "notes": "Jarvis audit: economía no bloquea Academia; course.json cacheable; render progresivo; +EXP visible; textos y móvil"
 }

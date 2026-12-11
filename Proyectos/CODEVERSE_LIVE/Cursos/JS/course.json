@@ -2,8 +2,8 @@
   "id": "js",
   "title": "Introducción a JavaScript",
   "shortTitle": "JS",
-  "description": "Comportamiento en la web: variables, condiciones, funciones, DOM y eventos. Prácticas con editor HTML+JS (el JS lo escribes tú) y tu programa se guarda entre pasos. Incluye Nivel 2 (pasos 21–40). Incluye Niveles 3 y 4 (pasos 41–80) y sistema de EXP. N3–N4 ampliados (hasta paso 100).",
-  "level": "Principiante → N4+",
+  "description": "Comportamiento en la web: variables, condiciones, funciones, DOM y eventos. Prácticas con editor HTML+JS (el JS lo escribes tú) y tu programa se guarda entre pasos. 100 pasos, con sistema de EXP y monedas.",
+  "level": "Principiante",
   "language": "JavaScript",
   "lessons": [
     {
@@ -331,7 +331,7 @@
     {
       "id": "47-modules-idea",
       "file": "47-modules-idea.html",
-      "title": "Módulos (idea)",
+      "title": "Módulos",
       "summary": "import/export concepto",
       "type": "lesson"
     },
@@ -373,7 +373,7 @@
     {
       "id": "53-practica-async",
       "file": "53-practica-async.html",
-      "title": "Práctica N4 · async/await idea",
+      "title": "Práctica N4 · async/await",
       "summary": "Escribir flujo claro",
       "type": "practice"
     },
@@ -706,5 +706,7 @@
       "summary": "Cierre ampliado",
       "type": "exam"
     }
-  ]
+  ],
+  "track": "principiante",
+  "totalLessons": 100
 }

@@ -1,16 +1,23 @@
 // CODEVERSE — Economía: monedas, tienda, boosts temporales, compartir
 // MultiSoftCreations
 
-import {
-  doc,
-  getDoc,
-  setDoc,
-  updateDoc,
-  serverTimestamp,
-  deleteField
-} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-import { db } from "./firebase-config.js";
 import { getCurrentUser, hasValidAITunnelSession, getAITunnelInfo } from "./auth.js";
+
+/** Carga perezosa de Firestore (no bloquea Academia si no se usa la tienda). */
+let _fs = null;
+async function firestoreApi() {
+  if (_fs) return _fs;
+  const mod = await import("https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js");
+  const { db } = await import("./firebase-config.js");
+  _fs = {
+    doc: mod.doc,
+    getDoc: mod.getDoc,
+    setDoc: mod.setDoc,
+    serverTimestamp: mod.serverTimestamp,
+    db
+  };
+  return _fs;
+}
 
 /** Monedas base por tipo de paso (primera vez). */
 export const COINS_BY_TYPE = {
@@ -108,6 +115,7 @@ export async function loadWallet() {
   }
 
   try {
+    const { doc, getDoc, db } = await firestoreApi();
     const snap = await getDoc(doc(db, "users", user.uid, "meta", "wallet"));
     if (snap.exists()) {
       const remote = snap.data() || {};
@@ -154,6 +162,7 @@ export async function persistWallet(wallet) {
   if (!user) return { ...payload, source: "local" };
 
   try {
+    const { doc, setDoc, serverTimestamp, db } = await firestoreApi();
     await setDoc(
       doc(db, "users", user.uid, "meta", "wallet"),
       { ...payload, updatedAt: serverTimestamp() },

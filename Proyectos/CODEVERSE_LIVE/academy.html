@@ -118,25 +118,23 @@
     import { protectPage } from "./js/auth-guard.js";
     import { loadCourse, loadProgress, isLessonUnlocked, isLessonCompleted, courseFolder, levelProgress } from "./js/courses.js";
     import { evaluateAccess, showAccessBlock } from "./js/site-access.js";
-    import {
-      loadWallet,
-      buyShopItem,
-      claimShareReward,
-      formatBoostRemaining,
-      activeXpMultiplier,
-      SHOP_ITEMS
-    } from "./js/economy.js";
+
+    // Economía OPCIONAL: nunca tumba el listado de cursos si falta el archivo
+    let eco = null;
+    async function loadEconomy() {
+      if (eco) return eco;
+      try {
+        eco = await import("./js/economy.js");
+      } catch (err) {
+        console.warn("[CODEVERSE] Economía no disponible:", err);
+        eco = null;
+      }
+      return eco;
+    }
 
     await protectPage({ allowAI: true });
 
     const root = document.getElementById("courses-root");
-    const access = await evaluateAccess("courses");
-    if (!access.ok) {
-      showAccessBlock({ title: access.title, message: access.message });
-      if (root) {
-        root.innerHTML = `<div class="course-hero"><h2>${access.title || "Cursos no disponibles"}</h2><p class="meta">${access.message || ""}</p></div>`;
-      }
-    } else {
     const params = new URLSearchParams(window.location.search);
     const focus = (params.get("course") || "").toLowerCase();
 
@@ -147,40 +145,55 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
-
     const typeLabel = (t) => ({ lesson: "Lección", practice: "Práctica", exam: "Examen" }[t] || "Paso");
 
     async function refreshEconomy() {
       const bar = document.getElementById("economy-bar");
       if (!bar) return;
+      const api = await loadEconomy();
+      if (!api) {
+        bar.hidden = true;
+        return;
+      }
       try {
-        const w = await loadWallet();
+        const w = await api.loadWallet();
         bar.hidden = false;
         document.getElementById("eco-coins").textContent = String(Math.floor(w.coins || 0));
-        const rem = formatBoostRemaining(w);
+        const rem = api.formatBoostRemaining(w);
         const boostEl = document.getElementById("eco-boost");
         const boostText = document.getElementById("eco-boost-text");
-        if (rem && activeXpMultiplier(w) > 1) {
+        if (rem && api.activeXpMultiplier(w) > 1) {
           boostEl.hidden = false;
-          boostText.textContent = "×" + activeXpMultiplier(w) + " · " + rem;
+          boostText.textContent = "×" + api.activeXpMultiplier(w) + " · " + rem;
         } else {
           boostEl.hidden = true;
         }
       } catch (_) {
-        bar.hidden = false;
+        bar.hidden = true;
       }
     }
 
-    document.getElementById("btn-shop-open")?.addEventListener("click", () => {
+    document.getElementById("btn-shop-open")?.addEventListener("click", async () => {
+      const api = await loadEconomy();
+      if (!api) {
+        alert("La tienda no está disponible ahora.");
+        return;
+      }
       document.getElementById("shop-panel").hidden = false;
+      await refreshEconomy();
     });
     document.getElementById("btn-shop-close")?.addEventListener("click", () => {
       document.getElementById("shop-panel").hidden = true;
     });
     document.getElementById("btn-buy-boost")?.addEventListener("click", async () => {
       const st = document.getElementById("shop-status");
+      const api = await loadEconomy();
+      if (!api) {
+        st.textContent = "Tienda no disponible";
+        return;
+      }
       try {
-        await buyShopItem("xp_boost_15");
+        await api.buyShopItem("xp_boost_15");
         st.textContent = "Boost ×1.5 activo por 2 horas.";
         await refreshEconomy();
       } catch (err) {
@@ -191,17 +204,16 @@
       const url = window.location.origin + (window.location.pathname.replace(/academy\.html.*/, "") || "/") + "index.html";
       const text = "Estoy aprendiendo en CODEVERSE — cursos prácticos de programación.";
       try {
-        if (navigator.share) {
-          await navigator.share({ title: "CODEVERSE", text, url });
-        } else if (navigator.clipboard) {
+        if (navigator.share) await navigator.share({ title: "CODEVERSE", text, url });
+        else if (navigator.clipboard) {
           await navigator.clipboard.writeText(url);
           alert("Enlace copiado. ¡Gracias por compartir!");
-        } else {
-          prompt("Copia este enlace:", url);
-        }
+        } else prompt("Copia este enlace:", url);
       } catch (_) {}
       try {
-        const r = await claimShareReward();
+        const api = await loadEconomy();
+        if (!api) return;
+        const r = await api.claimShareReward();
         if (r.gained) {
           alert("+" + r.gained + " monedas por compartir. ¡Gracias!");
           await refreshEconomy();
@@ -214,7 +226,7 @@
       }
     });
 
-    async function renderTrack(courseId, openByDefault) {
+    async function renderTrackHtml(courseId, openByDefault) {
       const course = await loadCourse(courseId);
       const progress = await loadProgress(courseId);
       const total = course.lessons.length;
@@ -222,44 +234,34 @@
         course.lessons.some((l) => l.id === id)
       ).length;
       const lp = levelProgress(progress.xp || 0);
-
-      const rows = course.lessons
-        .map((lesson, index) => {
-          const unlocked = isLessonUnlocked(course, progress, lesson.id);
-          const completed = isLessonCompleted(progress, lesson.id);
-          const href = unlocked ? `Cursos/${courseFolder(courseId)}/${lesson.file}` : "#";
-          const state = completed ? "Completada" : unlocked ? "Disponible" : "Bloqueada";
-          const cls = [
-            "lesson-row",
-            completed ? "is-done" : "",
-            !unlocked ? "is-locked" : ""
-          ].filter(Boolean).join(" ");
-          const tag = unlocked ? "a" : "div";
-          const kind = typeLabel(lesson.type);
-          const typeCls = escapeHtml(lesson.type || "lesson");
-          return `<${tag} class="${cls}" ${unlocked ? `href="${href}"` : `aria-disabled="true"`}>
+      const rows = course.lessons.map((lesson, index) => {
+        const unlocked = isLessonUnlocked(course, progress, lesson.id);
+        const completed = isLessonCompleted(progress, lesson.id);
+        const href = unlocked ? `Cursos/${courseFolder(courseId)}/${lesson.file}` : "#";
+        const state = completed ? "Completada" : unlocked ? "Disponible" : "Bloqueada";
+        const cls = ["lesson-row", completed ? "is-done" : "", !unlocked ? "is-locked" : ""].filter(Boolean).join(" ");
+        const tag = unlocked ? "a" : "div";
+        const kind = typeLabel(lesson.type);
+        const typeCls = escapeHtml(lesson.type || "lesson");
+        return `<${tag} class="${cls}" ${unlocked ? `href="${href}"` : `aria-disabled="true"`}>
             <div class="lesson-row__main">
-              <strong><span class="type-pill type-pill--${typeCls}">${kind}</span> ${index + 1}. ${escapeHtml(lesson.title)}</strong>
+              <strong><span class="type-pill type-pill--${typeCls}">${kind}</span> <span class="lesson-row__num">${index + 1}.</span> ${escapeHtml(lesson.title)}</strong>
               <span>${escapeHtml(lesson.summary || "")}</span>
             </div>
             <span class="lesson-row__state">${state}</span>
           </${tag}>`;
-        })
-        .join("");
-
+      }).join("");
       const src =
-        progress.source === "cloud"
-          ? "· nube"
-          : progress.source === "ai_tunnel"
-            ? "· sesión IA"
-            : "· local";
-
+        progress.source === "cloud" ? "· nube"
+        : progress.source === "ai_tunnel" ? "· sesión IA"
+        : "· local";
       const isOpen = !!openByDefault;
+      const levelBadge = escapeHtml((course.level || "Curso").split("→")[0].trim());
       return `
         <section class="course-acc course-acc--track" data-track-acc data-course-id="${escapeHtml(courseId)}">
           <button type="button" class="course-acc__btn course-acc__btn--track" aria-expanded="${isOpen ? "true" : "false"}" data-track-toggle>
             <div class="course-acc__btn-main">
-              <span class="course-hero__badge">${escapeHtml(course.level || "Curso")} · ${total} pasos</span>
+              <span class="course-hero__badge">${levelBadge} · ${total} pasos</span>
               <h3 class="course-acc__title">${escapeHtml(course.title)}</h3>
               <p class="course-acc__desc">${escapeHtml(course.description || "")}</p>
               <p class="course-progress">Progreso: <strong>${done}</strong> de <strong>${total}</strong> pasos ${src}</p>
@@ -281,6 +283,46 @@
         </section>`;
     }
 
+    function bindToggles(scope) {
+      scope.querySelectorAll("[data-lang-toggle]").forEach((btn) => {
+        if (btn.dataset.bound) return;
+        btn.dataset.bound = "1";
+        btn.addEventListener("click", () => {
+          const section = btn.closest("[data-lang-acc]");
+          const panel = section.querySelector(":scope > .course-acc__panel");
+          const open = btn.getAttribute("aria-expanded") === "true";
+          root.querySelectorAll("[data-lang-acc]").forEach((s) => {
+            if (s === section) return;
+            const b = s.querySelector("[data-lang-toggle]");
+            const p = s.querySelector(":scope > .course-acc__panel");
+            const c = s.querySelector("[data-lang-toggle] .course-acc__chev");
+            if (b) b.setAttribute("aria-expanded", "false");
+            if (p) p.hidden = true;
+            if (c) c.textContent = "▸";
+          });
+          btn.setAttribute("aria-expanded", open ? "false" : "true");
+          if (panel) panel.hidden = open;
+          const chev = btn.querySelector(".course-acc__chev");
+          if (chev) chev.textContent = open ? "▸" : "▾";
+          if (!open && section) section.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+      scope.querySelectorAll("[data-track-toggle]").forEach((btn) => {
+        if (btn.dataset.bound) return;
+        btn.dataset.bound = "1";
+        btn.addEventListener("click", () => {
+          const section = btn.closest("[data-track-acc]");
+          const panel = section.querySelector(":scope > .course-acc__panel");
+          const open = btn.getAttribute("aria-expanded") === "true";
+          btn.setAttribute("aria-expanded", open ? "false" : "true");
+          if (panel) panel.hidden = open;
+          const chev = btn.querySelector(".course-acc__chev");
+          if (chev) chev.textContent = open ? "▸" : "▾";
+          if (!open && section) section.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    }
+
     const LANGS = [
       { key: "html", label: "HTML", tracks: ["html", "html-int"] },
       { key: "css", label: "CSS", tracks: ["css", "css-int"] },
@@ -288,69 +330,72 @@
       { key: "python", label: "Python", tracks: ["python", "python-int"] }
     ];
 
-    try {
-      const blocks = [];
-      for (const lang of LANGS) {
-        const openLang = lang.tracks.includes(focus) || focus === lang.key;
-        const trackHtml = [];
-        for (const tid of lang.tracks) {
-          try {
-            trackHtml.push(await renderTrack(tid, focus === tid));
-          } catch (err) {
-            trackHtml.push(`<p class="meta">${escapeHtml(tid)}: ${escapeHtml(err.message || "no disponible")}</p>`);
-          }
-        }
-        blocks.push(`
-          <section class="course-acc course-acc--lang" data-lang-acc data-lang="${lang.key}">
-            <button type="button" class="course-acc__btn course-acc__btn--lang" aria-expanded="${openLang ? "true" : "false"}" data-lang-toggle>
-              <div class="course-acc__btn-main">
-                <span class="course-hero__badge">Lenguaje</span>
-                <h2 class="course-acc__title">${escapeHtml(lang.label)}</h2>
-                <p class="course-acc__desc">Principiante (100 pasos) e Intermedio (100 pasos). Elige un curso para ver sus lecciones.</p>
-              </div>
-              <span class="course-acc__chev">${openLang ? "▾" : "▸"}</span>
-            </button>
-            <div class="course-acc__panel course-acc__panel--lang" ${openLang ? "" : "hidden"}>
-              <div class="course-acc-list course-acc-list--nested">${trackHtml.join("")}</div>
+    // Acceso en paralelo al esqueleto de idiomas
+    const accessPromise = evaluateAccess("courses");
+
+    // Esqueleto inmediato
+    root.innerHTML = `<div class="course-acc-list" id="lang-list"></div>`;
+    const list = document.getElementById("lang-list");
+    for (const lang of LANGS) {
+      const openLang = lang.tracks.includes(focus) || focus === lang.key;
+      const sec = document.createElement("section");
+      sec.className = "course-acc course-acc--lang";
+      sec.dataset.langAcc = "";
+      sec.dataset.lang = lang.key;
+      sec.innerHTML = `
+          <button type="button" class="course-acc__btn course-acc__btn--lang" aria-expanded="${openLang ? "true" : "false"}" data-lang-toggle>
+            <div class="course-acc__btn-main">
+              <span class="course-hero__badge">Lenguaje</span>
+              <h2 class="course-acc__title">${escapeHtml(lang.label)}</h2>
+              <p class="course-acc__desc">Principiante (100 pasos) e Intermedio (100 pasos). Elige un curso para ver sus lecciones.</p>
             </div>
-          </section>`);
-      }
-      root.innerHTML = `<div class="course-acc-list">${blocks.join("")}</div>`;
-
-      function bindToggle(sel, closeSiblings) {
-        root.querySelectorAll(sel).forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const section = btn.closest(closeSiblings);
-            const panel = section.querySelector(":scope > .course-acc__panel");
-            const open = btn.getAttribute("aria-expanded") === "true";
-            if (closeSiblings === "[data-lang-acc]") {
-              root.querySelectorAll("[data-lang-acc]").forEach((s) => {
-                if (s === section) return;
-                const b = s.querySelector("[data-lang-toggle]");
-                const p = s.querySelector(":scope > .course-acc__panel");
-                const c = s.querySelector("[data-lang-toggle] .course-acc__chev");
-                if (b) b.setAttribute("aria-expanded", "false");
-                if (p) p.hidden = true;
-                if (c) c.textContent = "▸";
-              });
-            }
-            btn.setAttribute("aria-expanded", open ? "false" : "true");
-            if (panel) panel.hidden = open;
-            const chev = btn.querySelector(".course-acc__chev");
-            if (chev) chev.textContent = open ? "▸" : "▾";
-            if (!open && section) section.scrollIntoView({ behavior: "smooth", block: "start" });
-          });
-        });
-      }
-      bindToggle("[data-lang-toggle]", "[data-lang-acc]");
-      bindToggle("[data-track-toggle]", "[data-track-acc]");
-    } catch (err) {
-      root.innerHTML = `<p class="meta">Error al cargar cursos: ${escapeHtml(err.message || "")}</p>`;
-      console.error(err);
+            <span class="course-acc__chev">${openLang ? "▾" : "▸"}</span>
+          </button>
+          <div class="course-acc__panel course-acc__panel--lang" ${openLang ? "" : "hidden"}>
+            <div class="course-acc-list course-acc-list--nested" data-tracks-for="${lang.key}">
+              <p class="meta">Cargando cursos de ${escapeHtml(lang.label)}…</p>
+            </div>
+          </div>`;
+      list.appendChild(sec);
     }
+    bindToggles(root);
 
-    await refreshEconomy();
-    } // end access ok
+    const access = await accessPromise;
+    if (!access.ok) {
+      showAccessBlock({ title: access.title, message: access.message });
+      root.innerHTML = `<div class="course-hero"><h2>${access.title || "Cursos no disponibles"}</h2><p class="meta">${access.message || ""}</p></div>`;
+    } else {
+      // Cargar cada track en paralelo y pintar cuando llegue
+      const jobs = [];
+      for (const lang of LANGS) {
+        const nest = root.querySelector(`[data-tracks-for="${lang.key}"]`);
+        nest.innerHTML = "";
+        for (const tid of lang.tracks) {
+          const placeholder = document.createElement("div");
+          placeholder.className = "meta";
+          placeholder.dataset.ph = tid;
+          placeholder.textContent = "Cargando " + tid + "…";
+          nest.appendChild(placeholder);
+          jobs.push(
+            renderTrackHtml(tid, focus === tid)
+              .then((html) => {
+                const wrap = document.createElement("div");
+                wrap.innerHTML = html.trim();
+                const node = wrap.firstElementChild;
+                placeholder.replaceWith(node);
+                bindToggles(nest);
+              })
+              .catch((err) => {
+                placeholder.innerHTML = `<p class="meta">${escapeHtml(tid)}: ${escapeHtml(err.message || "no disponible")}</p>`;
+              })
+          );
+        }
+      }
+      // Economía en segundo plano (no bloquea)
+      refreshEconomy();
+      await Promise.allSettled(jobs);
+    }
+  </script>
   </script>
   <script src="js/main.js"></script>
 </body>

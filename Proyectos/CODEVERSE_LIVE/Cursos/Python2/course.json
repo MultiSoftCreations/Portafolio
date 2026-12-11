@@ -157,7 +157,7 @@
     {
       "id": "22-practica-pure-functions",
       "file": "22-practica-pure-functions.html",
-      "title": "Práctica · Funciones puras (idea)",
+      "title": "Práctica · Funciones puras",
       "summary": "Mismo input, mismo output.",
       "type": "practice"
     },
@@ -192,7 +192,7 @@
     {
       "id": "27-groupby-idea",
       "file": "27-groupby-idea.html",
-      "title": "Agrupar (idea)",
+      "title": "Agrupar",
       "summary": "Acumular por clave.",
       "type": "lesson"
     },
@@ -213,14 +213,14 @@
     {
       "id": "30-examen-py-stack-idea",
       "file": "30-examen-py-stack-idea.html",
-      "title": "Examen · Pila (idea)",
+      "title": "Examen · Pila",
       "summary": "append y pop.",
       "type": "exam"
     },
     {
       "id": "31-queue-idea",
       "file": "31-queue-idea.html",
-      "title": "Cola (idea)",
+      "title": "Cola",
       "summary": "Orden de llegada.",
       "type": "lesson"
     },
@@ -234,7 +234,7 @@
     {
       "id": "33-practica-csv-idea",
       "file": "33-practica-csv-idea.html",
-      "title": "Práctica · Datos tipo CSV (idea)",
+      "title": "Práctica · Datos tipo CSV",
       "summary": "Filas y columnas.",
       "type": "practice"
     },
@@ -262,7 +262,7 @@
     {
       "id": "37-file-idea",
       "file": "37-file-idea.html",
-      "title": "Archivos (idea)",
+      "title": "Archivos",
       "summary": "Leer y escribir concepto.",
       "type": "lesson"
     },
@@ -276,7 +276,7 @@
     {
       "id": "39-practica-complexity-idea",
       "file": "39-practica-complexity-idea.html",
-      "title": "Práctica · Complejidad (idea)",
+      "title": "Práctica · Complejidad",
       "summary": "Evitar anidar de más.",
       "type": "practice"
     },
@@ -360,7 +360,7 @@
     {
       "id": "51-pure-functions-r2",
       "file": "51-pure-functions-r2.html",
-      "title": "Funciones puras (idea) (parte 2)",
+      "title": "Funciones puras (parte 2)",
       "summary": "Mismo input, mismo output.",
       "type": "lesson"
     },
@@ -395,7 +395,7 @@
     {
       "id": "56-practica-groupby-idea-r2",
       "file": "56-practica-groupby-idea-r2.html",
-      "title": "Práctica · Agrupar (idea) (parte 2)",
+      "title": "Práctica · Agrupar (parte 2)",
       "summary": "Acumular por clave.",
       "type": "practice"
     },
@@ -416,14 +416,14 @@
     {
       "id": "59-practica-stack-idea-r2",
       "file": "59-practica-stack-idea-r2.html",
-      "title": "Práctica · Pila (idea) (parte 2)",
+      "title": "Práctica · Pila (parte 2)",
       "summary": "append y pop.",
       "type": "practice"
     },
     {
       "id": "60-examen-py-queue-idea-r2",
       "file": "60-examen-py-queue-idea-r2.html",
-      "title": "Examen · Cola (idea) (parte 2)",
+      "title": "Examen · Cola (parte 2)",
       "summary": "Orden de llegada.",
       "type": "exam"
     },
@@ -437,7 +437,7 @@
     {
       "id": "62-practica-csv-idea-r2",
       "file": "62-practica-csv-idea-r2.html",
-      "title": "Práctica · Datos tipo CSV (idea) (parte 2)",
+      "title": "Práctica · Datos tipo CSV (parte 2)",
       "summary": "Filas y columnas.",
       "type": "practice"
     },
@@ -465,7 +465,7 @@
     {
       "id": "66-practica-file-idea-r2",
       "file": "66-practica-file-idea-r2.html",
-      "title": "Práctica · Archivos (idea) (parte 2)",
+      "title": "Práctica · Archivos (parte 2)",
       "summary": "Leer y escribir concepto.",
       "type": "practice"
     },
@@ -479,7 +479,7 @@
     {
       "id": "68-practica-complexity-idea-r2",
       "file": "68-practica-complexity-idea-r2.html",
-      "title": "Práctica · Complejidad (idea) (parte 2)",
+      "title": "Práctica · Complejidad (parte 2)",
       "summary": "Evitar anidar de más.",
       "type": "practice"
     },
@@ -563,7 +563,7 @@
     {
       "id": "80-examen-py-pure-functions-r3",
       "file": "80-examen-py-pure-functions-r3.html",
-      "title": "Examen · Funciones puras (idea) (parte 3)",
+      "title": "Examen · Funciones puras (parte 3)",
       "summary": "Mismo input, mismo output.",
       "type": "exam"
     },
@@ -598,7 +598,7 @@
     {
       "id": "85-practica-groupby-idea-r3",
       "file": "85-practica-groupby-idea-r3.html",
-      "title": "Práctica · Agrupar (idea) (parte 3)",
+      "title": "Práctica · Agrupar (parte 3)",
       "summary": "Acumular por clave.",
       "type": "practice"
     },
@@ -619,14 +619,14 @@
     {
       "id": "88-practica-stack-idea-r3",
       "file": "88-practica-stack-idea-r3.html",
-      "title": "Práctica · Pila (idea) (parte 3)",
+      "title": "Práctica · Pila (parte 3)",
       "summary": "append y pop.",
       "type": "practice"
     },
     {
       "id": "89-practica-queue-idea-r3",
       "file": "89-practica-queue-idea-r3.html",
-      "title": "Práctica · Cola (idea) (parte 3)",
+      "title": "Práctica · Cola (parte 3)",
       "summary": "Orden de llegada.",
       "type": "practice"
     },
@@ -640,7 +640,7 @@
     {
       "id": "91-csv-idea-r3",
       "file": "91-csv-idea-r3.html",
-      "title": "Datos tipo CSV (idea) (parte 3)",
+      "title": "Datos tipo CSV (parte 3)",
       "summary": "Filas y columnas.",
       "type": "lesson"
     },
@@ -668,7 +668,7 @@
     {
       "id": "95-practica-file-idea-r3",
       "file": "95-practica-file-idea-r3.html",
-      "title": "Práctica · Archivos (idea) (parte 3)",
+      "title": "Práctica · Archivos (parte 3)",
       "summary": "Leer y escribir concepto.",
       "type": "practice"
     },
@@ -682,7 +682,7 @@
     {
       "id": "97-complexity-idea-r3",
       "file": "97-complexity-idea-r3.html",
-      "title": "Complejidad (idea) (parte 3)",
+      "title": "Complejidad (parte 3)",
       "summary": "Evitar anidar de más.",
       "type": "lesson"
     },
