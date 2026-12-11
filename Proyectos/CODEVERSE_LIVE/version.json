@@ -1,6 +1,6 @@
 {
-  "version": "1.13.1",
+  "version": "1.13.2",
   "name": "CODEVERSE LIVE",
   "updatedAt": "2026-12-11",
-  "notes": "Hotfix: botón Mudar datos en login; guard null; academy </script>; Space unificado + skins paths"
+  "notes": "Registro correo+username; EXP delay sed; skins fallback ships; rules announcements; sin admin-control"
 }

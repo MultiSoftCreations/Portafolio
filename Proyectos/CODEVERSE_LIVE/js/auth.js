@@ -7,7 +7,8 @@ import {
   signInWithPopup,
   GoogleAuthProvider,
   signOut,
-  onAuthStateChanged
+  onAuthStateChanged,
+  sendEmailVerification
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
 import { 
@@ -60,10 +61,48 @@ export async function loginWithEmail(email, password) {
   return cred.user;
 }
 
-export async function registerWithEmail(email, password) {
-  const cred = await createUserWithEmailAndPassword(auth, email, password);
-  await ensureUserProfile(cred.user);
+export async function registerWithEmail(email, password, username) {
+  const emailNorm = String(email || "").trim().toLowerCase();
+  const userNorm = String(username || "").trim().toLowerCase();
+  if (!emailNorm || !password) throw new Error("Correo y contraseña son obligatorios");
+  if (userNorm) {
+    if (userNorm.length < 3 || userNorm.length > 20) {
+      throw new Error("El nombre de usuario debe tener entre 3 y 20 caracteres");
+    }
+    if (!/^[a-z0-9_]+$/.test(userNorm)) {
+      throw new Error("Usuario: solo minúsculas, números y _");
+    }
+    const unameRef = doc(db, "usernames", userNorm);
+    const taken = await getDoc(unameRef);
+    if (taken.exists()) {
+      throw new Error("Ese nombre de usuario ya está en uso");
+    }
+  }
+  const cred = await createUserWithEmailAndPassword(auth, emailNorm, password);
+  if (userNorm) {
+    await setDoc(doc(db, "usernames", userNorm), {
+      uid: cred.user.uid,
+      createdAt: serverTimestamp()
+    });
+  }
+  await ensureUserProfile(cred.user, { username: userNorm || "" });
+  try {
+    await sendEmailVerification(cred.user);
+  } catch (e) {
+    console.warn("[auth] verification email", e);
+  }
   return cred.user;
+}
+
+/** Enmascara correo: exa****@example.com */
+export function maskEmail(email) {
+  const e = String(email || "");
+  const at = e.indexOf("@");
+  if (at < 1) return "****";
+  const local = e.slice(0, at);
+  const domain = e.slice(at);
+  const show = local.slice(0, Math.min(3, local.length));
+  return show + "****" + domain;
 }
 
 export async function loginWithGoogle() {
@@ -80,13 +119,14 @@ export function onUserChanged(callback) {
   return onAuthStateChanged(auth, callback);
 }
 
-async function ensureUserProfile(user) {
+async function ensureUserProfile(user, extra = {}) {
   const ref = doc(db, "users", user.uid);
   const snap = await getDoc(ref);
   if (!snap.exists()) {
     await setDoc(ref, {
-      email: user.email,
-      displayName: user.displayName || "",
+      email: (user.email || "").toLowerCase(),
+      displayName: user.displayName || extra.username || "",
+      username: extra.username || "",
       photoURL: user.photoURL || "",
       isAdmin: isAdmin(user),
       status: "active",
@@ -95,10 +135,12 @@ async function ensureUserProfile(user) {
       lastLogin: serverTimestamp()
     });
   } else {
-    await updateDoc(ref, {
+    const patch = {
       lastLogin: serverTimestamp(),
       isAdmin: isAdmin(user)
-    });
+    };
+    if (extra.username && !snap.data().username) patch.username = extra.username;
+    await updateDoc(ref, patch);
   }
 }
 

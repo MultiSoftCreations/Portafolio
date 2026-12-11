@@ -9,7 +9,7 @@
             name: "JASON · VIERNES 13",
             desc: "Skin de combate con máscaras hockey. Montable en Assalto / Interceptor.",
             ships: ["assault", "interceptor", "phoenix", "voidrunner"],
-            sprite: "../img/texturas-especiales/skins/horror_jason.png",
+            sprite: "../img/ships/assault.png",
             event: "horror_pack"
         },
         horror_chucky: {
@@ -17,7 +17,7 @@
             name: "CHUCKY · MUÑECO",
             desc: "Skin roja con caras de muñeco. Assalto / Interceptor.",
             ships: ["assault", "interceptor", "phoenix", "voidrunner"],
-            sprite: "../img/texturas-especiales/skins/horror_chucky.png",
+            sprite: "../img/ships/interceptor.png",
             event: "horror_pack"
         },
         horror_freddy: {
@@ -25,7 +25,7 @@
             name: "FREDDY · ALAS",
             desc: "Rostros de pesadilla en las alas. Assalto / Spectre.",
             ships: ["assault", "spectre", "phoenix"],
-            sprite: "../img/texturas-especiales/skins/horror_freddy.png",
+            sprite: "../img/ships/spectre.png",
             event: "horror_pack"
         },
         horror_rpd_drone: {
@@ -33,7 +33,7 @@
             name: "DRON FANTASMA",
             desc: "Dron temático de evento (visual en naves acorazadas).",
             ships: ["destroyer", "vt03", "tank"],
-            sprite: "../img/texturas-especiales/skins/horror_rpd_drone.png",
+            sprite: "../img/ships/rpd-drone.png",
             event: "horror_pack",
             drone: true
         },
@@ -42,7 +42,7 @@
             name: "R.P.D. TACTICAL HORROR",
             desc: "Casco militar R.P.D. con sangre. Solo R.P.D. LEON.",
             ships: ["destroyer", "vt03", "tank"],
-            sprite: "../img/texturas-especiales/skins/horror_rpd.png",
+            sprite: "../img/ships/rpd.png",
             event: "horror_pack"
         },
         horror_jason_mil: {
@@ -50,7 +50,7 @@
             name: "JASON MILITAR",
             desc: "Caza militar con máscaras. Tanque / Assalto.",
             ships: ["tank", "assault", "vt03"],
-            sprite: "../img/texturas-especiales/skins/horror_jason_mil.png",
+            sprite: "../img/ships/tank.png",
             event: "horror_pack"
         },
         horror_jason_02: {
@@ -58,7 +58,7 @@
             name: "JASON 02/20",
             desc: "Caza pesado numerado. Assalto / Tanque.",
             ships: ["assault", "tank", "voidrunner"],
-            sprite: "../img/texturas-especiales/skins/horror_jason_02.png",
+            sprite: "../img/ships/assault.png",
             event: "horror_pack"
         },
         horror_freddy_hat: {
@@ -66,7 +66,7 @@
             name: "FREDDY SOMBRERO",
             desc: "Pesadilla con sombrero y garras. Tanque / Destructor.",
             ships: ["tank", "destroyer", "vt03"],
-            sprite: "../img/texturas-especiales/skins/horror_freddy_hat.png",
+            sprite: "../img/ships/tank.png",
             event: "horror_pack"
         },
         horror_freddy_claw: {
@@ -74,7 +74,7 @@
             name: "FREDDY GARRA",
             desc: "Guante de garras doradas. R.P.D. / Tanque.",
             ships: ["tank", "destroyer", "phoenix"],
-            sprite: "../img/texturas-especiales/skins/horror_freddy_claw.png",
+            sprite: "../img/ships/phoenix.png",
             event: "horror_pack"
         },
         horror_delta: {
@@ -82,7 +82,7 @@
             name: "DELTA JASON",
             desc: "Ala delta con máscaras. Spectre / Interceptor.",
             ships: ["spectre", "interceptor", "voidrunner"],
-            sprite: "../img/texturas-especiales/skins/horror_delta.png",
+            sprite: "../img/ships/voidrunner.png",
             event: "horror_pack"
         },
         horror_freddy_heavy: {
@@ -90,7 +90,7 @@
             name: "FREDDY HEAVY",
             desc: "Acorazado de pesadilla. Tanque / Destructor.",
             ships: ["tank", "destroyer", "vt03"],
-            sprite: "../img/texturas-especiales/skins/horror_freddy_heavy.png",
+            sprite: "../img/ships/tank.png",
             event: "horror_pack"
         },
         horror_freddy_delta: {
@@ -98,7 +98,7 @@
             name: "FREDDY DELTA",
             desc: "Caza delta con garras en motores. Spectre / Assalto.",
             ships: ["spectre", "assault", "phoenix"],
-            sprite: "../img/texturas-especiales/skins/horror_freddy_delta.png",
+            sprite: "../img/ships/spectre.png",
             event: "horror_pack"
         },
 
@@ -140,7 +140,7 @@
             name: "DESTRUCTOR ALTAREÑO",
             desc: "Destructor temático del evento.",
             ships: ["destroyer", "vt03", "phoenix"],
-            sprite: "../img/texturas-especiales/destroyer.png",
+            sprite: "../img/ships/t-wind.png",
             event: "dia_muertos"
         },
         muertos_vt03: {
@@ -148,7 +148,7 @@
             name: "VT-03 NOCHE DE MUERTOS",
             desc: "Skin premium VT-03 del evento.",
             ships: ["vt03"],
-            sprite: "../img/texturas-especiales/vt03.png",
+            sprite: "../img/ships/vt03.png",
             event: "dia_muertos"
         },
         muertos_phoenix: {
@@ -156,7 +156,7 @@
             name: "PHOENIX OFRENDA",
             desc: "Skin premium Phoenix del evento.",
             ships: ["phoenix"],
-            sprite: "../img/texturas-especiales/phoenix.png",
+            sprite: "../img/ships/phoenix.png",
             event: "dia_muertos"
         },
         muertos_voidrunner: {
@@ -164,7 +164,7 @@
             name: "VOID RUNNER VELATORIO",
             desc: "Skin premium Void Runner del evento.",
             ships: ["voidrunner"],
-            sprite: "../img/texturas-especiales/voidrunner.png",
+            sprite: "../img/ships/voidrunner.png",
             event: "dia_muertos"
         },
 
