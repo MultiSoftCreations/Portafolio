@@ -1,0 +1,711 @@
+{
+  "id": "css-int",
+  "title": "CSS Intermedio",
+  "language": "CSS",
+  "level": "Intermedio",
+  "track": "intermedio",
+  "description": "Curso intermedio de CSS: 100 pasos. Profundiza Principiante con proyectos, patrones y exámenes.",
+  "totalLessons": 100,
+  "lessons": [
+    {
+      "id": "01-custom-props",
+      "file": "01-custom-props.html",
+      "title": "Variables de diseño",
+      "summary": "tokens",
+      "type": "lesson"
+    },
+    {
+      "id": "02-practica-tema",
+      "file": "02-practica-tema.html",
+      "title": "Práctica · Tema",
+      "summary": "Paleta",
+      "type": "practice"
+    },
+    {
+      "id": "03-practica-botones",
+      "file": "03-practica-botones.html",
+      "title": "Práctica · Botones",
+      "summary": "Sistema",
+      "type": "practice"
+    },
+    {
+      "id": "04-grid-adv",
+      "file": "04-grid-adv.html",
+      "title": "Grid intermedio",
+      "summary": "áreas",
+      "type": "lesson"
+    },
+    {
+      "id": "05-practica-dashboard",
+      "file": "05-practica-dashboard.html",
+      "title": "Práctica · Dashboard layout",
+      "summary": "App shell",
+      "type": "practice"
+    },
+    {
+      "id": "06-practica-responsive",
+      "file": "06-practica-responsive.html",
+      "title": "Práctica · Breakpoints",
+      "summary": "Adapta",
+      "type": "practice"
+    },
+    {
+      "id": "07-motion",
+      "file": "07-motion.html",
+      "title": "Transiciones útiles",
+      "summary": "hover y focus",
+      "type": "lesson"
+    },
+    {
+      "id": "08-practica-hover",
+      "file": "08-practica-hover.html",
+      "title": "Práctica · Estados",
+      "summary": "Hover/focus",
+      "type": "practice"
+    },
+    {
+      "id": "09-practica-card-ui",
+      "file": "09-practica-card-ui.html",
+      "title": "Práctica · Card UI",
+      "summary": "Pulido",
+      "type": "practice"
+    },
+    {
+      "id": "10-examen-css-int-1",
+      "file": "10-examen-css-int-1.html",
+      "title": "Examen CSS Int. 1",
+      "summary": "Tokens y layout",
+      "type": "exam"
+    },
+    {
+      "id": "11-container",
+      "file": "11-container.html",
+      "title": "Container mindset",
+      "summary": "componentes",
+      "type": "lesson"
+    },
+    {
+      "id": "12-practica-navbar",
+      "file": "12-practica-navbar.html",
+      "title": "Práctica · Navbar",
+      "summary": "Barra",
+      "type": "practice"
+    },
+    {
+      "id": "13-practica-hero",
+      "file": "13-practica-hero.html",
+      "title": "Práctica · Hero",
+      "summary": "Impacto",
+      "type": "practice"
+    },
+    {
+      "id": "14-practica-form-style",
+      "file": "14-practica-form-style.html",
+      "title": "Práctica · Forms styled",
+      "summary": "Inputs",
+      "type": "practice"
+    },
+    {
+      "id": "15-practica-dark",
+      "file": "15-practica-dark.html",
+      "title": "Práctica · Tema oscuro",
+      "summary": "Dark",
+      "type": "practice"
+    },
+    {
+      "id": "16-practica-spacing",
+      "file": "16-practica-spacing.html",
+      "title": "Práctica · Ritmo",
+      "summary": "Spacing scale",
+      "type": "practice"
+    },
+    {
+      "id": "17-practica-polish",
+      "file": "17-practica-polish.html",
+      "title": "Práctica · Pulido",
+      "summary": "UI final",
+      "type": "practice"
+    },
+    {
+      "id": "18-practica-capstone",
+      "file": "18-practica-capstone.html",
+      "title": "Capstone CSS Int.",
+      "summary": "UI completa",
+      "type": "practice"
+    },
+    {
+      "id": "19-practica-variante",
+      "file": "19-practica-variante.html",
+      "title": "Variante visual",
+      "summary": "Otro estilo",
+      "type": "practice"
+    },
+    {
+      "id": "20-examen-css-int-final",
+      "file": "20-examen-css-int-final.html",
+      "title": "Examen final CSS Int.",
+      "summary": "Cierre",
+      "type": "exam"
+    },
+    {
+      "id": "21-tokens-scale",
+      "file": "21-tokens-scale.html",
+      "title": "Escala de tokens",
+      "summary": "Colores y espacios como sistema.",
+      "type": "lesson"
+    },
+    {
+      "id": "22-practica-theme-idea",
+      "file": "22-practica-theme-idea.html",
+      "title": "Práctica · Cambio de tema (idea)",
+      "summary": "Clase en body + variables.",
+      "type": "practice"
+    },
+    {
+      "id": "23-practica-type-scale",
+      "file": "23-practica-type-scale.html",
+      "title": "Práctica · Escala tipográfica",
+      "summary": "Jerarquía de tamaños.",
+      "type": "practice"
+    },
+    {
+      "id": "24-line-height",
+      "file": "24-line-height.html",
+      "title": "Interlineado legible",
+      "summary": "Textos largos cómodos.",
+      "type": "lesson"
+    },
+    {
+      "id": "25-practica-flex-patterns",
+      "file": "25-practica-flex-patterns.html",
+      "title": "Práctica · Patrones flex",
+      "summary": "Nav y toolbars.",
+      "type": "practice"
+    },
+    {
+      "id": "26-practica-grid-areas",
+      "file": "26-practica-grid-areas.html",
+      "title": "Práctica · Grid areas reales",
+      "summary": "Layout de app.",
+      "type": "practice"
+    },
+    {
+      "id": "27-auto-fit",
+      "file": "27-auto-fit.html",
+      "title": "auto-fit (idea)",
+      "summary": "Grids adaptables.",
+      "type": "lesson"
+    },
+    {
+      "id": "28-practica-minmax-grid",
+      "file": "28-practica-minmax-grid.html",
+      "title": "Práctica · minmax en grid",
+      "summary": "Columnas con límites.",
+      "type": "practice"
+    },
+    {
+      "id": "29-practica-container-idea",
+      "file": "29-practica-container-idea.html",
+      "title": "Práctica · Container queries (idea)",
+      "summary": "Componente según su caja.",
+      "type": "practice"
+    },
+    {
+      "id": "30-examen-css-responsive-nav",
+      "file": "30-examen-css-responsive-nav.html",
+      "title": "Examen · Nav responsive",
+      "summary": "De fila a columna.",
+      "type": "exam"
+    },
+    {
+      "id": "31-card-hover",
+      "file": "31-card-hover.html",
+      "title": "Cards con hover",
+      "summary": "Feedback sobrio.",
+      "type": "lesson"
+    },
+    {
+      "id": "32-practica-focus-rings",
+      "file": "32-practica-focus-rings.html",
+      "title": "Práctica · Anillos de foco",
+      "summary": "focus-visible legible.",
+      "type": "practice"
+    },
+    {
+      "id": "33-practica-forms-styled",
+      "file": "33-practica-forms-styled.html",
+      "title": "Práctica · Forms estilizados",
+      "summary": "Inputs y botones alineados.",
+      "type": "practice"
+    },
+    {
+      "id": "34-tables-css",
+      "file": "34-tables-css.html",
+      "title": "Tablas legibles",
+      "summary": "Zebra y padding.",
+      "type": "lesson"
+    },
+    {
+      "id": "35-practica-sticky-header",
+      "file": "35-practica-sticky-header.html",
+      "title": "Práctica · Header sticky",
+      "summary": "Barra al scroll.",
+      "type": "practice"
+    },
+    {
+      "id": "36-practica-scroll-snap",
+      "file": "36-practica-scroll-snap.html",
+      "title": "Práctica · Scroll snap útil",
+      "summary": "Secciones que encajan.",
+      "type": "practice"
+    },
+    {
+      "id": "37-aspect-media",
+      "file": "37-aspect-media.html",
+      "title": "aspect-ratio",
+      "summary": "Media estable.",
+      "type": "lesson"
+    },
+    {
+      "id": "38-practica-shadow-system",
+      "file": "38-practica-shadow-system.html",
+      "title": "Práctica · Sistema de sombras",
+      "summary": "Pocos niveles.",
+      "type": "practice"
+    },
+    {
+      "id": "39-practica-border-system",
+      "file": "39-practica-border-system.html",
+      "title": "Práctica · Bordes y divisores",
+      "summary": "Separar limpio.",
+      "type": "practice"
+    },
+    {
+      "id": "40-examen-css-spacing-rhythm",
+      "file": "40-examen-css-spacing-rhythm.html",
+      "title": "Examen · Ritmo vertical",
+      "summary": "Gaps consistentes.",
+      "type": "exam"
+    },
+    {
+      "id": "41-naming-bem",
+      "file": "41-naming-bem.html",
+      "title": "Nombres BEM (idea)",
+      "summary": "bloque__elemento.",
+      "type": "lesson"
+    },
+    {
+      "id": "42-practica-state-classes",
+      "file": "42-practica-state-classes.html",
+      "title": "Práctica · Clases de estado",
+      "summary": "is-active, is-open.",
+      "type": "practice"
+    },
+    {
+      "id": "43-practica-motion-reduce",
+      "file": "43-practica-motion-reduce.html",
+      "title": "Práctica · prefers-reduced-motion",
+      "summary": "Respetar al usuario.",
+      "type": "practice"
+    },
+    {
+      "id": "44-debug-layout",
+      "file": "44-debug-layout.html",
+      "title": "Depurar layouts",
+      "summary": "Outlines temporales.",
+      "type": "lesson"
+    },
+    {
+      "id": "45-practica-project-dashboard",
+      "file": "45-practica-project-dashboard.html",
+      "title": "Práctica · Proyecto dashboard UI",
+      "summary": "Sidebar y cards.",
+      "type": "practice"
+    },
+    {
+      "id": "46-practica-project-pricing",
+      "file": "46-practica-project-pricing.html",
+      "title": "Práctica · Proyecto pricing",
+      "summary": "Tres planes.",
+      "type": "practice"
+    },
+    {
+      "id": "47-project-settings",
+      "file": "47-project-settings.html",
+      "title": "Proyecto settings",
+      "summary": "Form de preferencias.",
+      "type": "lesson"
+    },
+    {
+      "id": "48-practica-project-gallery",
+      "file": "48-practica-project-gallery.html",
+      "title": "Práctica · Proyecto galería",
+      "summary": "Grid de media.",
+      "type": "practice"
+    },
+    {
+      "id": "49-practica-project-login",
+      "file": "49-practica-project-login.html",
+      "title": "Práctica · Proyecto login UI",
+      "summary": "Card centrada.",
+      "type": "practice"
+    },
+    {
+      "id": "50-examen-css-refactor-css",
+      "file": "50-examen-css-refactor-css.html",
+      "title": "Examen · Refactor CSS",
+      "summary": "Unificar tokens.",
+      "type": "exam"
+    },
+    {
+      "id": "51-review-visual",
+      "file": "51-review-visual.html",
+      "title": "Revisión visual",
+      "summary": "Contraste y estados.",
+      "type": "lesson"
+    },
+    {
+      "id": "52-practica-capstone-css-int",
+      "file": "52-practica-capstone-css-int.html",
+      "title": "Práctica · Capstone CSS intermedio",
+      "summary": "UI completa.",
+      "type": "practice"
+    },
+    {
+      "id": "53-practica-tokens-scale-r2",
+      "file": "53-practica-tokens-scale-r2.html",
+      "title": "Práctica · Escala de tokens (parte 2)",
+      "summary": "Colores y espacios como sistema.",
+      "type": "practice"
+    },
+    {
+      "id": "54-theme-idea-r2",
+      "file": "54-theme-idea-r2.html",
+      "title": "Cambio de tema (idea) (parte 2)",
+      "summary": "Clase en body + variables.",
+      "type": "lesson"
+    },
+    {
+      "id": "55-practica-type-scale-r2",
+      "file": "55-practica-type-scale-r2.html",
+      "title": "Práctica · Escala tipográfica (parte 2)",
+      "summary": "Jerarquía de tamaños.",
+      "type": "practice"
+    },
+    {
+      "id": "56-practica-line-height-r2",
+      "file": "56-practica-line-height-r2.html",
+      "title": "Práctica · Interlineado legible (parte 2)",
+      "summary": "Textos largos cómodos.",
+      "type": "practice"
+    },
+    {
+      "id": "57-flex-patterns-r2",
+      "file": "57-flex-patterns-r2.html",
+      "title": "Patrones flex (parte 2)",
+      "summary": "Nav y toolbars.",
+      "type": "lesson"
+    },
+    {
+      "id": "58-practica-grid-areas-r2",
+      "file": "58-practica-grid-areas-r2.html",
+      "title": "Práctica · Grid areas reales (parte 2)",
+      "summary": "Layout de app.",
+      "type": "practice"
+    },
+    {
+      "id": "59-practica-auto-fit-r2",
+      "file": "59-practica-auto-fit-r2.html",
+      "title": "Práctica · auto-fit (idea) (parte 2)",
+      "summary": "Grids adaptables.",
+      "type": "practice"
+    },
+    {
+      "id": "60-examen-css-minmax-grid-r2",
+      "file": "60-examen-css-minmax-grid-r2.html",
+      "title": "Examen · minmax en grid (parte 2)",
+      "summary": "Columnas con límites.",
+      "type": "exam"
+    },
+    {
+      "id": "61-container-idea-r2",
+      "file": "61-container-idea-r2.html",
+      "title": "Container queries (idea) (parte 2)",
+      "summary": "Componente según su caja.",
+      "type": "lesson"
+    },
+    {
+      "id": "62-practica-responsive-nav-r2",
+      "file": "62-practica-responsive-nav-r2.html",
+      "title": "Práctica · Nav responsive (parte 2)",
+      "summary": "De fila a columna.",
+      "type": "practice"
+    },
+    {
+      "id": "63-practica-card-hover-r2",
+      "file": "63-practica-card-hover-r2.html",
+      "title": "Práctica · Cards con hover (parte 2)",
+      "summary": "Feedback sobrio.",
+      "type": "practice"
+    },
+    {
+      "id": "64-focus-rings-r2",
+      "file": "64-focus-rings-r2.html",
+      "title": "Anillos de foco (parte 2)",
+      "summary": "focus-visible legible.",
+      "type": "lesson"
+    },
+    {
+      "id": "65-practica-forms-styled-r2",
+      "file": "65-practica-forms-styled-r2.html",
+      "title": "Práctica · Forms estilizados (parte 2)",
+      "summary": "Inputs y botones alineados.",
+      "type": "practice"
+    },
+    {
+      "id": "66-practica-tables-css-r2",
+      "file": "66-practica-tables-css-r2.html",
+      "title": "Práctica · Tablas legibles (parte 2)",
+      "summary": "Zebra y padding.",
+      "type": "practice"
+    },
+    {
+      "id": "67-sticky-header-r2",
+      "file": "67-sticky-header-r2.html",
+      "title": "Header sticky (parte 2)",
+      "summary": "Barra al scroll.",
+      "type": "lesson"
+    },
+    {
+      "id": "68-practica-scroll-snap-r2",
+      "file": "68-practica-scroll-snap-r2.html",
+      "title": "Práctica · Scroll snap útil (parte 2)",
+      "summary": "Secciones que encajan.",
+      "type": "practice"
+    },
+    {
+      "id": "69-practica-aspect-media-r2",
+      "file": "69-practica-aspect-media-r2.html",
+      "title": "Práctica · aspect-ratio (parte 2)",
+      "summary": "Media estable.",
+      "type": "practice"
+    },
+    {
+      "id": "70-examen-css-shadow-system-r2",
+      "file": "70-examen-css-shadow-system-r2.html",
+      "title": "Examen · Sistema de sombras (parte 2)",
+      "summary": "Pocos niveles.",
+      "type": "exam"
+    },
+    {
+      "id": "71-border-system-r2",
+      "file": "71-border-system-r2.html",
+      "title": "Bordes y divisores (parte 2)",
+      "summary": "Separar limpio.",
+      "type": "lesson"
+    },
+    {
+      "id": "72-practica-spacing-rhythm-r2",
+      "file": "72-practica-spacing-rhythm-r2.html",
+      "title": "Práctica · Ritmo vertical (parte 2)",
+      "summary": "Gaps consistentes.",
+      "type": "practice"
+    },
+    {
+      "id": "73-practica-naming-bem-r2",
+      "file": "73-practica-naming-bem-r2.html",
+      "title": "Práctica · Nombres BEM (idea) (parte 2)",
+      "summary": "bloque__elemento.",
+      "type": "practice"
+    },
+    {
+      "id": "74-state-classes-r2",
+      "file": "74-state-classes-r2.html",
+      "title": "Clases de estado (parte 2)",
+      "summary": "is-active, is-open.",
+      "type": "lesson"
+    },
+    {
+      "id": "75-practica-motion-reduce-r2",
+      "file": "75-practica-motion-reduce-r2.html",
+      "title": "Práctica · prefers-reduced-motion (parte 2)",
+      "summary": "Respetar al usuario.",
+      "type": "practice"
+    },
+    {
+      "id": "76-practica-debug-layout-r2",
+      "file": "76-practica-debug-layout-r2.html",
+      "title": "Práctica · Depurar layouts (parte 2)",
+      "summary": "Outlines temporales.",
+      "type": "practice"
+    },
+    {
+      "id": "77-project-dashboard-r2",
+      "file": "77-project-dashboard-r2.html",
+      "title": "Proyecto dashboard UI (parte 2)",
+      "summary": "Sidebar y cards.",
+      "type": "lesson"
+    },
+    {
+      "id": "78-practica-project-pricing-r2",
+      "file": "78-practica-project-pricing-r2.html",
+      "title": "Práctica · Proyecto pricing (parte 2)",
+      "summary": "Tres planes.",
+      "type": "practice"
+    },
+    {
+      "id": "79-practica-project-settings-r2",
+      "file": "79-practica-project-settings-r2.html",
+      "title": "Práctica · Proyecto settings (parte 2)",
+      "summary": "Form de preferencias.",
+      "type": "practice"
+    },
+    {
+      "id": "80-examen-css-project-gallery-r2",
+      "file": "80-examen-css-project-gallery-r2.html",
+      "title": "Examen · Proyecto galería (parte 2)",
+      "summary": "Grid de media.",
+      "type": "exam"
+    },
+    {
+      "id": "81-project-login-r2",
+      "file": "81-project-login-r2.html",
+      "title": "Proyecto login UI (parte 2)",
+      "summary": "Card centrada.",
+      "type": "lesson"
+    },
+    {
+      "id": "82-practica-refactor-css-r2",
+      "file": "82-practica-refactor-css-r2.html",
+      "title": "Práctica · Refactor CSS (parte 2)",
+      "summary": "Unificar tokens.",
+      "type": "practice"
+    },
+    {
+      "id": "83-practica-review-visual-r2",
+      "file": "83-practica-review-visual-r2.html",
+      "title": "Práctica · Revisión visual (parte 2)",
+      "summary": "Contraste y estados.",
+      "type": "practice"
+    },
+    {
+      "id": "84-capstone-css-int-r2",
+      "file": "84-capstone-css-int-r2.html",
+      "title": "Capstone CSS intermedio (parte 2)",
+      "summary": "UI completa.",
+      "type": "lesson"
+    },
+    {
+      "id": "85-practica-tokens-scale-r3",
+      "file": "85-practica-tokens-scale-r3.html",
+      "title": "Práctica · Escala de tokens (parte 3)",
+      "summary": "Colores y espacios como sistema.",
+      "type": "practice"
+    },
+    {
+      "id": "86-practica-theme-idea-r3",
+      "file": "86-practica-theme-idea-r3.html",
+      "title": "Práctica · Cambio de tema (idea) (parte 3)",
+      "summary": "Clase en body + variables.",
+      "type": "practice"
+    },
+    {
+      "id": "87-type-scale-r3",
+      "file": "87-type-scale-r3.html",
+      "title": "Escala tipográfica (parte 3)",
+      "summary": "Jerarquía de tamaños.",
+      "type": "lesson"
+    },
+    {
+      "id": "88-practica-line-height-r3",
+      "file": "88-practica-line-height-r3.html",
+      "title": "Práctica · Interlineado legible (parte 3)",
+      "summary": "Textos largos cómodos.",
+      "type": "practice"
+    },
+    {
+      "id": "89-practica-flex-patterns-r3",
+      "file": "89-practica-flex-patterns-r3.html",
+      "title": "Práctica · Patrones flex (parte 3)",
+      "summary": "Nav y toolbars.",
+      "type": "practice"
+    },
+    {
+      "id": "90-examen-css-grid-areas-r3",
+      "file": "90-examen-css-grid-areas-r3.html",
+      "title": "Examen · Grid areas reales (parte 3)",
+      "summary": "Layout de app.",
+      "type": "exam"
+    },
+    {
+      "id": "91-auto-fit-r3",
+      "file": "91-auto-fit-r3.html",
+      "title": "auto-fit (idea) (parte 3)",
+      "summary": "Grids adaptables.",
+      "type": "lesson"
+    },
+    {
+      "id": "92-practica-minmax-grid-r3",
+      "file": "92-practica-minmax-grid-r3.html",
+      "title": "Práctica · minmax en grid (parte 3)",
+      "summary": "Columnas con límites.",
+      "type": "practice"
+    },
+    {
+      "id": "93-practica-container-idea-r3",
+      "file": "93-practica-container-idea-r3.html",
+      "title": "Práctica · Container queries (idea) (parte 3)",
+      "summary": "Componente según su caja.",
+      "type": "practice"
+    },
+    {
+      "id": "94-responsive-nav-r3",
+      "file": "94-responsive-nav-r3.html",
+      "title": "Nav responsive (parte 3)",
+      "summary": "De fila a columna.",
+      "type": "lesson"
+    },
+    {
+      "id": "95-practica-card-hover-r3",
+      "file": "95-practica-card-hover-r3.html",
+      "title": "Práctica · Cards con hover (parte 3)",
+      "summary": "Feedback sobrio.",
+      "type": "practice"
+    },
+    {
+      "id": "96-practica-focus-rings-r3",
+      "file": "96-practica-focus-rings-r3.html",
+      "title": "Práctica · Anillos de foco (parte 3)",
+      "summary": "focus-visible legible.",
+      "type": "practice"
+    },
+    {
+      "id": "97-forms-styled-r3",
+      "file": "97-forms-styled-r3.html",
+      "title": "Forms estilizados (parte 3)",
+      "summary": "Inputs y botones alineados.",
+      "type": "lesson"
+    },
+    {
+      "id": "98-practica-tables-css-r3",
+      "file": "98-practica-tables-css-r3.html",
+      "title": "Práctica · Tablas legibles (parte 3)",
+      "summary": "Zebra y padding.",
+      "type": "practice"
+    },
+    {
+      "id": "99-practica-sticky-header-r3",
+      "file": "99-practica-sticky-header-r3.html",
+      "title": "Práctica · Header sticky (parte 3)",
+      "summary": "Barra al scroll.",
+      "type": "practice"
+    },
+    {
+      "id": "100-examen-css-scroll-snap-r3",
+      "file": "100-examen-css-scroll-snap-r3.html",
+      "title": "Examen · Scroll snap útil (parte 3)",
+      "summary": "Secciones que encajan.",
+      "type": "exam"
+    }
+  ]
+}

@@ -36,6 +36,89 @@ function setStatus(msg, ok) {
   el.className = "admin-status" + (ok === true ? " is-ok" : ok === false ? " is-bad" : "");
 }
 
+
+const COURSE_LESSON_COUNTS = {
+  html: 100, css: 100, js: 100, python: 100,
+  "html-int": 100, "css-int": 100, "js-int": 100, "python-int": 100
+};
+
+const COURSE_FOLDER = {
+  html: "HTML", css: "CSS", js: "JS", python: "Python",
+  "html-int": "HTML2", "css-int": "CSS2", "js-int": "JS2", "python-int": "Python2"
+};
+
+window.__lockedLessons = {};
+window.__lessonIdCache = {};
+
+async function fetchLessonIds(courseId) {
+  if (window.__lessonIdCache[courseId]) return window.__lessonIdCache[courseId];
+  const folder = COURSE_FOLDER[courseId] || courseId;
+  const url = `Cursos/${folder}/course.json?t=${Date.now()}`;
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error("No se pudo cargar " + courseId);
+  const data = await res.json();
+  const ids = (data.lessons || []).map((l) => l.id);
+  window.__lessonIdCache[courseId] = ids;
+  return ids;
+}
+
+function fillLessonNumbers() {
+  const courseId = $("f-lesson-course")?.value || "html";
+  const sel = $("f-lesson-num");
+  if (!sel) return;
+  const n = COURSE_LESSON_COUNTS[courseId] || 100;
+  sel.innerHTML = "";
+  for (let i = 1; i <= n; i++) {
+    const opt = document.createElement("option");
+    opt.value = String(i);
+    opt.textContent = "Lección " + i;
+    sel.appendChild(opt);
+  }
+}
+
+function renderLockedLessons() {
+  const box = $("locked-lessons-list");
+  if (!box) return;
+  const data = window.__lockedLessons || {};
+  const rows = [];
+  for (const [cid, list] of Object.entries(data)) {
+    if (!Array.isArray(list)) continue;
+    list.forEach((lid) => {
+      rows.push(`<div class="admin-row">
+        <span class="mono">${cid} · ${lid}</span>
+        <button type="button" class="btn btn--sm btn--ghost" data-unlock="${cid}::${lid}">Quitar</button>
+      </div>`);
+    });
+  }
+  box.innerHTML = rows.length ? rows.join("") : "<p class='muted small'>Ninguna lección bloqueada individualmente.</p>";
+  box.querySelectorAll("[data-unlock]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const [cid, lid] = btn.getAttribute("data-unlock").split("::");
+      if (!window.__lockedLessons[cid]) return;
+      window.__lockedLessons[cid] = window.__lockedLessons[cid].filter((x) => x !== lid);
+      if (!window.__lockedLessons[cid].length) delete window.__lockedLessons[cid];
+      $("f-lockedLessons").value = JSON.stringify(window.__lockedLessons);
+      renderLockedLessons();
+    });
+  });
+}
+
+async function addLockedLesson() {
+  const courseId = $("f-lesson-course").value;
+  const num = Number($("f-lesson-num").value) || 1;
+  const ids = await fetchLessonIds(courseId);
+  const lessonId = ids[num - 1];
+  if (!lessonId) throw new Error("Lección fuera de rango");
+  if (!window.__lockedLessons[courseId]) window.__lockedLessons[courseId] = [];
+  if (!window.__lockedLessons[courseId].includes(lessonId)) {
+    window.__lockedLessons[courseId].push(lessonId);
+  }
+  $("f-lockedLessons").value = JSON.stringify(window.__lockedLessons);
+  renderLockedLessons();
+  setStatus(`Bloqueo añadido: ${courseId} · #${num} (${lessonId})`, true);
+}
+
+
 function accordionBind() {
   document.querySelectorAll("[data-acc-btn]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -55,8 +138,14 @@ async function loadAccessForm() {
   $("f-globalMessage").value = data.globalMessage || "";
   $("f-lockCourses").checked = !!data.lockCourses;
   $("f-lockCoursesMessage").value = data.lockCoursesMessage || "";
-  $("f-lockedCourseIds").value = (data.lockedCourseIds || []).join(", ");
-  $("f-lockedLessons").value = JSON.stringify(data.lockedLessons || {}, null, 0);
+  const lockedSet = new Set((data.lockedCourseIds || []).map((x) => String(x).toLowerCase()));
+  document.querySelectorAll("#f-lockedCourseIds input[type=checkbox]").forEach((cb) => {
+    cb.checked = lockedSet.has(cb.value);
+  });
+  window.__lockedLessons = data.lockedLessons && typeof data.lockedLessons === "object" ? data.lockedLessons : {};
+  $("f-lockedLessons").value = JSON.stringify(window.__lockedLessons);
+  if (typeof renderLockedLessons === "function") renderLockedLessons();
+  if (typeof fillLessonNumbers === "function") fillLessonNumbers();
   $("f-lockMiniEditor").checked = !!data.lockMiniEditor;
   $("f-lockLiveEditor").checked = !!data.lockLiveEditor;
   $("f-editorsMessage").value = data.editorsMessage || "";
@@ -69,20 +158,12 @@ async function saveAccessForm() {
   const user = getCurrentUser();
   if (!user || !isAdmin(user)) throw new Error("No admin");
 
-  let lockedLessons = {};
-  const rawLessons = $("f-lockedLessons").value.trim();
-  if (rawLessons) {
-    try {
-      lockedLessons = JSON.parse(rawLessons);
-      if (typeof lockedLessons !== "object" || Array.isArray(lockedLessons)) throw new Error("formato");
-    } catch {
-      throw new Error("Lecciones bloqueadas: usa JSON válido, ej. {\"html\":[\"01-que-es-html\"]}");
-    }
-  }
+  const lockedLessons = window.__lockedLessons && typeof window.__lockedLessons === "object"
+    ? window.__lockedLessons
+    : {};
 
-  const lockedCourseIds = ($("f-lockedCourseIds").value || "")
-    .split(",")
-    .map((s) => s.trim().toLowerCase())
+  const lockedCourseIds = Array.from(document.querySelectorAll("#f-lockedCourseIds input[type=checkbox]:checked"))
+    .map((cb) => cb.value.trim().toLowerCase())
     .filter(Boolean);
 
   const payload = {
@@ -199,6 +280,10 @@ function showGate(msg) {
 function bind() {
   accordionBind();
 
+  $("f-lesson-course")?.addEventListener("change", () => fillLessonNumbers());
+  $("btn-add-locked-lesson")?.addEventListener("click", async () => {
+    try { await addLockedLesson(); } catch (e) { setStatus(e.message || "Error", false); }
+  });
   $("btn-save-access")?.addEventListener("click", async () => {
     try {
       setStatus("Guardando…");

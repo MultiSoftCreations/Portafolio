@@ -1,0 +1,711 @@
+{
+  "id": "python-int",
+  "title": "Python Intermedio",
+  "language": "Python",
+  "level": "Intermedio",
+  "track": "intermedio",
+  "description": "Curso intermedio de Python: 100 pasos. Profundiza Principiante con proyectos, patrones y exámenes.",
+  "totalLessons": 100,
+  "lessons": [
+    {
+      "id": "01-funciones-diseno",
+      "file": "01-funciones-diseno.html",
+      "title": "Diseño de funciones",
+      "summary": "entradas/salidas",
+      "type": "lesson"
+    },
+    {
+      "id": "02-practica-helpers",
+      "file": "02-practica-helpers.html",
+      "title": "Práctica · Helpers",
+      "summary": "2–3 funciones",
+      "type": "practice"
+    },
+    {
+      "id": "03-practica-defaults",
+      "file": "03-practica-defaults.html",
+      "title": "Práctica · Defaults",
+      "summary": "Argumentos",
+      "type": "practice"
+    },
+    {
+      "id": "04-estructuras",
+      "file": "04-estructuras.html",
+      "title": "Estructuras combinadas",
+      "summary": "list+dict",
+      "type": "lesson"
+    },
+    {
+      "id": "05-practica-tabla",
+      "file": "05-practica-tabla.html",
+      "title": "Práctica · Tabla en memoria",
+      "summary": "Lista dicts",
+      "type": "practice"
+    },
+    {
+      "id": "06-practica-filtro-py",
+      "file": "06-practica-filtro-py.html",
+      "title": "Práctica · Filtrar",
+      "summary": "Condición",
+      "type": "practice"
+    },
+    {
+      "id": "07-conteos",
+      "file": "07-conteos.html",
+      "title": "Conteos y agregados",
+      "summary": "dict contador",
+      "type": "lesson"
+    },
+    {
+      "id": "08-practica-hist",
+      "file": "08-practica-hist.html",
+      "title": "Práctica · Histograma",
+      "summary": "Frecuencias",
+      "type": "practice"
+    },
+    {
+      "id": "09-practica-max",
+      "file": "09-practica-max.html",
+      "title": "Práctica · Extremos",
+      "summary": "max/min",
+      "type": "practice"
+    },
+    {
+      "id": "10-examen-py-int-1",
+      "file": "10-examen-py-int-1.html",
+      "title": "Examen Python Int. 1",
+      "summary": "Funciones y datos",
+      "type": "exam"
+    },
+    {
+      "id": "11-algoritmo",
+      "file": "11-algoritmo.html",
+      "title": "Pensar el algoritmo",
+      "summary": "pasos",
+      "type": "lesson"
+    },
+    {
+      "id": "12-practica-busqueda",
+      "file": "12-practica-busqueda.html",
+      "title": "Práctica · Búsqueda",
+      "summary": "Índice",
+      "type": "practice"
+    },
+    {
+      "id": "13-practica-menu",
+      "file": "13-practica-menu.html",
+      "title": "Práctica · Menú texto",
+      "summary": "CLI",
+      "type": "practice"
+    },
+    {
+      "id": "14-practica-validar-py",
+      "file": "14-practica-validar-py.html",
+      "title": "Práctica · Validar entrada",
+      "summary": "Guards",
+      "type": "practice"
+    },
+    {
+      "id": "15-practica-reporte",
+      "file": "15-practica-reporte.html",
+      "title": "Práctica · Reporte",
+      "summary": "f-strings",
+      "type": "practice"
+    },
+    {
+      "id": "16-practica-refactor-py",
+      "file": "16-practica-refactor-py.html",
+      "title": "Práctica · Refactor",
+      "summary": "Limpieza",
+      "type": "practice"
+    },
+    {
+      "id": "17-practica-casos",
+      "file": "17-practica-casos.html",
+      "title": "Práctica · Casos límite",
+      "summary": "Pruebas",
+      "type": "practice"
+    },
+    {
+      "id": "18-practica-capstone",
+      "file": "18-practica-capstone.html",
+      "title": "Capstone Python Int.",
+      "summary": "Programa",
+      "type": "practice"
+    },
+    {
+      "id": "19-practica-variante",
+      "file": "19-practica-variante.html",
+      "title": "Variante dominio",
+      "summary": "Otro problema",
+      "type": "practice"
+    },
+    {
+      "id": "20-examen-py-int-final",
+      "file": "20-examen-py-int-final.html",
+      "title": "Examen final Python Int.",
+      "summary": "Cierre",
+      "type": "exam"
+    },
+    {
+      "id": "21-function-contracts",
+      "file": "21-function-contracts.html",
+      "title": "Contrato de función",
+      "summary": "Qué entra y qué sale.",
+      "type": "lesson"
+    },
+    {
+      "id": "22-practica-pure-functions",
+      "file": "22-practica-pure-functions.html",
+      "title": "Práctica · Funciones puras (idea)",
+      "summary": "Mismo input, mismo output.",
+      "type": "practice"
+    },
+    {
+      "id": "23-practica-list-dicts",
+      "file": "23-practica-list-dicts.html",
+      "title": "Práctica · Listas de diccionarios",
+      "summary": "Tabla en memoria.",
+      "type": "practice"
+    },
+    {
+      "id": "24-filter-records",
+      "file": "24-filter-records.html",
+      "title": "Filtrar registros",
+      "summary": "Condiciones por campo.",
+      "type": "lesson"
+    },
+    {
+      "id": "25-practica-map-transform",
+      "file": "25-practica-map-transform.html",
+      "title": "Práctica · Transformar registros",
+      "summary": "Listas derivadas.",
+      "type": "practice"
+    },
+    {
+      "id": "26-practica-aggregations",
+      "file": "26-practica-aggregations.html",
+      "title": "Práctica · Agregaciones",
+      "summary": "Suma, promedio, conteos.",
+      "type": "practice"
+    },
+    {
+      "id": "27-groupby-idea",
+      "file": "27-groupby-idea.html",
+      "title": "Agrupar (idea)",
+      "summary": "Acumular por clave.",
+      "type": "lesson"
+    },
+    {
+      "id": "28-practica-sorting-keys",
+      "file": "28-practica-sorting-keys.html",
+      "title": "Práctica · Ordenar por clave",
+      "summary": "sorted con key.",
+      "type": "practice"
+    },
+    {
+      "id": "29-practica-search-linear",
+      "file": "29-practica-search-linear.html",
+      "title": "Práctica · Búsqueda lineal",
+      "summary": "Índice o valor.",
+      "type": "practice"
+    },
+    {
+      "id": "30-examen-py-stack-idea",
+      "file": "30-examen-py-stack-idea.html",
+      "title": "Examen · Pila (idea)",
+      "summary": "append y pop.",
+      "type": "exam"
+    },
+    {
+      "id": "31-queue-idea",
+      "file": "31-queue-idea.html",
+      "title": "Cola (idea)",
+      "summary": "Orden de llegada.",
+      "type": "lesson"
+    },
+    {
+      "id": "32-practica-text-processing",
+      "file": "32-practica-text-processing.html",
+      "title": "Práctica · Procesar texto",
+      "summary": "split, strip, lower.",
+      "type": "practice"
+    },
+    {
+      "id": "33-practica-csv-idea",
+      "file": "33-practica-csv-idea.html",
+      "title": "Práctica · Datos tipo CSV (idea)",
+      "summary": "Filas y columnas.",
+      "type": "practice"
+    },
+    {
+      "id": "34-validation-py",
+      "file": "34-validation-py.html",
+      "title": "Validar datos",
+      "summary": "Tipos y rangos.",
+      "type": "lesson"
+    },
+    {
+      "id": "35-practica-exceptions-basic",
+      "file": "35-practica-exceptions-basic.html",
+      "title": "Práctica · try/except básico",
+      "summary": "Errores esperables.",
+      "type": "practice"
+    },
+    {
+      "id": "36-practica-cli-menu-pro",
+      "file": "36-practica-cli-menu-pro.html",
+      "title": "Práctica · Menú CLI completo",
+      "summary": "Opciones y bucle.",
+      "type": "practice"
+    },
+    {
+      "id": "37-file-idea",
+      "file": "37-file-idea.html",
+      "title": "Archivos (idea)",
+      "summary": "Leer y escribir concepto.",
+      "type": "lesson"
+    },
+    {
+      "id": "38-practica-modules-py",
+      "file": "38-practica-modules-py.html",
+      "title": "Práctica · Módulos mentales",
+      "summary": "Helpers y main.",
+      "type": "practice"
+    },
+    {
+      "id": "39-practica-complexity-idea",
+      "file": "39-practica-complexity-idea.html",
+      "title": "Práctica · Complejidad (idea)",
+      "summary": "Evitar anidar de más.",
+      "type": "practice"
+    },
+    {
+      "id": "40-examen-py-testing-cases",
+      "file": "40-examen-py-testing-cases.html",
+      "title": "Examen · Casos de prueba",
+      "summary": "Vacío, típico, extremo.",
+      "type": "exam"
+    },
+    {
+      "id": "41-debugging-py",
+      "file": "41-debugging-py.html",
+      "title": "Depurar con prints",
+      "summary": "Hipótesis y evidencia.",
+      "type": "lesson"
+    },
+    {
+      "id": "42-practica-project-inventory",
+      "file": "42-practica-project-inventory.html",
+      "title": "Práctica · Proyecto inventario",
+      "summary": "Alta, listado, búsqueda.",
+      "type": "practice"
+    },
+    {
+      "id": "43-practica-project-grades",
+      "file": "43-practica-project-grades.html",
+      "title": "Práctica · Proyecto calificaciones",
+      "summary": "Promedios y reportes.",
+      "type": "practice"
+    },
+    {
+      "id": "44-project-agenda",
+      "file": "44-project-agenda.html",
+      "title": "Proyecto agenda",
+      "summary": "Contactos simples.",
+      "type": "lesson"
+    },
+    {
+      "id": "45-practica-project-budget",
+      "file": "45-practica-project-budget.html",
+      "title": "Práctica · Proyecto presupuesto",
+      "summary": "Balance básico.",
+      "type": "practice"
+    },
+    {
+      "id": "46-practica-project-quiz-py",
+      "file": "46-practica-project-quiz-py.html",
+      "title": "Práctica · Proyecto quiz texto",
+      "summary": "Preguntas y score.",
+      "type": "practice"
+    },
+    {
+      "id": "47-refactor-py",
+      "file": "47-refactor-py.html",
+      "title": "Refactor Python",
+      "summary": "Nombres y funciones.",
+      "type": "lesson"
+    },
+    {
+      "id": "48-practica-review-edges",
+      "file": "48-practica-review-edges.html",
+      "title": "Práctica · Revisión de bordes",
+      "summary": "Listas vacías.",
+      "type": "practice"
+    },
+    {
+      "id": "49-practica-capstone-py-int",
+      "file": "49-practica-capstone-py-int.html",
+      "title": "Práctica · Capstone Python intermedio",
+      "summary": "Programa completo.",
+      "type": "practice"
+    },
+    {
+      "id": "50-examen-py-function-contracts",
+      "file": "50-examen-py-function-contracts.html",
+      "title": "Examen · Contrato de función (parte 2)",
+      "summary": "Qué entra y qué sale.",
+      "type": "exam"
+    },
+    {
+      "id": "51-pure-functions-r2",
+      "file": "51-pure-functions-r2.html",
+      "title": "Funciones puras (idea) (parte 2)",
+      "summary": "Mismo input, mismo output.",
+      "type": "lesson"
+    },
+    {
+      "id": "52-practica-list-dicts-r2",
+      "file": "52-practica-list-dicts-r2.html",
+      "title": "Práctica · Listas de diccionarios (parte 2)",
+      "summary": "Tabla en memoria.",
+      "type": "practice"
+    },
+    {
+      "id": "53-practica-filter-records-r2",
+      "file": "53-practica-filter-records-r2.html",
+      "title": "Práctica · Filtrar registros (parte 2)",
+      "summary": "Condiciones por campo.",
+      "type": "practice"
+    },
+    {
+      "id": "54-map-transform-r2",
+      "file": "54-map-transform-r2.html",
+      "title": "Transformar registros (parte 2)",
+      "summary": "Listas derivadas.",
+      "type": "lesson"
+    },
+    {
+      "id": "55-practica-aggregations-r2",
+      "file": "55-practica-aggregations-r2.html",
+      "title": "Práctica · Agregaciones (parte 2)",
+      "summary": "Suma, promedio, conteos.",
+      "type": "practice"
+    },
+    {
+      "id": "56-practica-groupby-idea-r2",
+      "file": "56-practica-groupby-idea-r2.html",
+      "title": "Práctica · Agrupar (idea) (parte 2)",
+      "summary": "Acumular por clave.",
+      "type": "practice"
+    },
+    {
+      "id": "57-sorting-keys-r2",
+      "file": "57-sorting-keys-r2.html",
+      "title": "Ordenar por clave (parte 2)",
+      "summary": "sorted con key.",
+      "type": "lesson"
+    },
+    {
+      "id": "58-practica-search-linear-r2",
+      "file": "58-practica-search-linear-r2.html",
+      "title": "Práctica · Búsqueda lineal (parte 2)",
+      "summary": "Índice o valor.",
+      "type": "practice"
+    },
+    {
+      "id": "59-practica-stack-idea-r2",
+      "file": "59-practica-stack-idea-r2.html",
+      "title": "Práctica · Pila (idea) (parte 2)",
+      "summary": "append y pop.",
+      "type": "practice"
+    },
+    {
+      "id": "60-examen-py-queue-idea-r2",
+      "file": "60-examen-py-queue-idea-r2.html",
+      "title": "Examen · Cola (idea) (parte 2)",
+      "summary": "Orden de llegada.",
+      "type": "exam"
+    },
+    {
+      "id": "61-text-processing-r2",
+      "file": "61-text-processing-r2.html",
+      "title": "Procesar texto (parte 2)",
+      "summary": "split, strip, lower.",
+      "type": "lesson"
+    },
+    {
+      "id": "62-practica-csv-idea-r2",
+      "file": "62-practica-csv-idea-r2.html",
+      "title": "Práctica · Datos tipo CSV (idea) (parte 2)",
+      "summary": "Filas y columnas.",
+      "type": "practice"
+    },
+    {
+      "id": "63-practica-validation-py-r2",
+      "file": "63-practica-validation-py-r2.html",
+      "title": "Práctica · Validar datos (parte 2)",
+      "summary": "Tipos y rangos.",
+      "type": "practice"
+    },
+    {
+      "id": "64-exceptions-basic-r2",
+      "file": "64-exceptions-basic-r2.html",
+      "title": "try/except básico (parte 2)",
+      "summary": "Errores esperables.",
+      "type": "lesson"
+    },
+    {
+      "id": "65-practica-cli-menu-pro-r2",
+      "file": "65-practica-cli-menu-pro-r2.html",
+      "title": "Práctica · Menú CLI completo (parte 2)",
+      "summary": "Opciones y bucle.",
+      "type": "practice"
+    },
+    {
+      "id": "66-practica-file-idea-r2",
+      "file": "66-practica-file-idea-r2.html",
+      "title": "Práctica · Archivos (idea) (parte 2)",
+      "summary": "Leer y escribir concepto.",
+      "type": "practice"
+    },
+    {
+      "id": "67-modules-py-r2",
+      "file": "67-modules-py-r2.html",
+      "title": "Módulos mentales (parte 2)",
+      "summary": "Helpers y main.",
+      "type": "lesson"
+    },
+    {
+      "id": "68-practica-complexity-idea-r2",
+      "file": "68-practica-complexity-idea-r2.html",
+      "title": "Práctica · Complejidad (idea) (parte 2)",
+      "summary": "Evitar anidar de más.",
+      "type": "practice"
+    },
+    {
+      "id": "69-practica-testing-cases-r2",
+      "file": "69-practica-testing-cases-r2.html",
+      "title": "Práctica · Casos de prueba (parte 2)",
+      "summary": "Vacío, típico, extremo.",
+      "type": "practice"
+    },
+    {
+      "id": "70-examen-py-debugging-py-r2",
+      "file": "70-examen-py-debugging-py-r2.html",
+      "title": "Examen · Depurar con prints (parte 2)",
+      "summary": "Hipótesis y evidencia.",
+      "type": "exam"
+    },
+    {
+      "id": "71-project-inventory-r2",
+      "file": "71-project-inventory-r2.html",
+      "title": "Proyecto inventario (parte 2)",
+      "summary": "Alta, listado, búsqueda.",
+      "type": "lesson"
+    },
+    {
+      "id": "72-practica-project-grades-r2",
+      "file": "72-practica-project-grades-r2.html",
+      "title": "Práctica · Proyecto calificaciones (parte 2)",
+      "summary": "Promedios y reportes.",
+      "type": "practice"
+    },
+    {
+      "id": "73-practica-project-agenda-r2",
+      "file": "73-practica-project-agenda-r2.html",
+      "title": "Práctica · Proyecto agenda (parte 2)",
+      "summary": "Contactos simples.",
+      "type": "practice"
+    },
+    {
+      "id": "74-project-budget-r2",
+      "file": "74-project-budget-r2.html",
+      "title": "Proyecto presupuesto (parte 2)",
+      "summary": "Balance básico.",
+      "type": "lesson"
+    },
+    {
+      "id": "75-practica-project-quiz-py-r2",
+      "file": "75-practica-project-quiz-py-r2.html",
+      "title": "Práctica · Proyecto quiz texto (parte 2)",
+      "summary": "Preguntas y score.",
+      "type": "practice"
+    },
+    {
+      "id": "76-practica-refactor-py-r2",
+      "file": "76-practica-refactor-py-r2.html",
+      "title": "Práctica · Refactor Python (parte 2)",
+      "summary": "Nombres y funciones.",
+      "type": "practice"
+    },
+    {
+      "id": "77-review-edges-r2",
+      "file": "77-review-edges-r2.html",
+      "title": "Revisión de bordes (parte 2)",
+      "summary": "Listas vacías.",
+      "type": "lesson"
+    },
+    {
+      "id": "78-practica-capstone-py-int-r2",
+      "file": "78-practica-capstone-py-int-r2.html",
+      "title": "Práctica · Capstone Python intermedio (parte 2)",
+      "summary": "Programa completo.",
+      "type": "practice"
+    },
+    {
+      "id": "79-practica-function-contracts-r3",
+      "file": "79-practica-function-contracts-r3.html",
+      "title": "Práctica · Contrato de función (parte 3)",
+      "summary": "Qué entra y qué sale.",
+      "type": "practice"
+    },
+    {
+      "id": "80-examen-py-pure-functions-r3",
+      "file": "80-examen-py-pure-functions-r3.html",
+      "title": "Examen · Funciones puras (idea) (parte 3)",
+      "summary": "Mismo input, mismo output.",
+      "type": "exam"
+    },
+    {
+      "id": "81-list-dicts-r3",
+      "file": "81-list-dicts-r3.html",
+      "title": "Listas de diccionarios (parte 3)",
+      "summary": "Tabla en memoria.",
+      "type": "lesson"
+    },
+    {
+      "id": "82-practica-filter-records-r3",
+      "file": "82-practica-filter-records-r3.html",
+      "title": "Práctica · Filtrar registros (parte 3)",
+      "summary": "Condiciones por campo.",
+      "type": "practice"
+    },
+    {
+      "id": "83-practica-map-transform-r3",
+      "file": "83-practica-map-transform-r3.html",
+      "title": "Práctica · Transformar registros (parte 3)",
+      "summary": "Listas derivadas.",
+      "type": "practice"
+    },
+    {
+      "id": "84-aggregations-r3",
+      "file": "84-aggregations-r3.html",
+      "title": "Agregaciones (parte 3)",
+      "summary": "Suma, promedio, conteos.",
+      "type": "lesson"
+    },
+    {
+      "id": "85-practica-groupby-idea-r3",
+      "file": "85-practica-groupby-idea-r3.html",
+      "title": "Práctica · Agrupar (idea) (parte 3)",
+      "summary": "Acumular por clave.",
+      "type": "practice"
+    },
+    {
+      "id": "86-practica-sorting-keys-r3",
+      "file": "86-practica-sorting-keys-r3.html",
+      "title": "Práctica · Ordenar por clave (parte 3)",
+      "summary": "sorted con key.",
+      "type": "practice"
+    },
+    {
+      "id": "87-search-linear-r3",
+      "file": "87-search-linear-r3.html",
+      "title": "Búsqueda lineal (parte 3)",
+      "summary": "Índice o valor.",
+      "type": "lesson"
+    },
+    {
+      "id": "88-practica-stack-idea-r3",
+      "file": "88-practica-stack-idea-r3.html",
+      "title": "Práctica · Pila (idea) (parte 3)",
+      "summary": "append y pop.",
+      "type": "practice"
+    },
+    {
+      "id": "89-practica-queue-idea-r3",
+      "file": "89-practica-queue-idea-r3.html",
+      "title": "Práctica · Cola (idea) (parte 3)",
+      "summary": "Orden de llegada.",
+      "type": "practice"
+    },
+    {
+      "id": "90-examen-py-text-processing-r3",
+      "file": "90-examen-py-text-processing-r3.html",
+      "title": "Examen · Procesar texto (parte 3)",
+      "summary": "split, strip, lower.",
+      "type": "exam"
+    },
+    {
+      "id": "91-csv-idea-r3",
+      "file": "91-csv-idea-r3.html",
+      "title": "Datos tipo CSV (idea) (parte 3)",
+      "summary": "Filas y columnas.",
+      "type": "lesson"
+    },
+    {
+      "id": "92-practica-validation-py-r3",
+      "file": "92-practica-validation-py-r3.html",
+      "title": "Práctica · Validar datos (parte 3)",
+      "summary": "Tipos y rangos.",
+      "type": "practice"
+    },
+    {
+      "id": "93-practica-exceptions-basic-r3",
+      "file": "93-practica-exceptions-basic-r3.html",
+      "title": "Práctica · try/except básico (parte 3)",
+      "summary": "Errores esperables.",
+      "type": "practice"
+    },
+    {
+      "id": "94-cli-menu-pro-r3",
+      "file": "94-cli-menu-pro-r3.html",
+      "title": "Menú CLI completo (parte 3)",
+      "summary": "Opciones y bucle.",
+      "type": "lesson"
+    },
+    {
+      "id": "95-practica-file-idea-r3",
+      "file": "95-practica-file-idea-r3.html",
+      "title": "Práctica · Archivos (idea) (parte 3)",
+      "summary": "Leer y escribir concepto.",
+      "type": "practice"
+    },
+    {
+      "id": "96-practica-modules-py-r3",
+      "file": "96-practica-modules-py-r3.html",
+      "title": "Práctica · Módulos mentales (parte 3)",
+      "summary": "Helpers y main.",
+      "type": "practice"
+    },
+    {
+      "id": "97-complexity-idea-r3",
+      "file": "97-complexity-idea-r3.html",
+      "title": "Complejidad (idea) (parte 3)",
+      "summary": "Evitar anidar de más.",
+      "type": "lesson"
+    },
+    {
+      "id": "98-practica-testing-cases-r3",
+      "file": "98-practica-testing-cases-r3.html",
+      "title": "Práctica · Casos de prueba (parte 3)",
+      "summary": "Vacío, típico, extremo.",
+      "type": "practice"
+    },
+    {
+      "id": "99-practica-debugging-py-r3",
+      "file": "99-practica-debugging-py-r3.html",
+      "title": "Práctica · Depurar con prints (parte 3)",
+      "summary": "Hipótesis y evidencia.",
+      "type": "practice"
+    },
+    {
+      "id": "100-examen-py-project-inventory-",
+      "file": "100-examen-py-project-inventory-.html",
+      "title": "Examen · Proyecto inventario (parte 3)",
+      "summary": "Alta, listado, búsqueda.",
+      "type": "exam"
+    }
+  ]
+}

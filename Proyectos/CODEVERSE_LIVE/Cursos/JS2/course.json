@@ -1,0 +1,711 @@
+{
+  "id": "js-int",
+  "title": "JavaScript Intermedio",
+  "language": "JavaScript",
+  "level": "Intermedio",
+  "track": "intermedio",
+  "description": "Curso intermedio de JavaScript: 100 pasos. Profundiza Principiante con proyectos, patrones y exámenes.",
+  "totalLessons": 100,
+  "lessons": [
+    {
+      "id": "01-modulos-mente",
+      "file": "01-modulos-mente.html",
+      "title": "Pensar en módulos",
+      "summary": "funciones",
+      "type": "lesson"
+    },
+    {
+      "id": "02-practica-state",
+      "file": "02-practica-state.html",
+      "title": "Práctica · Estado",
+      "summary": "Objeto state",
+      "type": "practice"
+    },
+    {
+      "id": "03-practica-render",
+      "file": "03-practica-render.html",
+      "title": "Práctica · render()",
+      "summary": "Una función",
+      "type": "practice"
+    },
+    {
+      "id": "04-events-adv",
+      "file": "04-events-adv.html",
+      "title": "Eventos avanzados",
+      "summary": "delegación",
+      "type": "lesson"
+    },
+    {
+      "id": "05-practica-lista",
+      "file": "05-practica-lista.html",
+      "title": "Práctica · Lista interactiva",
+      "summary": "CRUD básico",
+      "type": "practice"
+    },
+    {
+      "id": "06-practica-filtro",
+      "file": "06-practica-filtro.html",
+      "title": "Práctica · Filtro",
+      "summary": "Buscar",
+      "type": "practice"
+    },
+    {
+      "id": "07-storage",
+      "file": "07-storage.html",
+      "title": "Persistencia",
+      "summary": "localStorage",
+      "type": "lesson"
+    },
+    {
+      "id": "08-practica-persist",
+      "file": "08-practica-persist.html",
+      "title": "Práctica · Guardar lista",
+      "summary": "Persistente",
+      "type": "practice"
+    },
+    {
+      "id": "09-practica-validar",
+      "file": "09-practica-validar.html",
+      "title": "Práctica · Validación",
+      "summary": "Guards",
+      "type": "practice"
+    },
+    {
+      "id": "10-examen-js-int-1",
+      "file": "10-examen-js-int-1.html",
+      "title": "Examen JS Int. 1",
+      "summary": "Estado y DOM",
+      "type": "exam"
+    },
+    {
+      "id": "11-async-idea",
+      "file": "11-async-idea.html",
+      "title": "Asincronía (idea)",
+      "summary": "no bloquear",
+      "type": "lesson"
+    },
+    {
+      "id": "12-practica-timer",
+      "file": "12-practica-timer.html",
+      "title": "Práctica · Timer UI",
+      "summary": "setTimeout",
+      "type": "practice"
+    },
+    {
+      "id": "13-practica-contador",
+      "file": "13-practica-contador.html",
+      "title": "Práctica · Contador",
+      "summary": "Botones +−",
+      "type": "practice"
+    },
+    {
+      "id": "14-practica-tabs",
+      "file": "14-practica-tabs.html",
+      "title": "Práctica · Tabs",
+      "summary": "UI",
+      "type": "practice"
+    },
+    {
+      "id": "15-practica-modal",
+      "file": "15-practica-modal.html",
+      "title": "Práctica · Modal simple",
+      "summary": "Abrir/cerrar",
+      "type": "practice"
+    },
+    {
+      "id": "16-practica-refactor",
+      "file": "16-practica-refactor.html",
+      "title": "Práctica · Refactor",
+      "summary": "Limpieza",
+      "type": "practice"
+    },
+    {
+      "id": "17-practica-debug",
+      "file": "17-practica-debug.html",
+      "title": "Práctica · Debug",
+      "summary": "Casos",
+      "type": "practice"
+    },
+    {
+      "id": "18-practica-capstone",
+      "file": "18-practica-capstone.html",
+      "title": "Capstone JS Int.",
+      "summary": "Mini app",
+      "type": "practice"
+    },
+    {
+      "id": "19-practica-variante",
+      "file": "19-practica-variante.html",
+      "title": "Variante app",
+      "summary": "Otro problema",
+      "type": "practice"
+    },
+    {
+      "id": "20-examen-js-int-final",
+      "file": "20-examen-js-int-final.html",
+      "title": "Examen final JS Int.",
+      "summary": "Cierre",
+      "type": "exam"
+    },
+    {
+      "id": "21-state-shape",
+      "file": "21-state-shape.html",
+      "title": "Forma del estado",
+      "summary": "Objetos claros antes de codear.",
+      "type": "lesson"
+    },
+    {
+      "id": "22-practica-render-pure",
+      "file": "22-practica-render-pure.html",
+      "title": "Práctica · Render predecible",
+      "summary": "UI = f(state).",
+      "type": "practice"
+    },
+    {
+      "id": "23-practica-immutable-idea",
+      "file": "23-practica-immutable-idea.html",
+      "title": "Práctica · Actualizar sin mutar a ciegas",
+      "summary": "Copiar al cambiar.",
+      "type": "practice"
+    },
+    {
+      "id": "24-event-object",
+      "file": "24-event-object.html",
+      "title": "Objeto event",
+      "summary": "target y preventDefault.",
+      "type": "lesson"
+    },
+    {
+      "id": "25-practica-delegation-lists",
+      "file": "25-practica-delegation-lists.html",
+      "title": "Práctica · Delegación en listas",
+      "summary": "Un listener para muchos ítems.",
+      "type": "practice"
+    },
+    {
+      "id": "26-practica-forms-js",
+      "file": "26-practica-forms-js.html",
+      "title": "Práctica · Leer formularios",
+      "summary": "value y validación básica.",
+      "type": "practice"
+    },
+    {
+      "id": "27-filters-chain",
+      "file": "27-filters-chain.html",
+      "title": "filter + map",
+      "summary": "Transformar listas.",
+      "type": "lesson"
+    },
+    {
+      "id": "28-practica-reduce-totals",
+      "file": "28-practica-reduce-totals.html",
+      "title": "Práctica · reduce para totales",
+      "summary": "Sumas y acumulados.",
+      "type": "practice"
+    },
+    {
+      "id": "29-practica-sort-compare",
+      "file": "29-practica-sort-compare.html",
+      "title": "Práctica · Ordenar con criterio",
+      "summary": "sort con compare.",
+      "type": "practice"
+    },
+    {
+      "id": "30-examen-js-set-unique",
+      "file": "30-examen-js-set-unique.html",
+      "title": "Examen · Set para únicos",
+      "summary": "Sin duplicados.",
+      "type": "exam"
+    },
+    {
+      "id": "31-map-lookup",
+      "file": "31-map-lookup.html",
+      "title": "Map para búsquedas",
+      "summary": "Clave a valor.",
+      "type": "lesson"
+    },
+    {
+      "id": "32-practica-storage-lists",
+      "file": "32-practica-storage-lists.html",
+      "title": "Práctica · Listas en localStorage",
+      "summary": "Guardar y restaurar.",
+      "type": "practice"
+    },
+    {
+      "id": "33-practica-json-safe",
+      "file": "33-practica-json-safe.html",
+      "title": "Práctica · JSON seguro",
+      "summary": "try/catch al parsear.",
+      "type": "practice"
+    },
+    {
+      "id": "34-guards-ui",
+      "file": "34-guards-ui.html",
+      "title": "Guards en UI",
+      "summary": "No seguir si falta dato.",
+      "type": "lesson"
+    },
+    {
+      "id": "35-practica-error-messages",
+      "file": "35-practica-error-messages.html",
+      "title": "Práctica · Mensajes de error",
+      "summary": "Feedback claro.",
+      "type": "practice"
+    },
+    {
+      "id": "36-practica-tabs-component",
+      "file": "36-practica-tabs-component.html",
+      "title": "Práctica · Componente tabs",
+      "summary": "Pestaña activa.",
+      "type": "practice"
+    },
+    {
+      "id": "37-modal-component",
+      "file": "37-modal-component.html",
+      "title": "Componente modal",
+      "summary": "Abrir y cerrar.",
+      "type": "lesson"
+    },
+    {
+      "id": "38-practica-toast-idea",
+      "file": "38-practica-toast-idea.html",
+      "title": "Práctica · Avisos temporales",
+      "summary": "Toasts simples.",
+      "type": "practice"
+    },
+    {
+      "id": "39-practica-debounce-idea",
+      "file": "39-practica-debounce-idea.html",
+      "title": "Práctica · Debounce (idea)",
+      "summary": "No reaccionar a cada tecla.",
+      "type": "practice"
+    },
+    {
+      "id": "40-examen-js-timer-patterns",
+      "file": "40-examen-js-timer-patterns.html",
+      "title": "Examen · Timers",
+      "summary": "setTimeout con limpieza.",
+      "type": "exam"
+    },
+    {
+      "id": "41-async-ui",
+      "file": "41-async-ui.html",
+      "title": "UI mientras carga",
+      "summary": "loading / listo / error.",
+      "type": "lesson"
+    },
+    {
+      "id": "42-practica-modules-fn",
+      "file": "42-practica-modules-fn.html",
+      "title": "Práctica · Organizar funciones",
+      "summary": "Responsabilidad clara.",
+      "type": "practice"
+    },
+    {
+      "id": "43-practica-manual-tests",
+      "file": "43-practica-manual-tests.html",
+      "title": "Práctica · Pruebas manuales",
+      "summary": "Vacío, uno, muchos.",
+      "type": "practice"
+    },
+    {
+      "id": "44-debug-console",
+      "file": "44-debug-console.html",
+      "title": "Consola con método",
+      "summary": "Logs útiles.",
+      "type": "lesson"
+    },
+    {
+      "id": "45-practica-project-todo",
+      "file": "45-practica-project-todo.html",
+      "title": "Práctica · Proyecto TODO pro",
+      "summary": "Alta, filtro, persistencia.",
+      "type": "practice"
+    },
+    {
+      "id": "46-practica-project-notes",
+      "file": "46-practica-project-notes.html",
+      "title": "Práctica · Proyecto notas",
+      "summary": "Lista y detalle.",
+      "type": "practice"
+    },
+    {
+      "id": "47-project-quiz",
+      "file": "47-project-quiz.html",
+      "title": "Proyecto quiz",
+      "summary": "Preguntas y puntaje.",
+      "type": "lesson"
+    },
+    {
+      "id": "48-practica-project-habits",
+      "file": "48-practica-project-habits.html",
+      "title": "Práctica · Proyecto hábitos",
+      "summary": "Marcar progreso.",
+      "type": "practice"
+    },
+    {
+      "id": "49-practica-project-cart",
+      "file": "49-practica-project-cart.html",
+      "title": "Práctica · Proyecto carrito",
+      "summary": "Agregar y totalizar.",
+      "type": "practice"
+    },
+    {
+      "id": "50-examen-js-refactor-js",
+      "file": "50-examen-js-refactor-js.html",
+      "title": "Examen · Refactor JS",
+      "summary": "Funciones pequeñas.",
+      "type": "exam"
+    },
+    {
+      "id": "51-review-logic",
+      "file": "51-review-logic.html",
+      "title": "Revisión de lógica",
+      "summary": "Bordes e imposibles.",
+      "type": "lesson"
+    },
+    {
+      "id": "52-practica-capstone-js-int",
+      "file": "52-practica-capstone-js-int.html",
+      "title": "Práctica · Capstone JS intermedio",
+      "summary": "Mini app completa.",
+      "type": "practice"
+    },
+    {
+      "id": "53-practica-state-shape-r2",
+      "file": "53-practica-state-shape-r2.html",
+      "title": "Práctica · Forma del estado (parte 2)",
+      "summary": "Objetos claros antes de codear.",
+      "type": "practice"
+    },
+    {
+      "id": "54-render-pure-r2",
+      "file": "54-render-pure-r2.html",
+      "title": "Render predecible (parte 2)",
+      "summary": "UI = f(state).",
+      "type": "lesson"
+    },
+    {
+      "id": "55-practica-immutable-idea-r2",
+      "file": "55-practica-immutable-idea-r2.html",
+      "title": "Práctica · Actualizar sin mutar a ciegas (parte 2)",
+      "summary": "Copiar al cambiar.",
+      "type": "practice"
+    },
+    {
+      "id": "56-practica-event-object-r2",
+      "file": "56-practica-event-object-r2.html",
+      "title": "Práctica · Objeto event (parte 2)",
+      "summary": "target y preventDefault.",
+      "type": "practice"
+    },
+    {
+      "id": "57-delegation-lists-r2",
+      "file": "57-delegation-lists-r2.html",
+      "title": "Delegación en listas (parte 2)",
+      "summary": "Un listener para muchos ítems.",
+      "type": "lesson"
+    },
+    {
+      "id": "58-practica-forms-js-r2",
+      "file": "58-practica-forms-js-r2.html",
+      "title": "Práctica · Leer formularios (parte 2)",
+      "summary": "value y validación básica.",
+      "type": "practice"
+    },
+    {
+      "id": "59-practica-filters-chain-r2",
+      "file": "59-practica-filters-chain-r2.html",
+      "title": "Práctica · filter + map (parte 2)",
+      "summary": "Transformar listas.",
+      "type": "practice"
+    },
+    {
+      "id": "60-examen-js-reduce-totals-r2",
+      "file": "60-examen-js-reduce-totals-r2.html",
+      "title": "Examen · reduce para totales (parte 2)",
+      "summary": "Sumas y acumulados.",
+      "type": "exam"
+    },
+    {
+      "id": "61-sort-compare-r2",
+      "file": "61-sort-compare-r2.html",
+      "title": "Ordenar con criterio (parte 2)",
+      "summary": "sort con compare.",
+      "type": "lesson"
+    },
+    {
+      "id": "62-practica-set-unique-r2",
+      "file": "62-practica-set-unique-r2.html",
+      "title": "Práctica · Set para únicos (parte 2)",
+      "summary": "Sin duplicados.",
+      "type": "practice"
+    },
+    {
+      "id": "63-practica-map-lookup-r2",
+      "file": "63-practica-map-lookup-r2.html",
+      "title": "Práctica · Map para búsquedas (parte 2)",
+      "summary": "Clave a valor.",
+      "type": "practice"
+    },
+    {
+      "id": "64-storage-lists-r2",
+      "file": "64-storage-lists-r2.html",
+      "title": "Listas en localStorage (parte 2)",
+      "summary": "Guardar y restaurar.",
+      "type": "lesson"
+    },
+    {
+      "id": "65-practica-json-safe-r2",
+      "file": "65-practica-json-safe-r2.html",
+      "title": "Práctica · JSON seguro (parte 2)",
+      "summary": "try/catch al parsear.",
+      "type": "practice"
+    },
+    {
+      "id": "66-practica-guards-ui-r2",
+      "file": "66-practica-guards-ui-r2.html",
+      "title": "Práctica · Guards en UI (parte 2)",
+      "summary": "No seguir si falta dato.",
+      "type": "practice"
+    },
+    {
+      "id": "67-error-messages-r2",
+      "file": "67-error-messages-r2.html",
+      "title": "Mensajes de error (parte 2)",
+      "summary": "Feedback claro.",
+      "type": "lesson"
+    },
+    {
+      "id": "68-practica-tabs-component-r2",
+      "file": "68-practica-tabs-component-r2.html",
+      "title": "Práctica · Componente tabs (parte 2)",
+      "summary": "Pestaña activa.",
+      "type": "practice"
+    },
+    {
+      "id": "69-practica-modal-component-r2",
+      "file": "69-practica-modal-component-r2.html",
+      "title": "Práctica · Componente modal (parte 2)",
+      "summary": "Abrir y cerrar.",
+      "type": "practice"
+    },
+    {
+      "id": "70-examen-js-toast-idea-r2",
+      "file": "70-examen-js-toast-idea-r2.html",
+      "title": "Examen · Avisos temporales (parte 2)",
+      "summary": "Toasts simples.",
+      "type": "exam"
+    },
+    {
+      "id": "71-debounce-idea-r2",
+      "file": "71-debounce-idea-r2.html",
+      "title": "Debounce (idea) (parte 2)",
+      "summary": "No reaccionar a cada tecla.",
+      "type": "lesson"
+    },
+    {
+      "id": "72-practica-timer-patterns-r2",
+      "file": "72-practica-timer-patterns-r2.html",
+      "title": "Práctica · Timers (parte 2)",
+      "summary": "setTimeout con limpieza.",
+      "type": "practice"
+    },
+    {
+      "id": "73-practica-async-ui-r2",
+      "file": "73-practica-async-ui-r2.html",
+      "title": "Práctica · UI mientras carga (parte 2)",
+      "summary": "loading / listo / error.",
+      "type": "practice"
+    },
+    {
+      "id": "74-modules-fn-r2",
+      "file": "74-modules-fn-r2.html",
+      "title": "Organizar funciones (parte 2)",
+      "summary": "Responsabilidad clara.",
+      "type": "lesson"
+    },
+    {
+      "id": "75-practica-manual-tests-r2",
+      "file": "75-practica-manual-tests-r2.html",
+      "title": "Práctica · Pruebas manuales (parte 2)",
+      "summary": "Vacío, uno, muchos.",
+      "type": "practice"
+    },
+    {
+      "id": "76-practica-debug-console-r2",
+      "file": "76-practica-debug-console-r2.html",
+      "title": "Práctica · Consola con método (parte 2)",
+      "summary": "Logs útiles.",
+      "type": "practice"
+    },
+    {
+      "id": "77-project-todo-r2",
+      "file": "77-project-todo-r2.html",
+      "title": "Proyecto TODO pro (parte 2)",
+      "summary": "Alta, filtro, persistencia.",
+      "type": "lesson"
+    },
+    {
+      "id": "78-practica-project-notes-r2",
+      "file": "78-practica-project-notes-r2.html",
+      "title": "Práctica · Proyecto notas (parte 2)",
+      "summary": "Lista y detalle.",
+      "type": "practice"
+    },
+    {
+      "id": "79-practica-project-quiz-r2",
+      "file": "79-practica-project-quiz-r2.html",
+      "title": "Práctica · Proyecto quiz (parte 2)",
+      "summary": "Preguntas y puntaje.",
+      "type": "practice"
+    },
+    {
+      "id": "80-examen-js-project-habits-r2",
+      "file": "80-examen-js-project-habits-r2.html",
+      "title": "Examen · Proyecto hábitos (parte 2)",
+      "summary": "Marcar progreso.",
+      "type": "exam"
+    },
+    {
+      "id": "81-project-cart-r2",
+      "file": "81-project-cart-r2.html",
+      "title": "Proyecto carrito (parte 2)",
+      "summary": "Agregar y totalizar.",
+      "type": "lesson"
+    },
+    {
+      "id": "82-practica-refactor-js-r2",
+      "file": "82-practica-refactor-js-r2.html",
+      "title": "Práctica · Refactor JS (parte 2)",
+      "summary": "Funciones pequeñas.",
+      "type": "practice"
+    },
+    {
+      "id": "83-practica-review-logic-r2",
+      "file": "83-practica-review-logic-r2.html",
+      "title": "Práctica · Revisión de lógica (parte 2)",
+      "summary": "Bordes e imposibles.",
+      "type": "practice"
+    },
+    {
+      "id": "84-capstone-js-int-r2",
+      "file": "84-capstone-js-int-r2.html",
+      "title": "Capstone JS intermedio (parte 2)",
+      "summary": "Mini app completa.",
+      "type": "lesson"
+    },
+    {
+      "id": "85-practica-state-shape-r3",
+      "file": "85-practica-state-shape-r3.html",
+      "title": "Práctica · Forma del estado (parte 3)",
+      "summary": "Objetos claros antes de codear.",
+      "type": "practice"
+    },
+    {
+      "id": "86-practica-render-pure-r3",
+      "file": "86-practica-render-pure-r3.html",
+      "title": "Práctica · Render predecible (parte 3)",
+      "summary": "UI = f(state).",
+      "type": "practice"
+    },
+    {
+      "id": "87-immutable-idea-r3",
+      "file": "87-immutable-idea-r3.html",
+      "title": "Actualizar sin mutar a ciegas (parte 3)",
+      "summary": "Copiar al cambiar.",
+      "type": "lesson"
+    },
+    {
+      "id": "88-practica-event-object-r3",
+      "file": "88-practica-event-object-r3.html",
+      "title": "Práctica · Objeto event (parte 3)",
+      "summary": "target y preventDefault.",
+      "type": "practice"
+    },
+    {
+      "id": "89-practica-delegation-lists-r3",
+      "file": "89-practica-delegation-lists-r3.html",
+      "title": "Práctica · Delegación en listas (parte 3)",
+      "summary": "Un listener para muchos ítems.",
+      "type": "practice"
+    },
+    {
+      "id": "90-examen-js-forms-js-r3",
+      "file": "90-examen-js-forms-js-r3.html",
+      "title": "Examen · Leer formularios (parte 3)",
+      "summary": "value y validación básica.",
+      "type": "exam"
+    },
+    {
+      "id": "91-filters-chain-r3",
+      "file": "91-filters-chain-r3.html",
+      "title": "filter + map (parte 3)",
+      "summary": "Transformar listas.",
+      "type": "lesson"
+    },
+    {
+      "id": "92-practica-reduce-totals-r3",
+      "file": "92-practica-reduce-totals-r3.html",
+      "title": "Práctica · reduce para totales (parte 3)",
+      "summary": "Sumas y acumulados.",
+      "type": "practice"
+    },
+    {
+      "id": "93-practica-sort-compare-r3",
+      "file": "93-practica-sort-compare-r3.html",
+      "title": "Práctica · Ordenar con criterio (parte 3)",
+      "summary": "sort con compare.",
+      "type": "practice"
+    },
+    {
+      "id": "94-set-unique-r3",
+      "file": "94-set-unique-r3.html",
+      "title": "Set para únicos (parte 3)",
+      "summary": "Sin duplicados.",
+      "type": "lesson"
+    },
+    {
+      "id": "95-practica-map-lookup-r3",
+      "file": "95-practica-map-lookup-r3.html",
+      "title": "Práctica · Map para búsquedas (parte 3)",
+      "summary": "Clave a valor.",
+      "type": "practice"
+    },
+    {
+      "id": "96-practica-storage-lists-r3",
+      "file": "96-practica-storage-lists-r3.html",
+      "title": "Práctica · Listas en localStorage (parte 3)",
+      "summary": "Guardar y restaurar.",
+      "type": "practice"
+    },
+    {
+      "id": "97-json-safe-r3",
+      "file": "97-json-safe-r3.html",
+      "title": "JSON seguro (parte 3)",
+      "summary": "try/catch al parsear.",
+      "type": "lesson"
+    },
+    {
+      "id": "98-practica-guards-ui-r3",
+      "file": "98-practica-guards-ui-r3.html",
+      "title": "Práctica · Guards en UI (parte 3)",
+      "summary": "No seguir si falta dato.",
+      "type": "practice"
+    },
+    {
+      "id": "99-practica-error-messages-r3",
+      "file": "99-practica-error-messages-r3.html",
+      "title": "Práctica · Mensajes de error (parte 3)",
+      "summary": "Feedback claro.",
+      "type": "practice"
+    },
+    {
+      "id": "100-examen-js-tabs-component-r3",
+      "file": "100-examen-js-tabs-component-r3.html",
+      "title": "Examen · Componente tabs (parte 3)",
+      "summary": "Pestaña activa.",
+      "type": "exam"
+    }
+  ]
+}

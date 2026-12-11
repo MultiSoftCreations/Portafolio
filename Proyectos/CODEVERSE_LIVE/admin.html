@@ -77,14 +77,46 @@
               <span>Mensaje de cursos</span>
               <textarea id="f-lockCoursesMessage" rows="2" placeholder="Los cursos están temporalmente no disponibles."></textarea>
             </label>
-            <label class="admin-field">
-              <span>Cursos concretos bloqueados (ids separados por coma)</span>
-              <input type="text" id="f-lockedCourseIds" placeholder="html, css" />
-            </label>
-            <label class="admin-field">
-              <span>Lecciones bloqueadas (JSON)</span>
-              <textarea id="f-lockedLessons" rows="2" placeholder='{"html":["20-examen-final"]}'></textarea>
-            </label>
+            <div class="admin-field">
+              <span>Cursos bloqueados (elige en la lista)</span>
+              <div class="admin-check-grid" id="f-lockedCourseIds">
+                <label class="admin-check"><input type="checkbox" value="html" /> <span>HTML Principiante</span></label>
+                <label class="admin-check"><input type="checkbox" value="css" /> <span>CSS Principiante</span></label>
+                <label class="admin-check"><input type="checkbox" value="js" /> <span>JS Principiante</span></label>
+                <label class="admin-check"><input type="checkbox" value="python" /> <span>Python Principiante</span></label>
+                <label class="admin-check"><input type="checkbox" value="html-int" /> <span>HTML Intermedio</span></label>
+                <label class="admin-check"><input type="checkbox" value="css-int" /> <span>CSS Intermedio</span></label>
+                <label class="admin-check"><input type="checkbox" value="js-int" /> <span>JS Intermedio</span></label>
+                <label class="admin-check"><input type="checkbox" value="python-int" /> <span>Python Intermedio</span></label>
+              </div>
+            </div>
+
+            <hr class="admin-hr" />
+            <p class="muted small"><strong>Bloquear lección individual</strong> — el usuario no podrá abrirla ni pasar de ahí.</p>
+            <div class="admin-inline">
+              <label class="admin-field">
+                <span>Curso</span>
+                <select id="f-lesson-course">
+                  <option value="html">HTML Principiante (100)</option>
+                  <option value="css">CSS Principiante (100)</option>
+                  <option value="js">JS Principiante (100)</option>
+                  <option value="python">Python Principiante (100)</option>
+                  <option value="html-int">HTML Intermedio (100)</option>
+                  <option value="css-int">CSS Intermedio (100)</option>
+                  <option value="js-int">JS Intermedio (100)</option>
+                  <option value="python-int">Python Intermedio (100)</option>
+                </select>
+              </label>
+              <label class="admin-field">
+                <span>Nº de lección</span>
+                <select id="f-lesson-num"></select>
+              </label>
+              <div class="admin-field" style="align-self:end">
+                <button type="button" class="btn btn--sm btn--ghost" id="btn-add-locked-lesson">Añadir bloqueo</button>
+              </div>
+            </div>
+            <div id="locked-lessons-list" class="admin-locked-list"></div>
+            <input type="hidden" id="f-lockedLessons" value="{}" />
 
             <hr class="admin-hr" />
 

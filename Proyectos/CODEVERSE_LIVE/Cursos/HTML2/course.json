@@ -1,0 +1,711 @@
+{
+  "id": "html-int",
+  "title": "HTML Intermedio",
+  "language": "HTML",
+  "level": "Intermedio",
+  "track": "intermedio",
+  "description": "Curso intermedio de HTML: 100 pasos. Profundiza Principiante con proyectos, patrones y exámenes.",
+  "totalLessons": 100,
+  "lessons": [
+    {
+      "id": "01-semantica-profunda",
+      "file": "01-semantica-profunda.html",
+      "title": "Semántica avanzada",
+      "summary": "landmarks y roles",
+      "type": "lesson"
+    },
+    {
+      "id": "02-practica-layout",
+      "file": "02-practica-layout.html",
+      "title": "Práctica · Layout semántico",
+      "summary": "Estructura real",
+      "type": "practice"
+    },
+    {
+      "id": "03-practica-cards",
+      "file": "03-practica-cards.html",
+      "title": "Práctica · Sistema de cards",
+      "summary": "Reutilizable",
+      "type": "practice"
+    },
+    {
+      "id": "04-forms-adv",
+      "file": "04-forms-adv.html",
+      "title": "Formularios avanzados",
+      "summary": "tipos y validación nativa",
+      "type": "lesson"
+    },
+    {
+      "id": "05-practica-form",
+      "file": "05-practica-form.html",
+      "title": "Práctica · Form completo",
+      "summary": "Registro",
+      "type": "practice"
+    },
+    {
+      "id": "06-practica-form-ux",
+      "file": "06-practica-form-ux.html",
+      "title": "Práctica · UX de form",
+      "summary": "Ayudas",
+      "type": "practice"
+    },
+    {
+      "id": "07-media",
+      "file": "07-media.html",
+      "title": "Media responsable",
+      "summary": "img, picture, alt",
+      "type": "lesson"
+    },
+    {
+      "id": "08-practica-gallery",
+      "file": "08-practica-gallery.html",
+      "title": "Práctica · Galería",
+      "summary": "Grid de media",
+      "type": "practice"
+    },
+    {
+      "id": "09-practica-article",
+      "file": "09-practica-article.html",
+      "title": "Práctica · Artículo largo",
+      "summary": "Blog",
+      "type": "practice"
+    },
+    {
+      "id": "10-examen-int-1",
+      "file": "10-examen-int-1.html",
+      "title": "Examen Intermedio 1",
+      "summary": "Semántica y forms",
+      "type": "exam"
+    },
+    {
+      "id": "11-access",
+      "file": "11-access.html",
+      "title": "Accesibilidad práctica",
+      "summary": "foco y nombres",
+      "type": "lesson"
+    },
+    {
+      "id": "12-practica-nav",
+      "file": "12-practica-nav.html",
+      "title": "Práctica · Nav accesible",
+      "summary": "Menú",
+      "type": "practice"
+    },
+    {
+      "id": "13-practica-table",
+      "file": "13-practica-table.html",
+      "title": "Práctica · Tabla datos",
+      "summary": "caption+th",
+      "type": "practice"
+    },
+    {
+      "id": "14-seo-content",
+      "file": "14-seo-content.html",
+      "title": "Contenido y SEO",
+      "summary": "un h1, jerarquía",
+      "type": "lesson"
+    },
+    {
+      "id": "15-practica-landing",
+      "file": "15-practica-landing.html",
+      "title": "Práctica · Landing",
+      "summary": "Hero + secciones",
+      "type": "practice"
+    },
+    {
+      "id": "16-practica-perfil",
+      "file": "16-practica-perfil.html",
+      "title": "Práctica · Perfil",
+      "summary": "Card persona",
+      "type": "practice"
+    },
+    {
+      "id": "17-practica-checklist",
+      "file": "17-practica-checklist.html",
+      "title": "Práctica · Checklist",
+      "summary": "Calidad",
+      "type": "practice"
+    },
+    {
+      "id": "18-practica-capstone",
+      "file": "18-practica-capstone.html",
+      "title": "Capstone Intermedio HTML",
+      "summary": "Proyecto",
+      "type": "practice"
+    },
+    {
+      "id": "19-practica-variante",
+      "file": "19-practica-variante.html",
+      "title": "Variante creativa",
+      "summary": "Otro tema",
+      "type": "practice"
+    },
+    {
+      "id": "20-examen-int-final",
+      "file": "20-examen-int-final.html",
+      "title": "Examen final Intermedio HTML",
+      "summary": "Cierre bloque",
+      "type": "exam"
+    },
+    {
+      "id": "21-landmarks-pro",
+      "file": "21-landmarks-pro.html",
+      "title": "Landmarks en proyectos reales",
+      "summary": "Usar header, nav, main, aside y footer con criterio.",
+      "type": "lesson"
+    },
+    {
+      "id": "22-practica-outline-doc",
+      "file": "22-practica-outline-doc.html",
+      "title": "Práctica · Outline del documento",
+      "summary": "Jerarquía de títulos coherente.",
+      "type": "practice"
+    },
+    {
+      "id": "23-practica-nav-patterns",
+      "file": "23-practica-nav-patterns.html",
+      "title": "Práctica · Patrones de navegación",
+      "summary": "Menú principal y migas de pan.",
+      "type": "practice"
+    },
+    {
+      "id": "24-card-system",
+      "file": "24-card-system.html",
+      "title": "Sistema de tarjetas",
+      "summary": "Estructura reutilizable en listados.",
+      "type": "lesson"
+    },
+    {
+      "id": "25-practica-list-semantics",
+      "file": "25-practica-list-semantics.html",
+      "title": "Práctica · Listas con sentido",
+      "summary": "ul, ol y dl según el caso.",
+      "type": "practice"
+    },
+    {
+      "id": "26-practica-form-groups",
+      "file": "26-practica-form-groups.html",
+      "title": "Práctica · Agrupar campos",
+      "summary": "fieldset y legend en forms largos.",
+      "type": "practice"
+    },
+    {
+      "id": "27-form-validation",
+      "file": "27-form-validation.html",
+      "title": "Validación nativa avanzada",
+      "summary": "required, minlength, pattern y type.",
+      "type": "lesson"
+    },
+    {
+      "id": "28-practica-form-feedback",
+      "file": "28-practica-form-feedback.html",
+      "title": "Práctica · Mensajes al usuario",
+      "summary": "Ayudas visibles además del placeholder.",
+      "type": "practice"
+    },
+    {
+      "id": "29-practica-tables-data",
+      "file": "29-practica-tables-data.html",
+      "title": "Práctica · Tablas de datos",
+      "summary": "caption, thead, th scope y tbody.",
+      "type": "practice"
+    },
+    {
+      "id": "30-examen-html-tables-complex",
+      "file": "30-examen-html-tables-complex.html",
+      "title": "Examen · Tablas más completas",
+      "summary": "Varias columnas con encabezados claros.",
+      "type": "exam"
+    },
+    {
+      "id": "31-figures",
+      "file": "31-figures.html",
+      "title": "figure y figcaption",
+      "summary": "Media con pie descriptivo.",
+      "type": "lesson"
+    },
+    {
+      "id": "32-practica-picture-idea",
+      "file": "32-practica-picture-idea.html",
+      "title": "Práctica · Imágenes responsivas (idea)",
+      "summary": "Elegir recurso según contexto.",
+      "type": "practice"
+    },
+    {
+      "id": "33-practica-iframe-safe",
+      "file": "33-practica-iframe-safe.html",
+      "title": "Práctica · iframe con cuidado",
+      "summary": "Cuándo tiene sentido y límites.",
+      "type": "practice"
+    },
+    {
+      "id": "34-time-data",
+      "file": "34-time-data.html",
+      "title": "time y fechas",
+      "summary": "Fechas legibles.",
+      "type": "lesson"
+    },
+    {
+      "id": "35-practica-address-contact",
+      "file": "35-practica-address-contact.html",
+      "title": "Práctica · address y contacto",
+      "summary": "Bloques de contacto semánticos.",
+      "type": "practice"
+    },
+    {
+      "id": "36-practica-article-series",
+      "file": "36-practica-article-series.html",
+      "title": "Práctica · Serie de artículos",
+      "summary": "Varios article en un listado.",
+      "type": "practice"
+    },
+    {
+      "id": "37-sectioning",
+      "file": "37-sectioning.html",
+      "title": "Section vs div",
+      "summary": "Cuándo aporta outline.",
+      "type": "lesson"
+    },
+    {
+      "id": "38-practica-skip-links",
+      "file": "38-practica-skip-links.html",
+      "title": "Práctica · Skip links (idea)",
+      "summary": "Atajos para teclado.",
+      "type": "practice"
+    },
+    {
+      "id": "39-practica-aria-basics",
+      "file": "39-practica-aria-basics.html",
+      "title": "Práctica · ARIA con criterio",
+      "summary": "No reemplaza HTML semántico.",
+      "type": "practice"
+    },
+    {
+      "id": "40-examen-html-buttons-vs-links",
+      "file": "40-examen-html-buttons-vs-links.html",
+      "title": "Examen · Botón vs enlace",
+      "summary": "Acción vs navegación.",
+      "type": "exam"
+    },
+    {
+      "id": "41-download-links",
+      "file": "41-download-links.html",
+      "title": "Enlaces de descarga",
+      "summary": "download y textos claros.",
+      "type": "lesson"
+    },
+    {
+      "id": "42-practica-lang-attr",
+      "file": "42-practica-lang-attr.html",
+      "title": "Práctica · Atributo lang",
+      "summary": "Idioma del documento.",
+      "type": "practice"
+    },
+    {
+      "id": "43-practica-meta-basics",
+      "file": "43-practica-meta-basics.html",
+      "title": "Práctica · Meta útiles",
+      "summary": "description y viewport.",
+      "type": "practice"
+    },
+    {
+      "id": "44-share-preview",
+      "file": "44-share-preview.html",
+      "title": "Vista al compartir (idea)",
+      "summary": "Qué necesita la página.",
+      "type": "lesson"
+    },
+    {
+      "id": "45-practica-performance-html",
+      "file": "45-practica-performance-html.html",
+      "title": "Práctica · HTML y peso",
+      "summary": "Menos nodos inútiles.",
+      "type": "practice"
+    },
+    {
+      "id": "46-practica-checklist-a11y",
+      "file": "46-practica-checklist-a11y.html",
+      "title": "Práctica · Checklist a11y",
+      "summary": "Alt, labels, foco.",
+      "type": "practice"
+    },
+    {
+      "id": "47-checklist-seo",
+      "file": "47-checklist-seo.html",
+      "title": "Checklist SEO on-page",
+      "summary": "Un h1 y enlaces claros.",
+      "type": "lesson"
+    },
+    {
+      "id": "48-practica-project-blog",
+      "file": "48-practica-project-blog.html",
+      "title": "Práctica · Proyecto blog mínimo",
+      "summary": "Home + artículo.",
+      "type": "practice"
+    },
+    {
+      "id": "49-practica-project-product",
+      "file": "49-practica-project-product.html",
+      "title": "Práctica · Proyecto ficha producto",
+      "summary": "Detalle y CTA.",
+      "type": "practice"
+    },
+    {
+      "id": "50-examen-html-project-profile",
+      "file": "50-examen-html-project-profile.html",
+      "title": "Examen · Proyecto perfil",
+      "summary": "Bio y enlaces.",
+      "type": "exam"
+    },
+    {
+      "id": "51-project-docs",
+      "file": "51-project-docs.html",
+      "title": "Proyecto docs",
+      "summary": "Índice + secciones.",
+      "type": "lesson"
+    },
+    {
+      "id": "52-practica-project-landing",
+      "file": "52-practica-project-landing.html",
+      "title": "Práctica · Proyecto landing",
+      "summary": "Hero, features, CTA.",
+      "type": "practice"
+    },
+    {
+      "id": "53-practica-refactor-markup",
+      "file": "53-practica-refactor-markup.html",
+      "title": "Práctica · Refactor de markup",
+      "summary": "Menos div soup.",
+      "type": "practice"
+    },
+    {
+      "id": "54-review-quality",
+      "file": "54-review-quality.html",
+      "title": "Revisión de calidad",
+      "summary": "Errores frecuentes.",
+      "type": "lesson"
+    },
+    {
+      "id": "55-practica-capstone-html-int",
+      "file": "55-practica-capstone-html-int.html",
+      "title": "Práctica · Capstone HTML intermedio",
+      "summary": "Página completa intermedia.",
+      "type": "practice"
+    },
+    {
+      "id": "56-practica-landmarks-pro-r2",
+      "file": "56-practica-landmarks-pro-r2.html",
+      "title": "Práctica · Landmarks en proyectos reales (parte 2)",
+      "summary": "Usar header, nav, main, aside y footer con criterio.",
+      "type": "practice"
+    },
+    {
+      "id": "57-outline-doc-r2",
+      "file": "57-outline-doc-r2.html",
+      "title": "Outline del documento (parte 2)",
+      "summary": "Jerarquía de títulos coherente.",
+      "type": "lesson"
+    },
+    {
+      "id": "58-practica-nav-patterns-r2",
+      "file": "58-practica-nav-patterns-r2.html",
+      "title": "Práctica · Patrones de navegación (parte 2)",
+      "summary": "Menú principal y migas de pan.",
+      "type": "practice"
+    },
+    {
+      "id": "59-practica-card-system-r2",
+      "file": "59-practica-card-system-r2.html",
+      "title": "Práctica · Sistema de tarjetas (parte 2)",
+      "summary": "Estructura reutilizable en listados.",
+      "type": "practice"
+    },
+    {
+      "id": "60-examen-html-list-semantics-r2",
+      "file": "60-examen-html-list-semantics-r2.html",
+      "title": "Examen · Listas con sentido (parte 2)",
+      "summary": "ul, ol y dl según el caso.",
+      "type": "exam"
+    },
+    {
+      "id": "61-form-groups-r2",
+      "file": "61-form-groups-r2.html",
+      "title": "Agrupar campos (parte 2)",
+      "summary": "fieldset y legend en forms largos.",
+      "type": "lesson"
+    },
+    {
+      "id": "62-practica-form-validation-r2",
+      "file": "62-practica-form-validation-r2.html",
+      "title": "Práctica · Validación nativa avanzada (parte 2)",
+      "summary": "required, minlength, pattern y type.",
+      "type": "practice"
+    },
+    {
+      "id": "63-practica-form-feedback-r2",
+      "file": "63-practica-form-feedback-r2.html",
+      "title": "Práctica · Mensajes al usuario (parte 2)",
+      "summary": "Ayudas visibles además del placeholder.",
+      "type": "practice"
+    },
+    {
+      "id": "64-tables-data-r2",
+      "file": "64-tables-data-r2.html",
+      "title": "Tablas de datos (parte 2)",
+      "summary": "caption, thead, th scope y tbody.",
+      "type": "lesson"
+    },
+    {
+      "id": "65-practica-tables-complex-r2",
+      "file": "65-practica-tables-complex-r2.html",
+      "title": "Práctica · Tablas más completas (parte 2)",
+      "summary": "Varias columnas con encabezados claros.",
+      "type": "practice"
+    },
+    {
+      "id": "66-practica-figures-r2",
+      "file": "66-practica-figures-r2.html",
+      "title": "Práctica · figure y figcaption (parte 2)",
+      "summary": "Media con pie descriptivo.",
+      "type": "practice"
+    },
+    {
+      "id": "67-picture-idea-r2",
+      "file": "67-picture-idea-r2.html",
+      "title": "Imágenes responsivas (idea) (parte 2)",
+      "summary": "Elegir recurso según contexto.",
+      "type": "lesson"
+    },
+    {
+      "id": "68-practica-iframe-safe-r2",
+      "file": "68-practica-iframe-safe-r2.html",
+      "title": "Práctica · iframe con cuidado (parte 2)",
+      "summary": "Cuándo tiene sentido y límites.",
+      "type": "practice"
+    },
+    {
+      "id": "69-practica-time-data-r2",
+      "file": "69-practica-time-data-r2.html",
+      "title": "Práctica · time y fechas (parte 2)",
+      "summary": "Fechas legibles.",
+      "type": "practice"
+    },
+    {
+      "id": "70-examen-html-address-contact-r2",
+      "file": "70-examen-html-address-contact-r2.html",
+      "title": "Examen · address y contacto (parte 2)",
+      "summary": "Bloques de contacto semánticos.",
+      "type": "exam"
+    },
+    {
+      "id": "71-article-series-r2",
+      "file": "71-article-series-r2.html",
+      "title": "Serie de artículos (parte 2)",
+      "summary": "Varios article en un listado.",
+      "type": "lesson"
+    },
+    {
+      "id": "72-practica-sectioning-r2",
+      "file": "72-practica-sectioning-r2.html",
+      "title": "Práctica · Section vs div (parte 2)",
+      "summary": "Cuándo aporta outline.",
+      "type": "practice"
+    },
+    {
+      "id": "73-practica-skip-links-r2",
+      "file": "73-practica-skip-links-r2.html",
+      "title": "Práctica · Skip links (idea) (parte 2)",
+      "summary": "Atajos para teclado.",
+      "type": "practice"
+    },
+    {
+      "id": "74-aria-basics-r2",
+      "file": "74-aria-basics-r2.html",
+      "title": "ARIA con criterio (parte 2)",
+      "summary": "No reemplaza HTML semántico.",
+      "type": "lesson"
+    },
+    {
+      "id": "75-practica-buttons-vs-links-r2",
+      "file": "75-practica-buttons-vs-links-r2.html",
+      "title": "Práctica · Botón vs enlace (parte 2)",
+      "summary": "Acción vs navegación.",
+      "type": "practice"
+    },
+    {
+      "id": "76-practica-download-links-r2",
+      "file": "76-practica-download-links-r2.html",
+      "title": "Práctica · Enlaces de descarga (parte 2)",
+      "summary": "download y textos claros.",
+      "type": "practice"
+    },
+    {
+      "id": "77-lang-attr-r2",
+      "file": "77-lang-attr-r2.html",
+      "title": "Atributo lang (parte 2)",
+      "summary": "Idioma del documento.",
+      "type": "lesson"
+    },
+    {
+      "id": "78-practica-meta-basics-r2",
+      "file": "78-practica-meta-basics-r2.html",
+      "title": "Práctica · Meta útiles (parte 2)",
+      "summary": "description y viewport.",
+      "type": "practice"
+    },
+    {
+      "id": "79-practica-share-preview-r2",
+      "file": "79-practica-share-preview-r2.html",
+      "title": "Práctica · Vista al compartir (idea) (parte 2)",
+      "summary": "Qué necesita la página.",
+      "type": "practice"
+    },
+    {
+      "id": "80-examen-html-performance-html-r",
+      "file": "80-examen-html-performance-html-r.html",
+      "title": "Examen · HTML y peso (parte 2)",
+      "summary": "Menos nodos inútiles.",
+      "type": "exam"
+    },
+    {
+      "id": "81-checklist-a11y-r2",
+      "file": "81-checklist-a11y-r2.html",
+      "title": "Checklist a11y (parte 2)",
+      "summary": "Alt, labels, foco.",
+      "type": "lesson"
+    },
+    {
+      "id": "82-practica-checklist-seo-r2",
+      "file": "82-practica-checklist-seo-r2.html",
+      "title": "Práctica · Checklist SEO on-page (parte 2)",
+      "summary": "Un h1 y enlaces claros.",
+      "type": "practice"
+    },
+    {
+      "id": "83-practica-project-blog-r2",
+      "file": "83-practica-project-blog-r2.html",
+      "title": "Práctica · Proyecto blog mínimo (parte 2)",
+      "summary": "Home + artículo.",
+      "type": "practice"
+    },
+    {
+      "id": "84-project-product-r2",
+      "file": "84-project-product-r2.html",
+      "title": "Proyecto ficha producto (parte 2)",
+      "summary": "Detalle y CTA.",
+      "type": "lesson"
+    },
+    {
+      "id": "85-practica-project-profile-r2",
+      "file": "85-practica-project-profile-r2.html",
+      "title": "Práctica · Proyecto perfil (parte 2)",
+      "summary": "Bio y enlaces.",
+      "type": "practice"
+    },
+    {
+      "id": "86-practica-project-docs-r2",
+      "file": "86-practica-project-docs-r2.html",
+      "title": "Práctica · Proyecto docs (parte 2)",
+      "summary": "Índice + secciones.",
+      "type": "practice"
+    },
+    {
+      "id": "87-project-landing-r2",
+      "file": "87-project-landing-r2.html",
+      "title": "Proyecto landing (parte 2)",
+      "summary": "Hero, features, CTA.",
+      "type": "lesson"
+    },
+    {
+      "id": "88-practica-refactor-markup-r2",
+      "file": "88-practica-refactor-markup-r2.html",
+      "title": "Práctica · Refactor de markup (parte 2)",
+      "summary": "Menos div soup.",
+      "type": "practice"
+    },
+    {
+      "id": "89-practica-review-quality-r2",
+      "file": "89-practica-review-quality-r2.html",
+      "title": "Práctica · Revisión de calidad (parte 2)",
+      "summary": "Errores frecuentes.",
+      "type": "practice"
+    },
+    {
+      "id": "90-examen-html-capstone-html-int-",
+      "file": "90-examen-html-capstone-html-int-.html",
+      "title": "Examen · Capstone HTML intermedio (parte 2)",
+      "summary": "Página completa intermedia.",
+      "type": "exam"
+    },
+    {
+      "id": "91-landmarks-pro-r3",
+      "file": "91-landmarks-pro-r3.html",
+      "title": "Landmarks en proyectos reales (parte 3)",
+      "summary": "Usar header, nav, main, aside y footer con criterio.",
+      "type": "lesson"
+    },
+    {
+      "id": "92-practica-outline-doc-r3",
+      "file": "92-practica-outline-doc-r3.html",
+      "title": "Práctica · Outline del documento (parte 3)",
+      "summary": "Jerarquía de títulos coherente.",
+      "type": "practice"
+    },
+    {
+      "id": "93-practica-nav-patterns-r3",
+      "file": "93-practica-nav-patterns-r3.html",
+      "title": "Práctica · Patrones de navegación (parte 3)",
+      "summary": "Menú principal y migas de pan.",
+      "type": "practice"
+    },
+    {
+      "id": "94-card-system-r3",
+      "file": "94-card-system-r3.html",
+      "title": "Sistema de tarjetas (parte 3)",
+      "summary": "Estructura reutilizable en listados.",
+      "type": "lesson"
+    },
+    {
+      "id": "95-practica-list-semantics-r3",
+      "file": "95-practica-list-semantics-r3.html",
+      "title": "Práctica · Listas con sentido (parte 3)",
+      "summary": "ul, ol y dl según el caso.",
+      "type": "practice"
+    },
+    {
+      "id": "96-practica-form-groups-r3",
+      "file": "96-practica-form-groups-r3.html",
+      "title": "Práctica · Agrupar campos (parte 3)",
+      "summary": "fieldset y legend en forms largos.",
+      "type": "practice"
+    },
+    {
+      "id": "97-form-validation-r3",
+      "file": "97-form-validation-r3.html",
+      "title": "Validación nativa avanzada (parte 3)",
+      "summary": "required, minlength, pattern y type.",
+      "type": "lesson"
+    },
+    {
+      "id": "98-practica-form-feedback-r3",
+      "file": "98-practica-form-feedback-r3.html",
+      "title": "Práctica · Mensajes al usuario (parte 3)",
+      "summary": "Ayudas visibles además del placeholder.",
+      "type": "practice"
+    },
+    {
+      "id": "99-practica-tables-data-r3",
+      "file": "99-practica-tables-data-r3.html",
+      "title": "Práctica · Tablas de datos (parte 3)",
+      "summary": "caption, thead, th scope y tbody.",
+      "type": "practice"
+    },
+    {
+      "id": "100-examen-html-tables-complex-r3",
+      "file": "100-examen-html-tables-complex-r3.html",
+      "title": "Examen · Tablas más completas (parte 3)",
+      "summary": "Varias columnas con encabezados claros.",
+      "type": "exam"
+    }
+  ]
+}

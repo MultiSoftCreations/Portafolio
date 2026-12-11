@@ -41,13 +41,51 @@
         <p class="page__eyebrow">Academia</p>
         <h1 class="page__title">Aprende haciendo</h1>
         <p class="page__desc">
-          Cursos por niveles. Las lecciones se desbloquean en orden y tu progreso se guarda en la nube.
+          Cada lenguaje tiene cursos por nivel. Principiante cierra en 100 pasos. Luego puedes seguir con Intermedio.
+          Tu progreso, EXP y monedas se guardan en la nube.
         </p>
+      </div>
+
+      <div id="economy-bar" class="economy-bar" hidden>
+        <div class="economy-bar__coins">
+          <span class="economy-bar__label">Monedas</span>
+          <strong id="eco-coins">0</strong>
+        </div>
+        <div class="economy-bar__boost" id="eco-boost" hidden>
+          <span class="economy-bar__label">Boost</span>
+          <strong id="eco-boost-text">—</strong>
+        </div>
+        <div class="economy-bar__actions">
+          <button type="button" class="btn btn--sm btn--ghost" id="btn-share">Compartir (+15)</button>
+          <button type="button" class="btn btn--sm btn--primary" id="btn-shop-open">Tienda</button>
+        </div>
+      </div>
+
+      <div id="shop-panel" class="shop-panel" hidden>
+        <div class="shop-panel__head">
+          <h2>Tienda</h2>
+          <button type="button" class="btn btn--sm btn--ghost" id="btn-shop-close">Cerrar</button>
+        </div>
+        <p class="meta">Los boosts duran <strong>2 horas</strong> y se guardan en la nube. Al vencer se eliminan solos.</p>
+        <div class="shop-item">
+          <div>
+            <strong>Multiplicador EXP ×1.5</strong>
+            <p class="meta">Todas las EXP de lecciones ×1.5 durante 2 horas.</p>
+          </div>
+          <button type="button" class="btn btn--sm btn--primary" id="btn-buy-boost" data-item="xp_boost_15">100 monedas</button>
+        </div>
+        <p id="shop-status" class="lesson__hint" aria-live="polite"></p>
       </div>
 
       <div id="courses-root">
         <p class="meta">Cargando cursos…</p>
       </div>
+
+      <section class="donate-card" id="donaciones">
+        <h2>Donaciones</h2>
+        <p class="meta"><strong>Próximamente.</strong> Aquí podrás apoyar el proyecto. El cobro llegará a Mercado Pago de MultiSoftCreations.</p>
+        <p class="meta">Mientras tanto, compartir CODEVERSE ya suma monedas (límite diario).</p>
+      </section>
     </div>
   </main>
 
@@ -67,6 +105,7 @@
         <div class="footer__links">
           <a href="privacidad.html">Aviso de Privacidad</a>
           <a href="terminos.html">Términos de Uso</a>
+          <a href="#donaciones">Donaciones</a>
         </div>
       </div>
       <div class="footer__bottom">
@@ -77,14 +116,20 @@
 
   <script type="module">
     import { protectPage } from "./js/auth-guard.js";
-    import { loadCourse, loadProgress, isLessonUnlocked, isLessonCompleted, courseFolder } from "./js/courses.js";
-    import { gatePage, evaluateAccess, showAccessBlock } from "./js/site-access.js";
+    import { loadCourse, loadProgress, isLessonUnlocked, isLessonCompleted, courseFolder, levelProgress } from "./js/courses.js";
+    import { evaluateAccess, showAccessBlock } from "./js/site-access.js";
+    import {
+      loadWallet,
+      buyShopItem,
+      claimShareReward,
+      formatBoostRemaining,
+      activeXpMultiplier,
+      SHOP_ITEMS
+    } from "./js/economy.js";
 
     await protectPage({ allowAI: true });
 
     const root = document.getElementById("courses-root");
-    // Comprobar acceso a cursos SIN cortar el módulo a ciegas:
-    // si está bloqueado, mostramos el aviso y un mensaje claro (no "Cargando…").
     const access = await evaluateAccess("courses");
     if (!access.ok) {
       showAccessBlock({ title: access.title, message: access.message });
@@ -105,13 +150,78 @@
 
     const typeLabel = (t) => ({ lesson: "Lección", practice: "Práctica", exam: "Examen" }[t] || "Paso");
 
-    async function renderCourse(courseId, openByDefault) {
+    async function refreshEconomy() {
+      const bar = document.getElementById("economy-bar");
+      if (!bar) return;
+      try {
+        const w = await loadWallet();
+        bar.hidden = false;
+        document.getElementById("eco-coins").textContent = String(Math.floor(w.coins || 0));
+        const rem = formatBoostRemaining(w);
+        const boostEl = document.getElementById("eco-boost");
+        const boostText = document.getElementById("eco-boost-text");
+        if (rem && activeXpMultiplier(w) > 1) {
+          boostEl.hidden = false;
+          boostText.textContent = "×" + activeXpMultiplier(w) + " · " + rem;
+        } else {
+          boostEl.hidden = true;
+        }
+      } catch (_) {
+        bar.hidden = false;
+      }
+    }
+
+    document.getElementById("btn-shop-open")?.addEventListener("click", () => {
+      document.getElementById("shop-panel").hidden = false;
+    });
+    document.getElementById("btn-shop-close")?.addEventListener("click", () => {
+      document.getElementById("shop-panel").hidden = true;
+    });
+    document.getElementById("btn-buy-boost")?.addEventListener("click", async () => {
+      const st = document.getElementById("shop-status");
+      try {
+        await buyShopItem("xp_boost_15");
+        st.textContent = "Boost ×1.5 activo por 2 horas.";
+        await refreshEconomy();
+      } catch (err) {
+        st.textContent = err.message || "No se pudo comprar";
+      }
+    });
+    document.getElementById("btn-share")?.addEventListener("click", async () => {
+      const url = window.location.origin + (window.location.pathname.replace(/academy\.html.*/, "") || "/") + "index.html";
+      const text = "Estoy aprendiendo en CODEVERSE — cursos prácticos de programación.";
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: "CODEVERSE", text, url });
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(url);
+          alert("Enlace copiado. ¡Gracias por compartir!");
+        } else {
+          prompt("Copia este enlace:", url);
+        }
+      } catch (_) {}
+      try {
+        const r = await claimShareReward();
+        if (r.gained) {
+          alert("+" + r.gained + " monedas por compartir. ¡Gracias!");
+          await refreshEconomy();
+        } else {
+          const h = Math.ceil((r.cooldownMs || 0) / 3600000);
+          alert("Ya reclamaste la recompensa de compartir. Vuelve en ~" + h + " h.");
+        }
+      } catch (err) {
+        console.warn(err);
+      }
+    });
+
+    async function renderTrack(courseId, openByDefault) {
       const course = await loadCourse(courseId);
       const progress = await loadProgress(courseId);
       const total = course.lessons.length;
       const done = (progress.completedLessons || []).filter((id) =>
         course.lessons.some((l) => l.id === id)
       ).length;
+      const lp = levelProgress(progress.xp || 0);
 
       const rows = course.lessons
         .map((lesson, index) => {
@@ -139,20 +249,29 @@
 
       const src =
         progress.source === "cloud"
-          ? "· guardado en la nube"
+          ? "· nube"
           : progress.source === "ai_tunnel"
-            ? "· progreso sesión IA (pruebas)"
-            : "· inicia sesión para sincronizar";
+            ? "· sesión IA"
+            : "· local";
 
       const isOpen = !!openByDefault;
       return `
-        <section class="course-acc" id="course-${escapeHtml(courseId)}" data-course-acc>
-          <button type="button" class="course-acc__btn" aria-expanded="${isOpen ? "true" : "false"}" data-acc-toggle>
+        <section class="course-acc course-acc--track" data-track-acc data-course-id="${escapeHtml(courseId)}">
+          <button type="button" class="course-acc__btn course-acc__btn--track" aria-expanded="${isOpen ? "true" : "false"}" data-track-toggle>
             <div class="course-acc__btn-main">
-              <span class="course-hero__badge">${escapeHtml(course.level)} · ${escapeHtml(course.language)}</span>
-              <h2 class="course-acc__title">${escapeHtml(course.title)}</h2>
-              <p class="course-acc__desc">${escapeHtml(course.description)}</p>
+              <span class="course-hero__badge">${escapeHtml(course.level || "Curso")} · ${total} pasos</span>
+              <h3 class="course-acc__title">${escapeHtml(course.title)}</h3>
+              <p class="course-acc__desc">${escapeHtml(course.description || "")}</p>
               <p class="course-progress">Progreso: <strong>${done}</strong> de <strong>${total}</strong> pasos ${src}</p>
+              <div class="xp-block">
+                <div class="xp-block__row">
+                  <span class="xp-block__level">${escapeHtml(lp.title)}</span>
+                  <span class="xp-block__xp">${lp.xp} EXP</span>
+                </div>
+                <div class="xp-bar" title="${lp.xpIntoLevel} / ${lp.xpForNext} EXP">
+                  <div class="xp-bar__fill" style="width:${lp.percent}%"></div>
+                </div>
+              </div>
             </div>
             <span class="course-acc__chev" aria-hidden="true">${isOpen ? "▾" : "▸"}</span>
           </button>
@@ -162,52 +281,76 @@
         </section>`;
     }
 
+    const LANGS = [
+      { key: "html", label: "HTML", tracks: ["html", "html-int"] },
+      { key: "css", label: "CSS", tracks: ["css", "css-int"] },
+      { key: "js", label: "JavaScript", tracks: ["js", "js-int"] },
+      { key: "python", label: "Python", tracks: ["python", "python-int"] }
+    ];
+
     try {
-      const ids = ["html", "css", "js", "python"];
       const blocks = [];
-      for (const id of ids) {
-        try {
-          blocks.push(await renderCourse(id, focus === id));
-        } catch (err) {
-          blocks.push(`<section class="course-acc"><h2>${id.toUpperCase()}</h2><p class="meta">No disponible: ${escapeHtml(err.message || "")}</p></section>`);
+      for (const lang of LANGS) {
+        const openLang = lang.tracks.includes(focus) || focus === lang.key;
+        const trackHtml = [];
+        for (const tid of lang.tracks) {
+          try {
+            trackHtml.push(await renderTrack(tid, focus === tid));
+          } catch (err) {
+            trackHtml.push(`<p class="meta">${escapeHtml(tid)}: ${escapeHtml(err.message || "no disponible")}</p>`);
+          }
         }
+        blocks.push(`
+          <section class="course-acc course-acc--lang" data-lang-acc data-lang="${lang.key}">
+            <button type="button" class="course-acc__btn course-acc__btn--lang" aria-expanded="${openLang ? "true" : "false"}" data-lang-toggle>
+              <div class="course-acc__btn-main">
+                <span class="course-hero__badge">Lenguaje</span>
+                <h2 class="course-acc__title">${escapeHtml(lang.label)}</h2>
+                <p class="course-acc__desc">Principiante (100 pasos) e Intermedio (100 pasos). Elige un curso para ver sus lecciones.</p>
+              </div>
+              <span class="course-acc__chev">${openLang ? "▾" : "▸"}</span>
+            </button>
+            <div class="course-acc__panel course-acc__panel--lang" ${openLang ? "" : "hidden"}>
+              <div class="course-acc-list course-acc-list--nested">${trackHtml.join("")}</div>
+            </div>
+          </section>`);
       }
       root.innerHTML = `<div class="course-acc-list">${blocks.join("")}</div>`;
 
-      root.querySelectorAll("[data-acc-toggle]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const section = btn.closest("[data-course-acc]");
-          const panel = section.querySelector(".course-acc__panel");
-          const open = btn.getAttribute("aria-expanded") === "true";
-          // Cerrar otros (acordeón: uno abierto a la vez)
-          root.querySelectorAll("[data-course-acc]").forEach((s) => {
-            const b = s.querySelector("[data-acc-toggle]");
-            const p = s.querySelector(".course-acc__panel");
-            const chev = s.querySelector(".course-acc__chev");
-            if (s === section) return;
-            if (b) b.setAttribute("aria-expanded", "false");
-            if (p) p.hidden = true;
-            if (chev) chev.textContent = "▸";
+      function bindToggle(sel, closeSiblings) {
+        root.querySelectorAll(sel).forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const section = btn.closest(closeSiblings);
+            const panel = section.querySelector(":scope > .course-acc__panel");
+            const open = btn.getAttribute("aria-expanded") === "true";
+            if (closeSiblings === "[data-lang-acc]") {
+              root.querySelectorAll("[data-lang-acc]").forEach((s) => {
+                if (s === section) return;
+                const b = s.querySelector("[data-lang-toggle]");
+                const p = s.querySelector(":scope > .course-acc__panel");
+                const c = s.querySelector("[data-lang-toggle] .course-acc__chev");
+                if (b) b.setAttribute("aria-expanded", "false");
+                if (p) p.hidden = true;
+                if (c) c.textContent = "▸";
+              });
+            }
+            btn.setAttribute("aria-expanded", open ? "false" : "true");
+            if (panel) panel.hidden = open;
+            const chev = btn.querySelector(".course-acc__chev");
+            if (chev) chev.textContent = open ? "▸" : "▾";
+            if (!open && section) section.scrollIntoView({ behavior: "smooth", block: "start" });
           });
-          btn.setAttribute("aria-expanded", open ? "false" : "true");
-          if (panel) panel.hidden = open;
-          const chev = btn.querySelector(".course-acc__chev");
-          if (chev) chev.textContent = open ? "▸" : "▾";
-          if (!open && section) {
-            section.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
         });
-      });
-
-      if (["html", "css", "js", "python"].includes(focus)) {
-        const el = document.getElementById("course-" + focus);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
       }
+      bindToggle("[data-lang-toggle]", "[data-lang-acc]");
+      bindToggle("[data-track-toggle]", "[data-track-acc]");
     } catch (err) {
+      root.innerHTML = `<p class="meta">Error al cargar cursos: ${escapeHtml(err.message || "")}</p>`;
       console.error(err);
-      root.innerHTML = `<p class="meta">No se pudieron cargar los cursos. ${escapeHtml(err.message || "")}</p>`;
     }
-    } // fin acceso permitido
+
+    await refreshEconomy();
+    } // end access ok
   </script>
   <script src="js/main.js"></script>
 </body>
