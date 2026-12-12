@@ -98,12 +98,50 @@ function badgeHtml(perfil) {
     </span>`;
 }
 
+
+function ensureAuthHelpers() {
+  if (typeof authMakeCaptcha === "function") return;
+  const S = (typeof window !== "undefined" && window.MscAuthSecurity) ? window.MscAuthSecurity : null;
+  if (S) {
+    window.authMakeCaptcha = S.makeCaptcha;
+    window.authIsLocked = S.isLocked;
+    window.authNeedsCaptcha = S.needsCaptcha;
+    window.authRecordFailure = S.recordFailure;
+    window.authRecordSuccess = S.recordSuccess;
+    window.authDelay = S.delay;
+    window.authClearPasswords = S.clearPasswordFields;
+    window.AUTH_DELAY_MS = S.DELAY_MS;
+    window.AUTH_CAPTCHA_AFTER = S.CAPTCHA_AFTER;
+    window.AUTH_LOCK_AFTER = S.LOCK_AFTER;
+    return;
+  }
+  // Fallback mínimo para no dejar la UI colgada
+  window.authMakeCaptcha = function () {
+    const a = 2 + Math.floor(Math.random() * 8);
+    const b = 1 + Math.floor(Math.random() * 9);
+    return { question: a + " + " + b, answer: String(a + b) };
+  };
+  window.authIsLocked = function () { return { locked: false, minutes: 0 }; };
+  window.authNeedsCaptcha = function () { return false; };
+  window.authRecordFailure = function () { return { fails: 0 }; };
+  window.authRecordSuccess = function () {};
+  window.authDelay = function (ms) { return new Promise((r) => setTimeout(r, ms || 400)); };
+  window.authClearPasswords = function (form) {
+    if (!form) return;
+    form.querySelectorAll('input[type="password"]').forEach((el) => { el.value = ""; });
+  };
+  window.AUTH_DELAY_MS = 1000;
+  window.AUTH_CAPTCHA_AFTER = 3;
+  window.AUTH_LOCK_AFTER = 5;
+}
+
 function initComments(root, projectId) {
+  ensureAuthHelpers();
   root.innerHTML = `
     <section class="comments-section" aria-labelledby="comments-title">
       <h2 id="comments-title" class="section-title" style="font-size:1.35rem">Comentarios</h2>
       <p class="comments-note">Cuenta requerida para comentar. Nombres de usuario únicos. Comentarios y respuestas son públicos.
-        <a href="../../terminos.html">Términos</a> · <a href="../../privacidad.html">Privacidad</a>.</p>
+        <a href="html/terminos.html">Términos</a> · <a href="html/privacidad.html">Privacidad</a>.</p>
       <div id="auth-box" class="comments-auth"></div>
       <div id="comment-form-wrap" hidden>
         <form id="comment-form" class="contact-form comment-form">
@@ -172,7 +210,7 @@ function initComments(root, projectId) {
               <label>Contraseña (mín. 6) <input type="password" name="password" minlength="6" required autocomplete="new-password"></label>
               <label class="check-label">
                 <input type="checkbox" name="acepto" required>
-                <span>Acepto <a href="../../privacidad.html">privacidad</a> y <a href="../../terminos.html">términos</a>.</span>
+                <span>Acepto <a href="html/privacidad.html">privacidad</a> y <a href="html/terminos.html">términos</a>.</span>
               </label>
               <p class="form-status error" id="c-reg-err" hidden></p>
               <button type="submit" class="btn btn-primary btn-sm">Registrarme</button>

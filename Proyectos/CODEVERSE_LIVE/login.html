@@ -332,6 +332,10 @@
       }
     }
 
+    if (new URLSearchParams(window.location.search).get("verify") === "1") {
+      setMsg("Verifica tu correo antes de entrar. Revisa la bandeja (y spam). Puedes reenviar el enlace tras iniciar sesión de nuevo.");
+    }
+
     onUserChanged(async (user) => {
       if (!user && !hasValidAITunnelSession()) return;
       if (!user && hasValidAITunnelSession()) {
@@ -415,11 +419,12 @@
         btnForgot.disabled = true;
         setMsg("Enviando enlace de recuperación…");
         try {
-          await resetPassword(email);
-          setMsg("Si el correo existe, enviamos un enlace de recuperación (revisa spam). No mostramos el correo completo por privacidad.");
+          const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error("Tiempo de espera agotado. Revisa conexión o intenta de nuevo.")), 12000));
+          await Promise.race([resetPassword(email), timeout]);
+          setMsg("Si el correo existe, enviamos un enlace de recuperación (revisa spam).");
         } catch (err) {
           console.error(err);
-          setMsg(err.message || "No se pudo enviar el correo de recuperación.", true);
+          setMsg((err && err.message) || "No se pudo enviar el correo de recuperación.", true);
         } finally {
           btnForgot.disabled = false;
         }

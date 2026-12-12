@@ -156,6 +156,18 @@
     }
   }
 
+  // Alias que espera comments.js
+  global.authMakeCaptcha = makeCaptcha;
+  global.authIsLocked = isLocked;
+  global.authNeedsCaptcha = needsCaptcha;
+  global.authRecordFailure = recordFailure;
+  global.authRecordSuccess = recordSuccess;
+  global.authDelay = delay;
+  global.authClearPasswords = clearPasswordFields;
+  global.AUTH_DELAY_MS = DELAY_MS;
+  global.AUTH_CAPTCHA_AFTER = CAPTCHA_AFTER;
+  global.AUTH_LOCK_AFTER = LOCK_AFTER;
+
   global.MscAuthSecurity = {
     DELAY_MS,
     CAPTCHA_AFTER,

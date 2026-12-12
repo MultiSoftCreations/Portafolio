@@ -1,6 +1,6 @@
 {
-  "version": "1.14.0",
+  "version": "1.14.1",
   "name": "CODEVERSE LIVE",
   "updatedAt": "2026-12-12",
-  "notes": "Olvidé contraseña; Space correo+mudanza visible; portfolio Firebase unificado+comentarios; versión Space 3.3.11; CSS lecciones móvil"
+  "notes": "Parche bloqueantes: captcha comentarios, panel correo Space, mudanza visible, reset timeout, emailVerified guard"
 }

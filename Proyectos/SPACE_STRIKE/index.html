@@ -38,6 +38,8 @@
             <button id="shopButton" class="menu-button" type="button"><span class="button-icon">$</span> TIENDA</button>
             <button id="hangarButton" class="menu-button" type="button" style="border-color:rgba(140,120,255,0.4);"><span class="button-icon">◈</span> NAVES</button>
             <button id="googleAuthButton" class="menu-button" type="button" style="border-color:rgba(100,180,255,0.35);"><span class="button-icon">G</span> ENTRAR CON GOOGLE</button>
+            <button id="emailAuthButton" class="menu-button" type="button" style="border-color:rgba(196,30,58,0.4);"><span class="button-icon">@</span> CORREO / CONTRASEÑA</button>
+            <button id="migrateDataButton" class="menu-button" type="button" style="border-color:rgba(196,30,58,0.55);"><span class="button-icon">⇄</span> MUDAR DATOS DE GOOGLE</button>
             <button id="rewardsButton" class="menu-button" type="button" style="border-color:rgba(140,120,255,0.4);"><span class="button-icon">◇</span> RECOMPENSAS</button>
             <button id="premiumButton" class="menu-button" type="button" style="border-color:rgba(255,180,60,0.4);"><span class="button-icon">★</span> PREMIUM</button>
             <button id="leaderboardButton" class="menu-button" type="button"><span class="button-icon">#</span> RANKING</button>
@@ -52,7 +54,38 @@
 
         <div class="bottom-info">SYSTEM READY // AWAITING PILOT</div>
         <div class="version">V3.3.11</div>
+
+        <div id="ss-email-panel" style="margin:12px 16px 8px;padding:12px;border:1px solid rgba(196,30,58,0.35);border-radius:10px;background:rgba(20,10,14,0.85);max-width:420px;">
+            <div style="font-size:11px;letter-spacing:2px;color:#f0c0c8;margin-bottom:8px;">CUENTA CORREO (BASE UNIFICADA)</div>
+            <input id="ss-email" type="email" placeholder="correo@ejemplo.com" autocomplete="email" style="width:100%;box-sizing:border-box;margin:4px 0;padding:8px;border-radius:6px;border:1px solid #444;background:#111;color:#eee;">
+            <input id="ss-password" type="password" placeholder="Contraseña" autocomplete="current-password" style="width:100%;box-sizing:border-box;margin:4px 0;padding:8px;border-radius:6px;border:1px solid #444;background:#111;color:#eee;">
+            <input id="ss-password2" type="password" placeholder="Repetir (solo crear cuenta)" autocomplete="new-password" style="width:100%;box-sizing:border-box;margin:4px 0;padding:8px;border-radius:6px;border:1px solid #444;background:#111;color:#eee;">
+            <div id="emailAuthError" class="register-error" style="min-height:1.2em;font-size:12px;color:#f88;margin:6px 0;"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button id="ss-email-login" class="menu-button play-button" type="button" style="flex:1;min-width:120px;">ENTRAR</button>
+              <button id="ss-email-register" class="menu-button" type="button" style="flex:1;min-width:120px;">CREAR</button>
+              <button id="ss-email-forgot" class="menu-button" type="button" style="flex:1;min-width:120px;">OLVIDÉ</button>
+            </div>
+            <p id="migrate-space-msg" style="font-size:11px;opacity:0.75;margin-top:8px;"></p>
+        </div>
+
     </main>
+
+    
+    <div id="emailAuthOverlay" class="register-overlay hidden">
+        <div class="register-card">
+            <div class="register-title">CUENTA UNIFICADA</div>
+            <p class="register-desc">Misma cuenta MultiSoftCreations (correo + contraseña).</p>
+            <input id="ss-email" type="email" placeholder="correo@ejemplo.com" autocomplete="email">
+            <input id="ss-password" type="password" placeholder="Contraseña (mín. 6)" autocomplete="current-password" style="margin-top:8px;">
+            <input id="ss-password2" type="password" placeholder="Repetir (solo al crear)" autocomplete="new-password" style="margin-top:8px;">
+            <div id="emailAuthError" class="register-error"></div>
+            <button id="ss-email-login" class="menu-button play-button" type="button">ENTRAR</button>
+            <button id="ss-email-register" class="menu-button" type="button" style="margin-top:8px;">CREAR CUENTA</button>
+            <button id="ss-email-forgot" class="menu-button" type="button" style="margin-top:8px;opacity:0.85;">OLVIDÉ MI CONTRASEÑA</button>
+            <button id="ss-email-close" class="menu-button" type="button" style="margin-top:8px;">CERRAR</button>
+        </div>
+    </div>
 
     <!-- Register modal -->
     <div id="registerOverlay" class="register-overlay hidden">
@@ -95,6 +128,9 @@
     <script src="javascript/index.js" defer></script>
     <script src="javascript/fullscreen.js"></script>
     <script src="javascript/skins.js"></script>
+
+
+
 <script>
 (function () {
   var btn = document.getElementById("btn-migrate-space");
@@ -117,5 +153,107 @@
 })();
 </script>
   <p style="text-align:center;padding:1rem;font-size:0.85rem;opacity:0.7"><a href="html/terminos.html" style="color:inherit">Términos y condiciones</a></p>
+
+<script>
+(function () {
+  function setErr(m) {
+    var err = document.getElementById("emailAuthError");
+    if (err) err.textContent = m || "";
+  }
+  function emailVal() {
+    var el = document.getElementById("ss-email");
+    return el ? String(el.value || "").trim() : "";
+  }
+  function passVal() {
+    var el = document.getElementById("ss-password");
+    return el ? String(el.value || "") : "";
+  }
+  function waitAuth(maxMs) {
+    maxMs = maxMs || 8000;
+    return new Promise(function (resolve, reject) {
+      var t0 = Date.now();
+      (function tick() {
+        if (window.SpaceStrikeAuth && SpaceStrikeAuth.signInWithEmail) return resolve(window.SpaceStrikeAuth);
+        if (Date.now() - t0 > maxMs) return reject(new Error("Auth no listo"));
+        setTimeout(tick, 120);
+      })();
+    });
+  }
+
+  var loginB = document.getElementById("ss-email-login");
+  if (loginB) loginB.addEventListener("click", function () {
+    setErr("Entrando…");
+    waitAuth().then(function (A) {
+      return A.signInWithEmail(emailVal(), passVal());
+    }).then(function () {
+      setErr("OK");
+      location.reload();
+    }).catch(function (e) {
+      setErr((e && e.message) || String(e));
+    });
+  });
+
+  var regB = document.getElementById("ss-email-register");
+  if (regB) regB.addEventListener("click", function () {
+    var p2 = (document.getElementById("ss-password2") || {}).value || "";
+    if (passVal().length < 6) { setErr("Mínimo 6 caracteres"); return; }
+    if (passVal() !== p2) { setErr("Las contraseñas no coinciden"); return; }
+    setErr("Creando…");
+    waitAuth().then(function (A) {
+      return A.registerWithEmail(emailVal(), passVal());
+    }).then(function () {
+      setErr("Cuenta creada. Revisa verificación de correo.");
+    }).catch(function (e) {
+      setErr((e && e.message) || String(e));
+    });
+  });
+
+  var forgot = document.getElementById("ss-email-forgot");
+  if (forgot) forgot.addEventListener("click", function () {
+    if (!emailVal()) { setErr("Escribe el correo"); return; }
+    setErr("Enviando…");
+    waitAuth().then(function (A) {
+      return A.resetPassword(emailVal());
+    }).then(function () {
+      setErr("Si existe la cuenta, enviamos enlace de recuperación.");
+    }).catch(function (e) {
+      setErr((e && e.message) || String(e));
+    });
+  });
+
+  var migBtn = document.getElementById("migrateDataButton");
+  if (migBtn) {
+    migBtn.addEventListener("click", function () {
+      if (typeof window.migrateSpaceStrikeFromGoogle !== "function") {
+        setErr("Migración no disponible (recarga o falta script).");
+        return;
+      }
+      migBtn.disabled = true;
+      setErr("Iniciando mudanza…");
+      window.migrateSpaceStrikeFromGoogle(function (s) { setErr(s); })
+        .then(function () {
+          setErr("Mudanza OK. Recarga el juego.");
+          migBtn.disabled = false;
+        })
+        .catch(function (e) {
+          setErr((e && e.message) || String(e));
+          migBtn.disabled = false;
+        });
+    });
+  }
+
+  // Botón menú CORREO: scroll al panel
+  var emailBtn = document.getElementById("emailAuthButton");
+  var panel = document.getElementById("ss-email-panel");
+  if (emailBtn && panel) {
+    emailBtn.addEventListener("click", function () {
+      panel.scrollIntoView({ behavior: "smooth", block: "center" });
+      var em = document.getElementById("ss-email");
+      if (em) em.focus();
+    });
+  }
+})();
+</script>
+
 </body>
 </html>

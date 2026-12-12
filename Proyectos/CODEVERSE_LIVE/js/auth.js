@@ -297,6 +297,17 @@ export { auth, db };
 export async function resetPassword(email) {
   const emailNorm = String(email || "").trim().toLowerCase();
   if (!emailNorm) throw new Error("Escribe tu correo");
-  await sendPasswordResetEmail(auth, emailNorm);
+  try {
+    await sendPasswordResetEmail(auth, emailNorm);
+  } catch (e) {
+    const code = e && e.code;
+    if (code === "auth/invalid-email") throw new Error("Correo no válido");
+    if (code === "auth/user-not-found") {
+      // No revelar existencia: mismo mensaje genérico
+      return true;
+    }
+    if (code === "auth/too-many-requests") throw new Error("Demasiados intentos. Espera un momento.");
+    throw new Error((e && e.message) || "No se pudo enviar el correo");
+  }
   return true;
 }

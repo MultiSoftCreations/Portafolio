@@ -32,6 +32,14 @@ export function requireAuth(options = { allowAI: true }) {
     const unsubscribe = onUserChanged(async (user) => {
       unsubscribe();
       if (user) {
+        // Google y túnel IA no exigen emailVerified; correo/contraseña sí
+        const providerIds = (user.providerData || []).map((p) => p.providerId);
+        const onlyPassword = providerIds.length > 0 && providerIds.every((id) => id === "password");
+        if (onlyPassword && user.emailVerified === false) {
+          const redirect = encodeURIComponent((window.location.pathname.split("/").pop() || "dashboard.html") + (window.location.search || ""));
+          window.location.replace("login.html?verify=1&redirect=" + redirect);
+          return;
+        }
         if (options.accessScope) {
           await gatePage(options.accessScope, options.accessMeta || {});
         }
