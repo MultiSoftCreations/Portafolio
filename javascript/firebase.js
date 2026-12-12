@@ -30,13 +30,13 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAg5KEvbbo6MFBQ2Kd46ujlZ6SxTROMm94",
-  authDomain: "multisoft-portafolio.firebaseapp.com",
-  projectId: "multisoft-portafolio",
-  storageBucket: "multisoft-portafolio.firebasestorage.app",
-  messagingSenderId: "1046337084057",
-  appId: "1:1046337084057:web:1e870db225b70837943608",
-  measurementId: "G-DPM2NK6RCN",
+  apiKey: "AIzaSyDXRR0MVoc-2dLABjEZjbqZoHOXtqP2n-4",
+  authDomain: "multisoftcreationsdatabase.firebaseapp.com",
+  projectId: "multisoftcreationsdatabase",
+  storageBucket: "multisoftcreationsdatabase.firebasestorage.app",
+  messagingSenderId: "448107615117",
+  appId: "1:448107615117:web:bdce9c1cf6108bac88e3c4",
+  measurementId: "G-PQFHCBG6EZ",
 };
 
 /** Correos admin (panel + asignar rangos). Debe coincidir con reglas Firestore. */

@@ -278,9 +278,38 @@
         if (currentUser()) pushCloud();
     });
 
+
+    function signInWithEmail(email, password) {
+        return init().then(function () {
+            return auth.signInWithEmailAndPassword(String(email || "").trim(), password).then(function (cred) {
+                return pullCloud().then(function () { return cred.user; });
+            });
+        });
+    }
+
+    function registerWithEmail(email, password) {
+        return init().then(function () {
+            return auth.createUserWithEmailAndPassword(String(email || "").trim().toLowerCase(), password).then(function (cred) {
+                try {
+                    cred.user.sendEmailVerification && cred.user.sendEmailVerification();
+                } catch (e) {}
+                return pushCloud().then(function () { return cred.user; });
+            });
+        });
+    }
+
+    function resetPassword(email) {
+        return init().then(function () {
+            return auth.sendPasswordResetEmail(String(email || "").trim().toLowerCase());
+        });
+    }
+
     window.SpaceStrikeAuth = {
         init: init,
         signInGoogle: signInGoogle,
+        signInWithEmail: signInWithEmail,
+        registerWithEmail: registerWithEmail,
+        resetPassword: resetPassword,
         signOut: signOut,
         user: currentUser,
         push: pushCloud,

@@ -8,7 +8,8 @@ import {
   GoogleAuthProvider,
   signOut,
   onAuthStateChanged,
-  sendEmailVerification
+  sendEmailVerification,
+  sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
 import { 
@@ -291,3 +292,11 @@ export function getAITunnelInfo() {
 }
 
 export { auth, db };
+
+
+export async function resetPassword(email) {
+  const emailNorm = String(email || "").trim().toLowerCase();
+  if (!emailNorm) throw new Error("Escribe tu correo");
+  await sendPasswordResetEmail(auth, emailNorm);
+  return true;
+}

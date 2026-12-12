@@ -256,7 +256,8 @@
         : progress.source === "ai_tunnel" ? "· sesión IA"
         : "· local";
       const isOpen = !!openByDefault;
-      const levelBadge = escapeHtml((course.level || "Curso").split("→")[0].trim());
+      const rawLevel = String(course.level || "Curso");
+      const levelBadge = escapeHtml(rawLevel.split("→")[0].split("·")[0].trim() || "Curso");
       return `
         <section class="course-acc course-acc--track" data-track-acc data-course-id="${escapeHtml(courseId)}">
           <button type="button" class="course-acc__btn course-acc__btn--track" aria-expanded="${isOpen ? "true" : "false"}" data-track-toggle>
@@ -395,6 +396,7 @@
       refreshEconomy();
       await Promise.allSettled(jobs);
     }
+  </script>
   </script>
   <script src="js/main.js"></script>
 </body>

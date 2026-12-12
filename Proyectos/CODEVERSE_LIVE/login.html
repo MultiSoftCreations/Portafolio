@@ -234,6 +234,8 @@
       <label for="login-password">Contraseña</label>
       <input id="login-password" type="password" required minlength="6" placeholder="••••••••" autocomplete="current-password" />
       <button type="submit" class="btn-email" id="btn-login-email">Entrar con correo</button>
+      <button type="button" class="btn-forgot" id="btn-forgot" style="margin-top:0.65rem;width:100%;background:transparent;border:none;color:#aaa;font-size:0.85rem;cursor:pointer;text-decoration:underline;">Olvidé mi contraseña</button>
+      <p class="migrate-hint" style="margin-top:0.5rem;">El segundo factor (app autenticadora) se activará cuando Identity Platform / TOTP esté habilitado en el proyecto. Por ahora: verificación de correo obligatoria.</p>
     </form>
 
     <form class="auth-form" id="form-register" autocomplete="on">
@@ -277,6 +279,7 @@
       loginWithGoogle,
       loginWithEmail,
       registerWithEmail,
+      resetPassword,
       onUserChanged,
       hasValidAITunnelSession,
       maskEmail
@@ -396,6 +399,29 @@
           setMsg(m, true);
         } finally {
           if (btnR) btnR.disabled = false;
+        }
+      });
+    }
+
+
+    const btnForgot = document.getElementById("btn-forgot");
+    if (btnForgot) {
+      btnForgot.addEventListener("click", async () => {
+        const email = (document.getElementById("login-email") && document.getElementById("login-email").value.trim()) || "";
+        if (!email) {
+          setMsg("Escribe tu correo arriba y pulsa de nuevo «Olvidé mi contraseña».", true);
+          return;
+        }
+        btnForgot.disabled = true;
+        setMsg("Enviando enlace de recuperación…");
+        try {
+          await resetPassword(email);
+          setMsg("Si el correo existe, enviamos un enlace de recuperación (revisa spam). No mostramos el correo completo por privacidad.");
+        } catch (err) {
+          console.error(err);
+          setMsg(err.message || "No se pudo enviar el correo de recuperación.", true);
+        } finally {
+          btnForgot.disabled = false;
         }
       });
     }

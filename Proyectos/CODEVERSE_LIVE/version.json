@@ -1,6 +1,6 @@
 {
-  "version": "1.13.3",
+  "version": "1.14.0",
   "name": "CODEVERSE LIVE",
-  "updatedAt": "2026-12-11",
-  "notes": "Parche seguridad usernames (sin list); scheduledJobs solo admin + catch en cliente"
+  "updatedAt": "2026-12-12",
+  "notes": "Olvidé contraseña; Space correo+mudanza visible; portfolio Firebase unificado+comentarios; versión Space 3.3.11; CSS lecciones móvil"
 }
