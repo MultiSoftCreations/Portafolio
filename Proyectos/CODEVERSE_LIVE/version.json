@@ -1,6 +1,6 @@
 {
-  "version": "1.13.2",
+  "version": "1.13.3",
   "name": "CODEVERSE LIVE",
   "updatedAt": "2026-12-11",
-  "notes": "Registro correo+username; EXP delay sed; skins fallback ships; rules announcements; sin admin-control"
+  "notes": "Parche seguridad usernames (sin list); scheduledJobs solo admin + catch en cliente"
 }

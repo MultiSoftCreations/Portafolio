@@ -90,6 +90,14 @@
                         jobs.push(Object.assign({ id: doc.id }, d));
                     });
                     return { ok: true, jobs: jobs };
+                })
+                .catch(function (err) {
+                    /* Sin admin: 403 esperado; no ensuciar consola */
+                    var msg = String(err && err.message || err);
+                    if (msg.indexOf("permission") === -1 && msg.indexOf("Permission") === -1) {
+                        console.warn("[Jobs] list", msg);
+                    }
+                    return { ok: false, jobs: [], error: msg };
                 });
         });
     }
@@ -98,6 +106,10 @@
         return ensureFirebase().then(function (ok) {
             var db = getDb();
             if (!ok || !db) return { ok: false, processed: 0 };
+            /* Solo dueño/admin debe procesar jobs sensibles */
+            if (!isOwner()) {
+                return { ok: false, processed: 0, skipped: true };
+            }
             var now = Date.now();
             return db
                 .collection(COL)
@@ -291,15 +303,15 @@
     };
 
     function boot() {
-        setTimeout(function () {
-            processDueJobs().then(function (r) {
-                if (r && r.processed) console.log("[Jobs] processed", r.processed);
-            });
-        }, 4000);
-        /* check every 2 min while page open */
-        setInterval(function () {
-            processDueJobs();
-        }, 120000);
+        function safeProcess() {
+            return processDueJobs()
+                .then(function (r) {
+                    if (r && r.processed) console.log("[Jobs] processed", r.processed);
+                })
+                .catch(function () { /* silenciar 403 / red */ });
+        }
+        setTimeout(safeProcess, 4000);
+        setInterval(safeProcess, 120000);
     }
 
     if (document.readyState === "loading") {
