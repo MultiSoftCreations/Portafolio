@@ -22,6 +22,8 @@ import {
   updateProfile,
   signOut,
   onAuthStateChanged,
+  sendEmailVerification,
+  maskEmail,
   rangoLabel,
   rangoClass,
   isTeamRango,
@@ -51,7 +53,10 @@ function formatDate(ts) {
   if (!ts) return "";
   try {
     const d = ts.toDate ? ts.toDate() : new Date(ts);
-    return d.toLocaleString("es-MX", { dateStyle: "medium", timeStyle: "short" });
+    return d.toLocaleString(undefined, {
+      dateStyle: "short",
+      timeStyle: "short"
+    });
   } catch {
     return "";
   }
@@ -171,11 +176,28 @@ function initComments(root, projectId) {
 
   function renderAuth(user) {
     if (user) {
-      formWrap.hidden = false;
+      const label = escapeHtml(user.displayName || (user.email ? maskEmail(user.email) : "Usuario"));
+      const needVerify = user.emailVerified === false;
+      formWrap.hidden = needVerify; // solo comentar si el correo está verificado
       authBox.innerHTML = `
-        <p class="comments-user">Conectado como <strong>${escapeHtml(user.displayName || user.email)}</strong>
-          <button type="button" class="btn-link" id="btn-logout">Cerrar sesión</button></p>`;
+        <p class="comments-user">Conectado como <strong>${label}</strong>
+          <button type="button" class="btn-link" id="btn-logout">Cerrar sesión</button></p>
+        ${needVerify ? `<p class="form-status" style="margin-top:0.5rem">Verifica tu correo para usar CODEVERSE y el resto de la marca.
+          <button type="button" class="btn-link" id="btn-resend-verify">Reenviar verificación</button></p>` : ""}`;
       authBox.querySelector("#btn-logout").onclick = () => signOut(auth);
+      const resend = authBox.querySelector("#btn-resend-verify");
+      if (resend) {
+        resend.onclick = async () => {
+          try {
+            await sendEmailVerification(user);
+            resend.textContent = "Enviado (revisa spam)";
+            resend.disabled = true;
+          } catch (ex) {
+            resend.textContent = "Error al enviar";
+          }
+        };
+      }
+
       ensurePerfil(user).catch(console.error);
     } else {
       formWrap.hidden = true;
@@ -312,15 +334,21 @@ function initComments(root, projectId) {
             const cred = await createUserWithEmailAndPassword(auth, email, password);
             authClearPasswords(e.target);
             await updateProfile(cred.user, { displayName: nombre });
+            try {
+              await sendEmailVerification(cred.user);
+            } catch (ve) {
+              console.warn("[comments] verification email", ve);
+            }
             await setDoc(unameRef, { uid: cred.user.uid, createdAt: serverTimestamp() });
             await setDoc(doc(db, "perfiles", cred.user.uid), {
               displayName: nombre,
               username,
-              email,
               rango: "usuario",
               createdAt: serverTimestamp(),
             });
             authRecordSuccess(email);
+            err.textContent = "Cuenta creada. Revisa tu correo para verificarla (también spam).";
+            err.hidden = false;
           } catch (ex) {
             console.error(ex);
             let msg = "No se pudo crear la cuenta.";

@@ -280,6 +280,7 @@
       loginWithEmail,
       registerWithEmail,
       resetPassword,
+      resendVerification,
       onUserChanged,
       hasValidAITunnelSession,
       maskEmail
@@ -333,10 +334,37 @@
     }
 
     if (new URLSearchParams(window.location.search).get("verify") === "1") {
-      setMsg("Verifica tu correo antes de entrar. Revisa la bandeja (y spam). Puedes reenviar el enlace tras iniciar sesión de nuevo.");
+      setMsg("Verifica tu correo antes de entrar. Inicia sesión abajo y usa «Reenviar verificación».");
+    }
+
+    // Botón reenvío (se muestra si hay user sin verificar)
+    const resendWrap = document.createElement("p");
+    resendWrap.className = "migrate-hint";
+    resendWrap.innerHTML = '<button type="button" id="btn-resend-login" class="btn-forgot" style="display:none;margin-top:0.5rem">Reenviar verificación</button>';
+    const msgEl = document.getElementById("msg");
+    if (msgEl && msgEl.parentNode) msgEl.parentNode.insertBefore(resendWrap, msgEl.nextSibling);
+
+
+    const btnResend = document.getElementById("btn-resend-login");
+    if (btnResend) {
+      btnResend.addEventListener("click", async () => {
+        btnResend.disabled = true;
+        try {
+          await resendVerification();
+          setMsg("Correo de verificación reenviado (revisa spam).");
+        } catch (err) {
+          setMsg(err.message || "No se pudo reenviar.", true);
+        } finally {
+          btnResend.disabled = false;
+        }
+      });
     }
 
     onUserChanged(async (user) => {
+      if (btnResend) {
+        btnResend.style.display = (user && user.emailVerified === false) ? "inline" : "none";
+      }
+
       if (!user && !hasValidAITunnelSession()) return;
       if (!user && hasValidAITunnelSession()) {
         const params = new URLSearchParams(window.location.search);

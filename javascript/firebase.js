@@ -27,6 +27,8 @@ import {
   updateProfile,
   signOut,
   onAuthStateChanged,
+  sendEmailVerification,
+  sendPasswordResetEmail,
 } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 
 const firebaseConfig = {
@@ -115,4 +117,14 @@ export {
   updateProfile,
   signOut,
   onAuthStateChanged,
+  sendEmailVerification,
+  sendPasswordResetEmail,
 };
+
+export function maskEmail(email) {
+  const e = String(email || "");
+  const at = e.indexOf("@");
+  if (at < 1) return "****";
+  return e.slice(0, Math.min(3, at)) + "****" + e.slice(at);
+}
+

@@ -311,3 +311,12 @@ export async function resetPassword(email) {
   }
   return true;
 }
+
+
+export async function resendVerification() {
+  const u = auth.currentUser;
+  if (!u) throw new Error("Inicia sesión primero");
+  if (u.emailVerified) return true;
+  await sendEmailVerification(u);
+  return true;
+}

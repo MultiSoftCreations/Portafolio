@@ -1,6 +1,6 @@
 {
-  "version": "1.14.1",
+  "version": "1.14.2",
   "name": "CODEVERSE LIVE",
   "updatedAt": "2026-12-12",
-  "notes": "Parche bloqueantes: captcha comentarios, panel correo Space, mudanza visible, reset timeout, emailVerified guard"
+  "notes": "Parche cuenta real: verificación en comentarios+reenvío; dashboard/logout; Space piloto+sesión correo; hora local comentarios"
 }

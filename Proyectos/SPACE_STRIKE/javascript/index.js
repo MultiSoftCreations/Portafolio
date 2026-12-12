@@ -534,9 +534,29 @@ function initializeResizeHandler() {
 
 function refreshPilotUI() {
     const P = window.SpaceStrikePlayer;
-    if (!P || !pilotLabel) return;
-    const name = P.getName();
-    pilotLabel.textContent = name ? ("PILOTO // " + name) : "SIN REGISTRO";
+    if (!pilotLabel) return;
+    var name = P && P.getName ? P.getName() : "";
+    var authUser = null;
+    try {
+        if (window.SpaceStrikeAuth && SpaceStrikeAuth.user) authUser = SpaceStrikeAuth.user();
+    } catch (e) {}
+    if (!name && authUser) {
+        name = (authUser.displayName || (authUser.email ? authUser.email.split("@")[0] : "") || "").toString();
+    }
+    if (name) {
+        pilotLabel.textContent = "PILOTO // " + String(name).toUpperCase();
+    } else if (authUser) {
+        pilotLabel.textContent = "CUENTA CONECTADA";
+    } else {
+        pilotLabel.textContent = "SIN REGISTRO";
+    }
+    // Botón Google: mostrar estado de cualquier login (también correo)
+    try {
+        if (googleAuthButton && authUser) {
+            var label = authUser.email ? authUser.email.split("@")[0].toUpperCase() : "ONLINE";
+            googleAuthButton.textContent = "☁ " + label;
+        }
+    } catch (e2) {}
 }
 
 function isGoogleLoggedIn() {
@@ -558,7 +578,7 @@ function ensureGoogleAuth(callback) {
         return;
     }
     if (!window.SpaceStrikeAuth || !SpaceStrikeAuth.signInGoogle) {
-        alert("Debes iniciar sesión con Google para guardar tu progreso.\nEl módulo de auth no cargó; recarga la página.");
+        alert("Inicia sesión (Google o correo) para guardar tu progreso.\nSi el módulo no cargó, recarga la página.");
         return;
     }
     if (googleAuthButton) googleAuthButton.disabled = true;
