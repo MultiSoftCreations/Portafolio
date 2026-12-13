@@ -1,4 +1,4 @@
-/* CiberNodo v0.2 — Red por puertos y rutas (árbol desde el núcleo) */
+/* CiberNodo v0.3 — Red por puertos, desconectar, auto-conexión */
 (function () {
   "use strict";
 
@@ -63,11 +63,11 @@
     };
     var access1 = {
       id: uid(), type: "access", x: -220, y: 160, level: 1,
-      hp: 30, maxHp: 30, owner: "player", buildEnd: 0, charge: 0, maxCharge: 40, infected: false
+      hp: 30, maxHp: 30, owner: "player", buildEnd: 0, charge: 0, maxCharge: 0, infected: false
     };
     var access2 = {
       id: uid(), type: "access", x: 220, y: 160, level: 1,
-      hp: 30, maxHp: 30, owner: "player", buildEnd: 0, charge: 0, maxCharge: 40, infected: false
+      hp: 30, maxHp: 30, owner: "player", buildEnd: 0, charge: 0, maxCharge: 0, infected: false
     };
     var av1 = {
       id: uid(), type: "antivirus", x: -100, y: 70, level: 1,
@@ -86,7 +86,7 @@
       ],
       limits: limits,
       power: 0,
-      version: 2
+      version: 3
     };
     calcPower(net);
     return net;
@@ -147,43 +147,6 @@
     return { ok: true };
   }
 
-  function addNode(net, type, x, y) {
-    if (!canAddNode(net)) return null;
-    if (!NODE_TYPES[type] || !NODE_TYPES[type].canBuild) type = "empty";
-    var n = {
-      id: uid(), type: type, x: x, y: y, level: 1,
-      hp: 45, maxHp: 45, owner: "player", buildEnd: Date.now() + 8000,
-      charge: 0,
-      maxCharge: (type === "antivirus" || type === "antivirus_strong") ? 100 : 60,
-      infected: false,
-      storage: (type === "resource" || type === "vault") ? { money: 0, bits: 0 } : undefined
-    };
-    net.nodes.push(n);
-    return n;
-  }
-
-  function removeNode(net, id) {
-    if (id === "core") return false;
-    var node = findNode(net, id);
-    if (!node || node.type === "access") return false;
-    net.nodes = net.nodes.filter(function (n) { return n.id !== id; });
-    net.links = net.links.filter(function (L) { return L.a !== id && L.b !== id; });
-    return true;
-  }
-
-  function addLink(net, a, b) {
-    var check = canLink(net, a, b);
-    if (!check.ok) return check;
-    net.links.push({ a: a, b: b });
-    return { ok: true };
-  }
-
-  function removeLink(net, a, b) {
-    net.links = net.links.filter(function (L) {
-      return !((L.a === a && L.b === b) || (L.a === b && L.b === a));
-    });
-  }
-
   function shortestPath(net, fromId, toId) {
     if (fromId === toId) return { dist: 0, path: [fromId] };
     var q = [fromId];
@@ -213,6 +176,119 @@
       }
     }
     return { dist: -1, path: [] };
+  }
+
+  // ¿Todos los nodos (excepto accesos sin conectar aún) tienen ruta al núcleo?
+  function allConnectedToCore(net) {
+    for (var i = 0; i < net.nodes.length; i++) {
+      var n = net.nodes[i];
+      if (n.type === "access" && usedPorts(net, n.id) === 0) continue; // acceso aún no cableado
+      if (shortestPath(net, n.id, "core").dist < 0) return false;
+    }
+    return true;
+  }
+
+  // Nodo con puerto libre más cercano al punto (x,y); prioriza núcleo
+  function findAttachTarget(net, x, y) {
+    if (freePorts(net, "core") > 0) return "core";
+    var best = null;
+    var bestD = 1e12;
+    net.nodes.forEach(function (n) {
+      if (n.type === "access") return;
+      if (freePorts(net, n.id) <= 0) return;
+      if (shortestPath(net, n.id, "core").dist < 0) return;
+      var d = Math.hypot((n.x || 0) - x, (n.y || 0) - y);
+      if (d < bestD) { bestD = d; best = n.id; }
+    });
+    return best;
+  }
+
+  function addNode(net, type, x, y) {
+    if (!canAddNode(net)) return null;
+    if (!NODE_TYPES[type] || !NODE_TYPES[type].canBuild) type = "empty";
+    var n = {
+      id: uid(), type: type, x: x, y: y, level: 1,
+      hp: 45, maxHp: 45, owner: "player", buildEnd: Date.now() + 8000,
+      charge: 0,
+      maxCharge: (type === "antivirus" || type === "antivirus_strong") ? 100 : 60,
+      infected: false,
+      storage: (type === "resource" || type === "vault") ? { money: 0, bits: 0 } : undefined
+    };
+    net.nodes.push(n);
+    // Auto-conectar
+    var target = findAttachTarget(net, x, y);
+    if (target) {
+      var chk = canLink(net, n.id, target);
+      if (chk.ok) net.links.push({ a: n.id, b: target });
+    }
+    return n;
+  }
+
+  function removeNode(net, id) {
+    if (id === "core") return false;
+    var node = findNode(net, id);
+    if (!node || node.type === "access") return false;
+    net.nodes = net.nodes.filter(function (n) { return n.id !== id; });
+    net.links = net.links.filter(function (L) { return L.a !== id && L.b !== id; });
+    return true;
+  }
+
+  function addLink(net, a, b) {
+    var check = canLink(net, a, b);
+    if (!check.ok) return check;
+    net.links.push({ a: a, b: b });
+    return { ok: true };
+  }
+
+  // Quitar enlace solo si nadie queda aislado del núcleo
+  function removeLinkSafe(net, a, b) {
+    if (!areLinked(net, a, b)) return { ok: false, error: "No hay enlace" };
+    // Simular
+    var backup = net.links.slice();
+    net.links = net.links.filter(function (L) {
+      return !((L.a === a && L.b === b) || (L.a === b && L.b === a));
+    });
+    // Accesos pueden quedar sin conexión temporalmente; el resto no
+    var isolated = [];
+    net.nodes.forEach(function (n) {
+      if (n.id === "core") return;
+      if (n.type === "access") return;
+      if (shortestPath(net, n.id, "core").dist < 0) isolated.push(n.id);
+    });
+    if (isolated.length) {
+      net.links = backup;
+      return { ok: false, error: "Dejaría nodos sin ruta al núcleo" };
+    }
+    return { ok: true };
+  }
+
+  function removeLink(net, a, b) {
+    return removeLinkSafe(net, a, b);
+  }
+
+  // Hit-test de enlace cerca de un punto mundo
+  function hitLink(net, wx, wy, threshold) {
+    threshold = threshold || 14;
+    var best = null;
+    var bestD = threshold;
+    if (!net.links) return null;
+    for (var i = 0; i < net.links.length; i++) {
+      var L = net.links[i];
+      var a = findNode(net, L.a);
+      var b = findNode(net, L.b);
+      if (!a || !b) continue;
+      // Distancia punto-segmento
+      var dx = b.x - a.x, dy = b.y - a.y;
+      var len2 = dx * dx + dy * dy;
+      var t = len2 < 1e-6 ? 0 : Math.max(0, Math.min(1, ((wx - a.x) * dx + (wy - a.y) * dy) / len2));
+      var px = a.x + t * dx, py = a.y + t * dy;
+      var d = Math.hypot(wx - px, wy - py);
+      if (d < bestD) {
+        bestD = d;
+        best = { a: L.a, b: L.b, dist: d };
+      }
+    }
+    return best;
   }
 
   function accessWarnings(net) {
@@ -253,7 +329,7 @@
 
   function migrateNetwork(data) {
     if (!data || !data.nodes) return createEmptyNetwork(1);
-    if (data.version >= 2) return data;
+    if (data.version >= 3) return data;
     data.nodes.forEach(function (n) {
       if (n.type === "defense") n.type = "turret";
       if (n.type === "program") n.type = "compiler";
@@ -261,9 +337,10 @@
       if (typeof n.maxCharge !== "number") {
         n.maxCharge = (n.type === "antivirus" || n.type === "antivirus_strong") ? 100 : 60;
       }
+      if (n.type === "access") n.maxCharge = 0;
       if (typeof n.infected !== "boolean") n.infected = false;
     });
-    data.version = 2;
+    data.version = 3;
     data.limits = getLimits(data.coreLevel || 1);
     calcPower(data);
     return data;
@@ -291,8 +368,8 @@
         id: uid(), type: type, x: x, y: y, level: lvl || 1,
         hp: 40 + (lvl || 1) * 12, maxHp: 40 + (lvl || 1) * 12,
         owner: "ai", buildEnd: 0,
-        charge: type.indexOf("antivirus") >= 0 ? 50 : 20,
-        maxCharge: 80, infected: false
+        charge: type.indexOf("antivirus") >= 0 ? 30 : 20,
+        maxCharge: type === "access" ? 0 : 80, infected: false
       };
       nodes.push(n);
       return n;
@@ -312,6 +389,11 @@
     links.push({ a: avR.id, b: empR.id });
     links.push({ a: empR.id, b: accR.id });
 
+    // Segundo antivirus conectado al primero (cura mutua)
+    if (difficulty >= 2) {
+      links.push({ a: avL.id, b: avR.id });
+    }
+
     if (difficulty >= 2) {
       var vault = add("vault", 0, -90, difficulty);
       links.push({ a: "core", b: vault.id });
@@ -327,7 +409,7 @@
       links.push({ a: av3.id, b: acc3.id });
     }
 
-    var net = { coreLevel: coreLevel, nodes: nodes, links: links, limits: limits, power: 0, version: 2 };
+    var net = { coreLevel: coreLevel, nodes: nodes, links: links, limits: limits, power: 0, version: 3 };
     calcPower(net);
     return net;
   }
@@ -349,8 +431,11 @@
     removeNode: removeNode,
     addLink: addLink,
     removeLink: removeLink,
+    removeLinkSafe: removeLinkSafe,
+    hitLink: hitLink,
     shortestPath: shortestPath,
     accessWarnings: accessWarnings,
+    findAttachTarget: findAttachTarget,
     calcPower: calcPower,
     serialize: serialize,
     deserialize: deserialize,

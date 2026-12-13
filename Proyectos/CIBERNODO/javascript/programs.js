@@ -1,93 +1,27 @@
-/* CiberNodo — Programas (nombres de casa, simulación pura) */
+/* CiberNodo v0.3 — Programas + biblioteca */
 (function () {
   "use strict";
 
-  // Ataque
   var ATTACK = {
     pulso: {
-      id: "pulso",
-      name: "Pulso",
-      type: "attack",
+      id: "pulso", name: "Pulso", type: "attack",
       desc: "Daño directo concentrado.",
-      baseCost: 40,
-      baseTime: 4,       // segundos de instalación
-      baseForce: 28,
-      baseHp: 40,
-      color: "#e74c3c"
+      baseCost: 40, baseBits: 0, baseTime: 4, baseForce: 28, baseHp: 40, color: "#e74c3c"
     },
     enjambre: {
-      id: "enjambre",
-      name: "Enjambre",
-      type: "attack",
+      id: "enjambre", name: "Enjambre", type: "attack",
       desc: "Muchos programas débiles.",
-      baseCost: 55,
-      baseTime: 6,
-      baseForce: 12,
-      baseHp: 22,
-      swarm: 4,
-      color: "#f39c12"
+      baseCost: 55, baseBits: 2, baseTime: 6, baseForce: 12, baseHp: 22, swarm: 4, color: "#f39c12"
     },
     ariete: {
-      id: "ariete",
-      name: "Ariete",
-      type: "attack",
+      id: "ariete", name: "Ariete", type: "attack",
       desc: "Fuerte y lento.",
-      baseCost: 90,
-      baseTime: 10,
-      baseForce: 55,
-      baseHp: 80,
-      color: "#8e44ad"
+      baseCost: 90, baseBits: 4, baseTime: 10, baseForce: 55, baseHp: 80, color: "#8e44ad"
     },
     sigilo: {
-      id: "sigilo",
-      name: "Sigilo",
-      type: "attack",
-      desc: "Tarda en ser detectado por defensas.",
-      baseCost: 70,
-      baseTime: 7,
-      baseForce: 22,
-      baseHp: 35,
-      stealthSeconds: 8,
-      color: "#1abc9c"
-    }
-  };
-
-  // Defensa / pasivos
-  var DEFENSE = {
-    firewall: {
-      id: "firewall",
-      name: "Firewall",
-      type: "defense",
-      desc: "Daña atacantes conectados.",
-      baseCost: 60,
-      baseTime: 8,
-      baseForce: 18,
-      baseHp: 60,
-      color: "#3498db"
-    },
-    centinela: {
-      id: "centinela",
-      name: "Centinela",
-      type: "defense",
-      desc: "Protege nodos vecinos.",
-      baseCost: 80,
-      baseTime: 9,
-      baseForce: 10,
-      baseHp: 50,
-      protectNeighbors: true,
-      color: "#2ecc71"
-    },
-    trampa: {
-      id: "trampa",
-      name: "Trampa",
-      type: "defense",
-      desc: "Explota al ser capturada.",
-      baseCost: 45,
-      baseTime: 5,
-      baseForce: 40,
-      baseHp: 15,
-      explodeOnCapture: true,
-      color: "#e67e22"
+      id: "sigilo", name: "Sigilo", type: "attack",
+      desc: "Tarda en ser detectado.",
+      baseCost: 70, baseBits: 3, baseTime: 7, baseForce: 22, baseHp: 35, stealthSeconds: 8, color: "#1abc9c"
     }
   };
 
@@ -104,6 +38,7 @@
       type: def.type,
       level: level,
       cost: scale(def.baseCost, level),
+      bitsCost: scale(def.baseBits || 0, level),
       installTime: Math.max(2, Math.round(def.baseTime * (1 - (level - 1) * 0.06))),
       force: scale(def.baseForce, level),
       hp: scale(def.baseHp, level),
@@ -111,32 +46,96 @@
       color: def.color,
       stealthSeconds: def.stealthSeconds || 0,
       swarm: def.swarm || 0,
-      protectNeighbors: !!def.protectNeighbors,
-      explodeOnCapture: !!def.explodeOnCapture,
-      installedAt: 0,
-      targetNodeId: null
+      compileTime: Math.max(3, Math.round((def.baseTime || 5) * 1.5 * (1 + (level - 1) * 0.15))),
+      uid: "p_" + Math.random().toString(36).slice(2, 9)
     };
+  }
+
+  function libraryCap(level) {
+    level = Math.max(1, level || 1);
+    return 15 + level * 5; // Nv1=20, Nv2=25, Nv3=30
   }
 
   function getAttackList() {
     return Object.keys(ATTACK).map(function (k) { return ATTACK[k]; });
   }
 
-  function getDefenseList() {
-    return Object.keys(DEFENSE).map(function (k) { return DEFENSE[k]; });
+  function getById(id) {
+    return ATTACK[id] || null;
   }
 
-  function getById(id) {
-    return ATTACK[id] || DEFENSE[id] || null;
+  // Biblioteca en profile: profile.library = [{id, name, level, force, hp, maxHp, ...}]
+  function ensureLibrary(profile) {
+    if (!profile.library) profile.library = [];
+    if (!profile.libraryLevel) profile.libraryLevel = 1;
+    return profile;
+  }
+
+  function libraryCount(profile) {
+    ensureLibrary(profile);
+    return profile.library.length;
+  }
+
+  function canCompile(profile) {
+    ensureLibrary(profile);
+    return profile.library.length < libraryCap(profile.libraryLevel);
+  }
+
+  function addToLibrary(profile, instance) {
+    ensureLibrary(profile);
+    if (profile.library.length >= libraryCap(profile.libraryLevel)) {
+      return { ok: false, error: "Biblioteca llena (" + libraryCap(profile.libraryLevel) + ")" };
+    }
+    var entry = {
+      uid: instance.uid || ("p_" + Math.random().toString(36).slice(2, 9)),
+      id: instance.id,
+      name: instance.name,
+      level: instance.level || 1,
+      force: instance.force,
+      hp: instance.maxHp || instance.hp,
+      maxHp: instance.maxHp || instance.hp,
+      installTime: instance.installTime,
+      stealthSeconds: instance.stealthSeconds || 0,
+      swarm: instance.swarm || 0,
+      color: instance.color
+    };
+    profile.library.push(entry);
+    return { ok: true, entry: entry };
+  }
+
+  function takeFromLibrary(profile, uid) {
+    ensureLibrary(profile);
+    var idx = -1;
+    for (var i = 0; i < profile.library.length; i++) {
+      if (profile.library[i].uid === uid) { idx = i; break; }
+    }
+    if (idx < 0) {
+      // fallback: primer programa del tipo si se pasa id de tipo
+      for (var j = 0; j < profile.library.length; j++) {
+        if (profile.library[j].id === uid) { idx = j; break; }
+      }
+    }
+    if (idx < 0) return null;
+    return profile.library.splice(idx, 1)[0];
+  }
+
+  function countByType(profile, typeId) {
+    ensureLibrary(profile);
+    return profile.library.filter(function (p) { return p.id === typeId; }).length;
   }
 
   window.CiberPrograms = {
     ATTACK: ATTACK,
-    DEFENSE: DEFENSE,
     createInstance: createInstance,
     getAttackList: getAttackList,
-    getDefenseList: getDefenseList,
     getById: getById,
-    scale: scale
+    scale: scale,
+    libraryCap: libraryCap,
+    ensureLibrary: ensureLibrary,
+    libraryCount: libraryCount,
+    canCompile: canCompile,
+    addToLibrary: addToLibrary,
+    takeFromLibrary: takeFromLibrary,
+    countByType: countByType
   };
 })();

@@ -1,4 +1,4 @@
-/* CiberNodo v0.2 — Ataque por rutas + infección / recuperación */
+/* CiberNodo v0.3 — Rutas, puertos de ataque, AV no se auto-carga, acceso invulnerable */
 (function () {
   "use strict";
 
@@ -7,7 +7,7 @@
   var PACKET_INTERVAL = 0.55;
   var PACKET_CHARGE = 6;
   var CHARGE_DECAY = 2.5;
-  var RECOVERY_RATE = 12;
+  var RECOVERY_RATE = 14;
 
   function createAttackState(targetNet, entryAccessId) {
     var net = JSON.parse(JSON.stringify(targetNet));
@@ -16,17 +16,17 @@
       n.infected = false;
       n.captureProgress = 0;
       if (typeof n.charge !== "number") n.charge = 0;
-      if (typeof n.maxCharge !== "number") n.maxCharge = 80;
+      if (n.type === "access") { n.maxCharge = 0; n.charge = 0; }
+      else if (typeof n.maxCharge !== "number") n.maxCharge = 80;
     });
 
     var access = CiberNetwork.findNode(net, entryAccessId);
     if (!access || access.type !== "access") {
       access = net.nodes.find(function (n) { return n.type === "access"; });
     }
+    // Acceso es puerta: se "usa" pero no se infecta como nodo de botín
     if (access) {
-      access.infected = true;
-      access.owner = "attacker";
-      access.captureProgress = 100;
+      access._entryOpen = true;
     }
 
     return {
@@ -40,9 +40,9 @@
       packetTimer: 0,
       lootMoney: 0,
       lootBits: 0,
-      nodesInfected: access ? 1 : 0,
+      nodesInfected: 0,
       status: "running",
-      log: ["Entrada por punto de acceso."]
+      log: ["Entrada por punto de acceso (puerta)."]
     };
   }
 
@@ -50,17 +50,45 @@
     return state.net.nodes.filter(function (n) { return n.infected; }).map(function (n) { return n.id; });
   }
 
+  // Desde entrada: vecinos del acceso (no el acceso) son el primer salto
+  // Desde nodos infectados (incl. núcleo): vecinos no infectados
   function canDeployOn(state, nodeId) {
     var node = CiberNetwork.findNode(state.net, nodeId);
-    if (!node || node.infected) return false;
+    if (!node) return false;
+    if (node.type === "access") return false; // nunca se ataca el acceso
+    if (node.infected) return false;
+
     var infected = getInfectedIds(state);
     var neigh = CiberNetwork.neighbors(state.net, nodeId);
-    return neigh.some(function (id) { return infected.indexOf(id) !== -1; });
+
+    // Primer salto: conectado al acceso de entrada
+    if (state.entryId) {
+      var entryNeigh = CiberNetwork.neighbors(state.net, state.entryId);
+      if (entryNeigh.indexOf(nodeId) !== -1) return true;
+    }
+    // Desde cualquier infectado
+    if (neigh.some(function (id) { return infected.indexOf(id) !== -1; })) return true;
+    // Núcleo infectado permite sus vecinos (ya cubierto por infected)
+    return false;
+  }
+
+  function programsOnNode(state, nodeId) {
+    return state.programs.filter(function (p) {
+      return !p.done && p.targetNodeId === nodeId;
+    }).length;
   }
 
   function deployProgram(state, programInstance, nodeId) {
     if (state.status !== "running") return { ok: false, error: "Ataque terminado" };
+    var node = CiberNetwork.findNode(state.net, nodeId);
+    if (!node) return { ok: false, error: "Nodo inválido" };
+    if (node.type === "access") return { ok: false, error: "El acceso no se puede atacar" };
     if (!canDeployOn(state, nodeId)) return { ok: false, error: "Nodo no alcanzable por ruta" };
+
+    var maxProg = CiberNetwork.portsOf(node);
+    if (programsOnNode(state, nodeId) >= maxProg) {
+      return { ok: false, error: "Puertos de ataque llenos (" + maxProg + ")" };
+    }
 
     var inst = Object.assign({}, programInstance);
     inst.targetNodeId = nodeId;
@@ -82,21 +110,26 @@
       if (av.infected) return;
       if (av.type !== "antivirus" && av.type !== "antivirus_strong") return;
       if (av.buildEnd && av.buildEnd > Date.now()) return;
+      var power = PACKET_CHARGE * (av.level || 1) * (av.type === "antivirus_strong" ? 1.25 : 1);
       var neigh = CiberNetwork.neighbors(state.net, av.id);
       neigh.forEach(function (nid) {
         var target = CiberNetwork.findNode(state.net, nid);
-        if (!target || target.infected) return;
+        if (!target) return;
+        // Acceso no recibe carga; AV no se carga a sí mismo (nid !== av)
+        if (target.type === "access") return;
+        if (target.id === av.id) return;
         state.packets.push({
-          from: av.id,
-          to: nid,
-          fx: av.x,
-          fy: av.y,
-          tx: target.x,
-          ty: target.y,
-          progress: 0,
-          speed: 1.8
+          from: av.id, to: nid,
+          fx: av.x, fy: av.y, tx: target.x, ty: target.y,
+          progress: 0, speed: 1.8, charge: power
         });
-        target.charge = Math.min(target.maxCharge || 80, (target.charge || 0) + PACKET_CHARGE * 0.35);
+        // Carga parcial al enviar
+        if (!target.infected) {
+          target.charge = Math.min(target.maxCharge || 80, (target.charge || 0) + power * 0.3);
+        } else {
+          // Curar infectados (recuperación por paquetes)
+          target.charge = Math.min(target.maxCharge || 100, (target.charge || 0) + power * 0.5);
+        }
       });
     });
   }
@@ -107,8 +140,18 @@
       p.progress += (p.speed || 1.5) * dt;
       if (p.progress >= 1) {
         var target = CiberNetwork.findNode(state.net, p.to);
-        if (target && !target.infected) {
-          target.charge = Math.min(target.maxCharge || 80, (target.charge || 0) + PACKET_CHARGE);
+        if (target && target.type !== "access") {
+          var add = p.charge || PACKET_CHARGE;
+          target.charge = Math.min(target.maxCharge || 80, (target.charge || 0) + add * 0.7);
+          // Si infectado y carga alta → curar
+          if (target.infected && target.charge >= (target.maxCharge || 80) * 0.9) {
+            target.infected = false;
+            target.owner = "ai";
+            target.captureProgress = 0;
+            target.charge = (target.maxCharge || 80) * 0.4;
+            state.nodesInfected = Math.max(0, state.nodesInfected - 1);
+            state.log.push((target.type === "core" ? "Núcleo" : "Nodo") + " curado por antivirus.");
+          }
         }
       } else {
         remain.push(p);
@@ -118,6 +161,7 @@
   }
 
   function defenseDps(state, node) {
+    if (node.type === "access") return 0;
     var dps = 0;
     if ((node.charge || 0) > 5) {
       dps += 10 + (node.charge / 10);
@@ -127,31 +171,12 @@
       var dn = CiberNetwork.findNode(state.net, nid);
       if (!dn || dn.infected) return;
       if (dn.type === "turret") dps += 14 * (dn.level || 1);
-      if (dn.type === "antivirus" || dn.type === "antivirus_strong") dps += 6 * (dn.level || 1);
+      // AV en el nodo o vecino aporta daño pero el AV no se auto-buffa por charge propia
+      if ((dn.type === "antivirus" || dn.type === "antivirus_strong") && dn.id !== node.id) {
+        dps += 6 * (dn.level || 1);
+      }
     });
     return dps;
-  }
-
-  function tryRecoverCore(state, dt) {
-    var core = CiberNetwork.findNode(state.net, "core");
-    if (!core || !core.infected) return;
-    var cleanAV = state.net.nodes.filter(function (n) {
-      return !n.infected && (n.type === "antivirus" || n.type === "antivirus_strong");
-    });
-    if (!cleanAV.length) return;
-    var canReach = cleanAV.some(function (av) {
-      return CiberNetwork.shortestPath(state.net, av.id, "core").dist >= 0;
-    });
-    if (!canReach) return;
-    core.charge = (core.charge || 0) + RECOVERY_RATE * dt;
-    if (core.charge >= (core.maxCharge || 100) * 0.85) {
-      core.infected = false;
-      core.owner = "ai";
-      core.captureProgress = 0;
-      core.charge = (core.maxCharge || 100) * 0.5;
-      state.nodesInfected = Math.max(0, state.nodesInfected - 1);
-      state.log.push("Núcleo recuperado por antivirus.");
-    }
   }
 
   function tickDt(state, dt) {
@@ -180,8 +205,9 @@
     spawnPackets(state, dt);
     tickPackets(state, dt);
 
+    // Decay carga (no accesos)
     state.net.nodes.forEach(function (n) {
-      if (n.infected) return;
+      if (n.type === "access" || n.infected) return;
       var fed = false;
       CiberNetwork.neighbors(state.net, n.id).forEach(function (nid) {
         var av = CiberNetwork.findNode(state.net, nid);
@@ -196,15 +222,13 @@
       if (p.readyAt && now < p.readyAt) return;
       if (p.done) return;
       var node = CiberNetwork.findNode(state.net, p.targetNodeId);
-      if (!node || node.infected) {
+      if (!node || node.infected || node.type === "access") {
         p.done = true;
         return;
       }
 
       var dps = defenseDps(state, node);
-      if (p.stealthSeconds && (now - p.installedAt) / 1000 < p.stealthSeconds) {
-        dps *= 0.3;
-      }
+      if (p.stealthSeconds && (now - p.installedAt) / 1000 < p.stealthSeconds) dps *= 0.3;
       p.hp -= dps * dt;
       if (p.hp <= 0) {
         p.done = true;
@@ -238,13 +262,12 @@
         if (wasCore) {
           state.lootMoney += 100;
           state.lootBits += 20;
-          state.log.push("Núcleo caído — la red intenta recuperar.");
+          state.log.push("Núcleo caído — puedes desplegar desde él. La red intenta recuperar.");
         }
       }
     });
 
     state.programs = state.programs.filter(function (p) { return !p.done; });
-    tryRecoverCore(state, dt);
 
     var allInfected = state.net.nodes.every(function (n) {
       return n.type === "access" || n.infected;
@@ -269,6 +292,7 @@
     createAttackState: createAttackState,
     canDeployOn: canDeployOn,
     deployProgram: deployProgram,
+    programsOnNode: programsOnNode,
     tickDt: tickDt,
     getTimeLeft: getTimeLeft,
     getSecurityLeft: getSecurityLeft,

@@ -16,7 +16,7 @@
         <span id="hudMoney">—</span>
         <span id="hudBits">—</span>
         <span id="hudPower">—</span>
-        <span id="hudWanted">—</span>
+        <span id="hudLib">—</span>
       </div>
       <div class="auth-btns">
         <span id="userLabel">Sin sesión</span>
@@ -31,7 +31,7 @@
 
     <div id="buildPanel" class="panel" style="display:none">
       <div id="warnInfo"></div>
-      <div id="nodeInfo"><p>Toca un nodo o construye. Conecta por puertos.</p></div>
+      <div id="nodeInfo"><p>Toca nodo o línea. Nodos nacen conectados al núcleo.</p></div>
       <div class="panel-row">
         <button type="button" id="btnAddAntivirus">+ Antivirus</button>
         <button type="button" id="btnAddTurret">+ Torreta</button>
@@ -46,18 +46,21 @@
       </div>
       <div class="panel-row">
         <button type="button" id="btnDelete" class="danger">Eliminar</button>
+        <button type="button" id="btnCompile" class="secondary">Compilar</button>
         <button type="button" id="btnCode" class="secondary">Código</button>
       </div>
+      <div id="libInfo" style="font-size:0.78rem;color:#7a8a9a"></div>
     </div>
 
     <div id="worldPanel" class="panel" style="display:none">
-      <p style="margin:0 0 6px;font-size:0.85rem;color:#7a8a9a">Redes de la máquina · rutas con antivirus</p>
+      <p style="margin:0 0 6px;font-size:0.85rem;color:#7a8a9a">Redes de la máquina</p>
       <div id="worldList"></div>
     </div>
 
     <div id="attackPanel" class="panel" style="display:none">
       <div id="attackTimer">Reinicio —</div>
       <div id="attackLoot">Botín: —</div>
+      <div id="attackLib" style="font-size:0.8rem;color:#7a8a9a">Biblioteca: —</div>
       <div class="panel-row">
         <button type="button" class="prog-btn active" id="prog_pulso">Pulso</button>
         <button type="button" class="prog-btn" id="prog_enjambre">Enjambre</button>

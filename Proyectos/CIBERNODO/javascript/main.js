@@ -1,11 +1,10 @@
-/* CiberNodo v0.2 — Main: puertos, paquetes, paleta oscura */
+/* CiberNodo v0.3 — Desconectar, biblioteca, puertos de ataque */
 (function () {
   "use strict";
 
   var canvas, ctx;
   var W = 0, H = 0;
   var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-
   var cam = { x: 0, y: 0, zoom: 1 };
   var dragging = false;
   var dragNode = null;
@@ -23,6 +22,7 @@
   var messageTimer = 0;
   var lastSave = 0;
   var lastTick = Date.now();
+  var compiling = null; // { end, def, level }
 
   function showMsg(txt, ms) {
     message = txt;
@@ -35,7 +35,6 @@
     ctx = canvas.getContext("2d");
     resize();
     window.addEventListener("resize", resize);
-
     canvas.addEventListener("mousedown", onPointerDown);
     canvas.addEventListener("mousemove", onPointerMove);
     canvas.addEventListener("mouseup", onPointerUp);
@@ -44,47 +43,32 @@
     canvas.addEventListener("touchstart", onTouchStart, { passive: false });
     canvas.addEventListener("touchmove", onTouchMove, { passive: false });
     canvas.addEventListener("touchend", onTouchEnd);
-
     bindUI();
 
     window.__onCiberAuthChange = function (u) {
       updateAuthUI(u);
       var modal = document.getElementById("authModal");
       if (modal) modal.classList.remove("open");
-
       if (u) {
         CiberAuth.pullProfile().then(function (p) {
-          profile = p || CiberAuth.getProfile();
-          if (!profile) {
-            profile = {
-              uid: u.uid, email: u.email || "", displayName: u.displayName || "Operador",
-              money: 500, bits: 50, moneyCap: 10000, bitsCap: 2000, wanted: 0, coreLevel: 1,
-              network: null, lastResourceTick: Date.now(), testMode: false, version: 1
-            };
-          }
-          if (profile.network) {
-            network = CiberNetwork.deserialize(profile.network);
-          } else {
-            network = CiberNetwork.createEmptyNetwork(1);
-          }
+          profile = p || CiberAuth.getProfile() || defaultProfile(u);
+          CiberPrograms.ensureLibrary(profile);
+          if (profile.network) network = CiberNetwork.deserialize(profile.network);
+          else network = CiberNetwork.createEmptyNetwork(1);
           CiberNetwork.calcPower(network);
           generateAITargets();
-          showMsg(profile._localOnly
-            ? "Sesión OK (modo local: revisa reglas Firestore CIBERNODO)"
-            : "Red v0.2 lista. Conecta por puertos.");
+          showMsg(profile._localOnly ? "Sesión local (revisa reglas CIBERNODO)" : "Red v0.3 lista");
           requestSave();
           updateHUD();
           updateWarnings();
+          updateLibInfo();
         }).catch(function () {
-          profile = {
-            uid: u.uid, email: u.email || "", displayName: u.displayName || "Operador",
-            money: 500, bits: 50, moneyCap: 10000, bitsCap: 2000, wanted: 0, coreLevel: 1,
-            network: null, lastResourceTick: Date.now(), testMode: false, version: 1, _localOnly: true
-          };
+          profile = defaultProfile(u);
+          profile._localOnly = true;
+          CiberPrograms.ensureLibrary(profile);
           network = CiberNetwork.createEmptyNetwork(1);
-          CiberNetwork.calcPower(network);
           generateAITargets();
-          showMsg("Sesión OK (modo local)");
+          showMsg("Sesión local");
           updateHUD();
         });
       } else {
@@ -92,26 +76,30 @@
         network = null;
       }
     };
-
     CiberAuth.init();
     requestAnimationFrame(loop);
   }
 
+  function defaultProfile(u) {
+    return {
+      uid: u.uid, email: u.email || "", displayName: u.displayName || "Operador",
+      money: 500, bits: 50, moneyCap: 10000, bitsCap: 2000, wanted: 0, coreLevel: 1,
+      network: null, lastResourceTick: Date.now(), testMode: false, version: 1,
+      library: [], libraryLevel: 1
+    };
+  }
+
   function resize() {
     var wrap = document.getElementById("canvasWrap");
-    W = wrap.clientWidth;
-    H = wrap.clientHeight;
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
-    canvas.style.width = W + "px";
-    canvas.style.height = H + "px";
+    W = wrap.clientWidth; H = wrap.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.style.width = W + "px"; canvas.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
   function screenToWorld(sx, sy) {
     return { x: (sx - W / 2) / cam.zoom + cam.x, y: (sy - H / 2) / cam.zoom + cam.y };
   }
-
   function worldToScreen(wx, wy) {
     return { x: (wx - cam.x) * cam.zoom + W / 2, y: (wy - cam.y) * cam.zoom + H / 2 };
   }
@@ -125,12 +113,10 @@
     handleMove(e.clientX - rect.left, e.clientY - rect.top);
   }
   function onPointerUp() { handleUp(); }
-
   function onWheel(e) {
     e.preventDefault();
     cam.zoom = Math.max(0.35, Math.min(2.8, cam.zoom * (e.deltaY > 0 ? 0.9 : 1.1)));
   }
-
   function onTouchStart(e) {
     e.preventDefault();
     if (e.touches.length === 1) {
@@ -143,7 +129,6 @@
       lastTouch = { pinch: d, zoom: cam.zoom };
     }
   }
-
   function onTouchMove(e) {
     e.preventDefault();
     if (e.touches.length === 1 && lastTouch && !lastTouch.pinch) {
@@ -160,10 +145,7 @@
       cam.zoom = Math.max(0.35, Math.min(2.8, lastTouch.zoom * (d / lastTouch.pinch)));
     }
   }
-
-  function onTouchEnd(e) {
-    if (e.touches.length === 0) handleUp();
-  }
+  function onTouchEnd(e) { if (e.touches.length === 0) handleUp(); }
 
   function hitNode(wx, wy, net) {
     if (!net) return null;
@@ -182,11 +164,11 @@
     var node = hitNode(w.x, w.y, net);
     dragging = true;
 
+    // Modo conectar
     if (linkFrom && mode === "build" && node) {
       var res = CiberNetwork.addLink(network, linkFrom, node.id);
       if (res.ok) {
         showMsg("Conexión creada");
-        // Advertencia acceso→núcleo
         var a = CiberNetwork.findNode(network, linkFrom);
         var b = node;
         if ((a && a.type === "access" && b.id === "core") || (b.type === "access" && linkFrom === "core")) {
@@ -194,12 +176,28 @@
         }
         requestSave();
         updateWarnings();
-      } else {
-        showMsg(res.error || "No se pudo conectar");
-      }
+      } else showMsg(res.error || "No se pudo conectar");
       linkFrom = null;
       dragging = false;
       return;
+    }
+
+    // Tocar línea para desconectar (solo build, si no hay nodo)
+    if (mode === "build" && !node && network) {
+      var hit = CiberNetwork.hitLink(network, w.x, w.y, 16 / cam.zoom);
+      if (hit) {
+        var rm = CiberNetwork.removeLinkSafe(network, hit.a, hit.b);
+        if (rm.ok) {
+          showMsg("Enlace desconectado");
+          requestSave();
+          updateWarnings();
+          updateNodePanel();
+        } else {
+          showMsg(rm.error || "No se puede desconectar");
+        }
+        dragging = false;
+        return;
+      }
     }
 
     if (mode === "build" && node) {
@@ -208,17 +206,33 @@
       updateNodePanel();
     } else if (mode === "attack" && attackState) {
       selectedNode = node;
-      if (node && CiberAttack.canDeployOn(attackState, node.id)) {
-        var def = CiberPrograms.getById(selectedProgram);
-        if (def) {
-          var inst = CiberPrograms.createInstance(def, 1);
-          var cost = inst.cost;
-          if (profile && (profile.testMode || (profile.money || 0) >= cost)) {
-            if (!profile.testMode) profile.money -= cost;
+      if (node) {
+        // Tomar de biblioteca el tipo seleccionado
+        if (!profile || !CiberPrograms.libraryCount(profile)) {
+          showMsg("Biblioteca vacía — compila programas");
+        } else {
+          var entry = CiberPrograms.takeFromLibrary(profile, selectedProgram);
+          if (!entry) {
+            showMsg("No tienes " + selectedProgram + " en biblioteca");
+          } else {
+            var inst = {
+              id: entry.id, name: entry.name, level: entry.level,
+              force: entry.force, hp: entry.hp, maxHp: entry.maxHp,
+              installTime: entry.installTime, stealthSeconds: entry.stealthSeconds || 0,
+              swarm: entry.swarm || 0, color: entry.color
+            };
             var r = CiberAttack.deployProgram(attackState, inst, node.id);
-            if (r.ok) showMsg(inst.name + " en ruta");
-            else showMsg(r.error || "No");
-          } else showMsg("Sin fondos ($" + cost + ")");
+            if (r.ok) {
+              showMsg(inst.name + " desplegado");
+              requestSave();
+            } else {
+              // Devolver a biblioteca
+              profile.library.push(entry);
+              showMsg(r.error || "No se pudo");
+            }
+            updateLibInfo();
+            updateAttackPanel();
+          }
         }
       }
       updateAttackPanel();
@@ -236,7 +250,6 @@
       dragNode.y = w.y;
     }
   }
-
   function handleUp() {
     dragging = false;
     dragNode = null;
@@ -258,23 +271,15 @@
         document.getElementById("authModal").classList.remove("open");
       }).catch(function (e) { showMsg("Error Google: " + (e.message || e)); });
     };
-
     document.getElementById("btnMundo").onclick = function () {
       if (!profile) return showMsg("Inicia sesión primero");
-      mode = "world";
-      attackState = null;
-      setTab("world");
-      renderWorldList();
+      mode = "world"; attackState = null; setTab("world"); renderWorldList();
     };
     document.getElementById("btnConstruir").onclick = function () {
       if (!profile) return showMsg("Inicia sesión primero");
-      mode = "build";
-      attackState = null;
-      setTab("build");
-      updateNodePanel();
-      updateWarnings();
+      mode = "build"; attackState = null; setTab("build");
+      updateNodePanel(); updateWarnings(); updateLibInfo();
     };
-
     document.getElementById("btnAddAntivirus").onclick = function () { addNodeOfType("antivirus"); };
     document.getElementById("btnAddTurret").onclick = function () { addNodeOfType("turret"); };
     document.getElementById("btnAddCompiler").onclick = function () { addNodeOfType("compiler"); };
@@ -284,24 +289,22 @@
     document.getElementById("btnLink").onclick = startLinkMode;
     document.getElementById("btnUpgrade").onclick = upgradeSelected;
     document.getElementById("btnDelete").onclick = deleteSelected;
+    document.getElementById("btnCompile").onclick = compileSelected;
     document.getElementById("btnCode").onclick = function () {
       var c = prompt("Código de prueba:");
       if (!c) return;
       CiberAuth.redeemTestCode(c).then(function (r) {
-        if (r.ok) {
-          profile = CiberAuth.getProfile();
-          showMsg("Código aplicado");
-          updateHUD();
-        } else showMsg(r.error || "Falló");
+        if (r.ok) { profile = CiberAuth.getProfile(); showMsg("Código aplicado"); updateHUD(); }
+        else showMsg(r.error || "Falló");
       });
     };
-
     ["pulso", "enjambre", "ariete", "sigilo"].forEach(function (id) {
       var el = document.getElementById("prog_" + id);
       if (el) el.onclick = function () {
         selectedProgram = id;
         document.querySelectorAll(".prog-btn").forEach(function (b) { b.classList.remove("active"); });
         el.classList.add("active");
+        updateAttackPanel();
       };
     });
   }
@@ -315,57 +318,54 @@
   }
 
   function doEmailLogin() {
-    var email = document.getElementById("authEmail").value.trim();
-    var pass = document.getElementById("authPass").value;
-    CiberAuth.signInEmail(email, pass).then(function () {
+    CiberAuth.signInEmail(
+      document.getElementById("authEmail").value.trim(),
+      document.getElementById("authPass").value
+    ).then(function () {
       document.getElementById("authModal").classList.remove("open");
     }).catch(function (e) { showMsg("Login: " + (e.message || e)); });
   }
-
   function doEmailRegister() {
-    var email = document.getElementById("authEmail").value.trim();
-    var pass = document.getElementById("authPass").value;
-    CiberAuth.registerEmail(email, pass).then(function () {
+    CiberAuth.registerEmail(
+      document.getElementById("authEmail").value.trim(),
+      document.getElementById("authPass").value
+    ).then(function () {
       document.getElementById("authModal").classList.remove("open");
     }).catch(function (e) { showMsg("Registro: " + (e.message || e)); });
   }
-
   function updateAuthUI(u) {
     var logged = !!u;
     document.getElementById("btnLogin").style.display = logged ? "none" : "inline-flex";
     document.getElementById("btnLogout").style.display = logged ? "inline-flex" : "none";
-    document.getElementById("userLabel").textContent = logged
-      ? (u.displayName || u.email || "Operador") : "Sin sesión";
+    document.getElementById("userLabel").textContent = logged ? (u.displayName || u.email || "Operador") : "Sin sesión";
   }
 
   function addNodeOfType(type) {
     if (!network || !profile) return;
-    if (!CiberNetwork.canAddNode(network)) return showMsg("Límite de nodos del núcleo");
-    var cost = CiberEconomy.buildCost(type === "antivirus" ? "defense" : type === "turret" ? "defense" : type === "compiler" ? "program" : type, 1);
-    if (type === "vault") cost = { money: 160, bits: 12 };
+    if (!CiberNetwork.canAddNode(network)) return showMsg("Límite de nodos");
+    var cost = { money: 120, bits: 0 };
     if (type === "antivirus") cost = { money: 140, bits: 5 };
-    if (!CiberEconomy.canAfford(profile, cost.money, cost.bits)) {
-      return showMsg("Fondos insuficientes ($" + cost.money + ")");
-    }
+    if (type === "turret") cost = { money: 150, bits: 0 };
+    if (type === "compiler") cost = { money: 180, bits: 8 };
+    if (type === "vault") cost = { money: 160, bits: 12 };
+    if (type === "resource") cost = { money: 120, bits: 0 };
+    if (!CiberEconomy.canAfford(profile, cost.money, cost.bits)) return showMsg("Fondos insuficientes");
     CiberEconomy.spend(profile, cost.money, cost.bits);
-    var n = CiberNetwork.addNode(network, type, cam.x + (Math.random() - 0.5) * 80, cam.y + (Math.random() - 0.5) * 80);
+    var n = CiberNetwork.addNode(network, type, cam.x + (Math.random() - 0.5) * 60, cam.y + (Math.random() - 0.5) * 60);
     if (n) {
-      var t = CiberEconomy.buildTimeMs(type === "antivirus" ? "defense" : "empty", 1, profile.testMode, profile.speedBuild);
+      var t = CiberEconomy.buildTimeMs("empty", 1, profile.testMode, profile.speedBuild);
       n.buildEnd = Date.now() + t;
       selectedNode = n;
       CiberNetwork.calcPower(network);
-      updateNodePanel();
-      updateHUD();
-      requestSave();
-      showMsg((CiberNetwork.NODE_TYPES[type] || {}).name + " en construcción — conéctalo");
+      updateNodePanel(); updateHUD(); updateWarnings(); requestSave();
+      showMsg((CiberNetwork.NODE_TYPES[type] || {}).name + " conectado");
     }
   }
 
   function startLinkMode() {
     if (!selectedNode) return showMsg("Selecciona un nodo primero");
     linkFrom = selectedNode.id;
-    var free = CiberNetwork.freePorts(network, linkFrom);
-    showMsg("Toca destino (" + free + " puertos libres en origen)");
+    showMsg("Toca destino (" + CiberNetwork.freePorts(network, linkFrom) + " puertos libres)");
   }
 
   function upgradeSelected() {
@@ -383,44 +383,77 @@
       profile.coreLevel = next;
       profile.moneyCap = network.limits.moneyCap;
       profile.bitsCap = network.limits.bitsCap;
-      showMsg("Núcleo nivel " + next + " (" + CiberNetwork.portsOf(selectedNode) + " puertos)");
-      requestSave();
-      updateHUD();
-      return;
+      showMsg("Núcleo Nv " + next);
+      requestSave(); updateHUD(); return;
     }
-    var costU = CiberEconomy.upgradeCost({ type: selectedNode.type === "turret" ? "defense" : selectedNode.type, level: selectedNode.level || 1 });
+    // Mejorar biblioteca si tocas compilador con gesto especial: botón Compilar + upgrade
+    var costU = { money: 100 * ((selectedNode.level || 1) + 1), bits: 5 };
     if (!CiberEconomy.canAfford(profile, costU.money, costU.bits)) return showMsg("Fondos insuficientes");
     CiberEconomy.spend(profile, costU.money, costU.bits);
     selectedNode.level = (selectedNode.level || 1) + 1;
     selectedNode.maxHp = 45 + selectedNode.level * 15;
     selectedNode.hp = selectedNode.maxHp;
-    var t = CiberEconomy.buildTimeMs("empty", selectedNode.level, profile.testMode, profile.speedBuild);
-    selectedNode.buildEnd = Date.now() + t;
+    selectedNode.buildEnd = Date.now() + CiberEconomy.buildTimeMs("empty", selectedNode.level, profile.testMode, profile.speedBuild);
+    if (selectedNode.type === "compiler" && profile.libraryLevel < selectedNode.level) {
+      profile.libraryLevel = selectedNode.level;
+      showMsg("Biblioteca Nv " + profile.libraryLevel + " (cap " + CiberPrograms.libraryCap(profile.libraryLevel) + ")");
+    }
     CiberNetwork.calcPower(network);
-    updateNodePanel();
-    updateHUD();
-    requestSave();
-    showMsg("Nivel " + selectedNode.level + " · puertos " + CiberNetwork.portsOf(selectedNode));
+    updateNodePanel(); updateHUD(); updateLibInfo(); requestSave();
+    showMsg("Nivel " + selectedNode.level);
   }
 
   function deleteSelected() {
-    if (!selectedNode || selectedNode.id === "core" || selectedNode.type === "access") {
-      return showMsg("No se puede eliminar");
-    }
+    if (!selectedNode || selectedNode.id === "core" || selectedNode.type === "access") return showMsg("No se puede eliminar");
     if (CiberNetwork.removeNode(network, selectedNode.id)) {
       selectedNode = null;
       CiberNetwork.calcPower(network);
-      updateNodePanel();
-      updateWarnings();
-      requestSave();
+      updateNodePanel(); updateWarnings(); requestSave();
       showMsg("Nodo eliminado");
     }
+  }
+
+  function compileSelected() {
+    if (!profile || !network) return;
+    if (compiling) return showMsg("Ya hay una compilación en curso");
+    // Requiere al menos un compilador listo
+    var hasComp = network.nodes.some(function (n) {
+      return n.type === "compiler" && (!n.buildEnd || n.buildEnd <= Date.now()) && !n.infected;
+    });
+    if (!hasComp) return showMsg("Necesitas un Compilador operativo");
+    if (!CiberPrograms.canCompile(profile)) {
+      return showMsg("Biblioteca llena (" + CiberPrograms.libraryCap(profile.libraryLevel) + "). Mejora el compilador.");
+    }
+    var def = CiberPrograms.getById(selectedProgram);
+    if (!def) def = CiberPrograms.getById("pulso");
+    var level = 1;
+    var inst = CiberPrograms.createInstance(def, level);
+    if (!CiberEconomy.canAfford(profile, inst.cost, inst.bitsCost || 0)) {
+      return showMsg("Fondos insuficientes ($" + inst.cost + ")");
+    }
+    CiberEconomy.spend(profile, inst.cost, inst.bitsCost || 0);
+    var t = (inst.compileTime || 6) * 1000;
+    if (profile.testMode || profile.speedBuild) t = Math.min(t, 1500);
+    compiling = { end: Date.now() + t, def: def, level: level, inst: inst };
+    showMsg("Compilando " + def.name + "...");
+    updateHUD();
+  }
+
+  function finishCompile() {
+    if (!compiling || !profile) return;
+    var r = CiberPrograms.addToLibrary(profile, compiling.inst);
+    if (r.ok) showMsg(compiling.inst.name + " en biblioteca");
+    else showMsg(r.error || "No se pudo guardar");
+    compiling = null;
+    updateLibInfo();
+    updateHUD();
+    requestSave();
   }
 
   function updateNodePanel() {
     var el = document.getElementById("nodeInfo");
     if (!selectedNode) {
-      el.innerHTML = "<p>Toca un nodo. Usa Conectar respetando puertos.</p>";
+      el.innerHTML = "<p>Toca nodo o una línea para desconectar.</p>";
       return;
     }
     var n = selectedNode;
@@ -431,18 +464,30 @@
     el.innerHTML =
       "<strong>" + (CiberNetwork.NODE_TYPES[n.type] || {}).name + "</strong> · Nv " + (n.level || 1) +
       "<br>Puertos: " + used + "/" + maxP + " · " + left +
-      (n.charge ? "<br>Carga def: " + Math.floor(n.charge) : "");
+      (n.type !== "access" && n.charge ? "<br>Carga def: " + Math.floor(n.charge) : "") +
+      (n.type === "access" ? "<br>Puerta (sin defensa, no atacable)" : "");
   }
 
   function updateWarnings() {
     var el = document.getElementById("warnInfo");
     if (!el || !network) return;
     var warns = CiberNetwork.accessWarnings(network);
-    if (!warns.length) {
-      el.textContent = "";
-      return;
+    el.textContent = warns.length ? warns.map(function (w) { return "⚠ " + w.msg; }).join(" · ") : "";
+  }
+
+  function updateLibInfo() {
+    var el = document.getElementById("libInfo");
+    if (!el || !profile) return;
+    CiberPrograms.ensureLibrary(profile);
+    var cap = CiberPrograms.libraryCap(profile.libraryLevel);
+    var counts = ["pulso", "enjambre", "ariete", "sigilo"].map(function (id) {
+      return id.charAt(0).toUpperCase() + ":" + CiberPrograms.countByType(profile, id);
+    }).join(" ");
+    el.textContent = "Biblioteca " + profile.library.length + "/" + cap + " (Nv " + profile.libraryLevel + ") · " + counts;
+    if (compiling) {
+      var left = Math.max(0, Math.ceil((compiling.end - Date.now()) / 1000));
+      el.textContent += " · Compilando " + left + "s";
     }
-    el.textContent = warns.map(function (w) { return "⚠ " + w.msg; }).join(" · ");
   }
 
   function generateAITargets() {
@@ -467,6 +512,11 @@
 
   function startAttack(ai) {
     if (!profile) return;
+    CiberPrograms.ensureLibrary(profile);
+    if (!profile.library.length) {
+      showMsg("Compila programas antes de atacar");
+      return;
+    }
     var access = ai.net.nodes.find(function (n) { return n.type === "access"; });
     attackState = CiberAttack.createAttackState(ai.net, access ? access.id : null);
     mode = "attack";
@@ -475,7 +525,7 @@
     document.getElementById("buildPanel").style.display = "none";
     document.getElementById("worldPanel").style.display = "none";
     cam.x = 0; cam.y = 0; cam.zoom = 1;
-    showMsg("Ataque: avanza nodo por nodo por las rutas");
+    showMsg("Despliega desde biblioteca · puertos limitan programas/nodo");
     updateAttackPanel();
   }
 
@@ -488,6 +538,12 @@
     document.getElementById("attackLoot").textContent =
       "Botín: $" + Math.round(attackState.lootMoney) + " · ₿" + Math.round(attackState.lootBits) +
       " · Infectados " + attackState.nodesInfected;
+    var libEl = document.getElementById("attackLib");
+    if (libEl && profile) {
+      var n = CiberPrograms.countByType(profile, selectedProgram);
+      libEl.textContent = "Biblioteca: " + (profile.library ? profile.library.length : 0) +
+        " · " + selectedProgram + ": " + n;
+    }
     var log = document.getElementById("attackLog");
     log.innerHTML = attackState.log.slice(-5).map(function (l) { return "<div>" + l + "</div>"; }).join("");
   }
@@ -508,6 +564,7 @@
     setTab("world");
     renderWorldList();
     updateHUD();
+    updateLibInfo();
     requestSave();
   }
 
@@ -517,23 +574,24 @@
     if (now - lastSave < 2000) return;
     lastSave = now;
     profile.network = CiberNetwork.serialize(network);
-    profile.money = Math.round(profile.money * 100) / 100;
-    profile.bits = Math.round(profile.bits * 100) / 100;
+    profile.money = Math.round((profile.money || 0) * 100) / 100;
+    profile.bits = Math.round((profile.bits || 0) * 100) / 100;
     CiberAuth.saveProfile(profile);
   }
 
   function updateHUD() {
     if (!profile) {
-      document.getElementById("hudMoney").textContent = "—";
-      document.getElementById("hudBits").textContent = "—";
-      document.getElementById("hudPower").textContent = "—";
-      document.getElementById("hudWanted").textContent = "—";
+      ["hudMoney", "hudBits", "hudPower", "hudLib"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = "—";
+      });
       return;
     }
     document.getElementById("hudMoney").textContent = "$" + Math.floor(profile.money || 0);
     document.getElementById("hudBits").textContent = "₿" + Math.floor(profile.bits || 0);
     document.getElementById("hudPower").textContent = "✊" + (network ? (network.power || 0) : 0);
-    document.getElementById("hudWanted").textContent = "⚠" + (profile.wanted || 0);
+    var cap = CiberPrograms.libraryCap(profile.libraryLevel || 1);
+    document.getElementById("hudLib").textContent = "📦" + (profile.library ? profile.library.length : 0) + "/" + cap;
   }
 
   function drawGrid() {
@@ -544,19 +602,13 @@
     if (step < 12) step = 12;
     var ox = ((W / 2 - cam.x * cam.zoom) % step + step) % step;
     var oy = ((H / 2 - cam.y * cam.zoom) % step + step) % step;
-    for (var x = ox; x < W; x += step) {
-      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-    }
-    for (var y = oy; y < H; y += step) {
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-    }
+    for (var x = ox; x < W; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (var y = oy; y < H; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
     ctx.restore();
   }
 
   function drawNetwork(net, isAttack) {
     if (!net) return;
-
-    // Links
     net.links.forEach(function (L) {
       var a = CiberNetwork.findNode(net, L.a);
       var b = CiberNetwork.findNode(net, L.b);
@@ -572,18 +624,14 @@
       ctx.stroke();
     });
 
-    // Packets (ataque)
     if (isAttack && attackState && attackState.packets) {
       attackState.packets.forEach(function (p) {
-        var fx = p.fx, fy = p.fy, tx = p.tx, ty = p.ty;
         var from = CiberNetwork.findNode(net, p.from);
         var to = CiberNetwork.findNode(net, p.to);
-        if (from) { fx = from.x; fy = from.y; }
-        if (to) { tx = to.x; ty = to.y; }
+        var fx = from ? from.x : p.fx, fy = from ? from.y : p.fy;
+        var tx = to ? to.x : p.tx, ty = to ? to.y : p.ty;
         var t = p.progress;
-        var x = fx + (tx - fx) * t;
-        var y = fy + (ty - fy) * t;
-        var s = worldToScreen(x, y);
+        var s = worldToScreen(fx + (tx - fx) * t, fy + (ty - fy) * t);
         ctx.beginPath();
         ctx.arc(s.x, s.y, 3.5 * cam.zoom, 0, Math.PI * 2);
         ctx.fillStyle = "#69f0ae";
@@ -591,7 +639,6 @@
       });
     }
 
-    // Nodes
     net.nodes.forEach(function (n) {
       var s = worldToScreen(n.x, n.y);
       var typeInfo = CiberNetwork.NODE_TYPES[n.type] || CiberNetwork.NODE_TYPES.empty;
@@ -604,7 +651,6 @@
       ctx.arc(s.x + 2, s.y + 3, r, 0, Math.PI * 2);
       ctx.fillStyle = "rgba(0,0,0,0.35)";
       ctx.fill();
-
       ctx.beginPath();
       ctx.arc(s.x, s.y, r, 0, Math.PI * 2);
       ctx.fillStyle = color;
@@ -613,8 +659,7 @@
       ctx.strokeStyle = selectedNode && selectedNode.id === n.id ? "#fff" : "rgba(255,255,255,0.35)";
       ctx.stroke();
 
-      // Carga defensiva
-      if ((n.charge || 0) > 5 && !n.infected) {
+      if ((n.charge || 0) > 5 && !n.infected && n.type !== "access") {
         var pct = Math.min(1, n.charge / (n.maxCharge || 80));
         ctx.beginPath();
         ctx.arc(s.x, s.y, r + 4, -Math.PI / 2, -Math.PI / 2 + pct * Math.PI * 2);
@@ -622,8 +667,6 @@
         ctx.lineWidth = 2.5;
         ctx.stroke();
       }
-
-      // Progreso captura
       if (isAttack && n.captureProgress > 0 && !n.infected) {
         ctx.beginPath();
         ctx.arc(s.x, s.y, r + 6, -Math.PI / 2, -Math.PI / 2 + (n.captureProgress / 100) * Math.PI * 2);
@@ -631,17 +674,14 @@
         ctx.lineWidth = 3;
         ctx.stroke();
       }
-
       if (n.buildEnd && n.buildEnd > Date.now()) {
-        var bp = 1 - (n.buildEnd - Date.now()) / 15000;
-        bp = Math.max(0, Math.min(1, bp));
+        var bp = Math.max(0, Math.min(1, 1 - (n.buildEnd - Date.now()) / 15000));
         ctx.beginPath();
         ctx.arc(s.x, s.y, r + 5, -Math.PI / 2, -Math.PI / 2 + bp * Math.PI * 2);
         ctx.strokeStyle = "#ffd54f";
         ctx.lineWidth = 2;
         ctx.stroke();
       }
-
       if (cam.zoom > 0.55) {
         ctx.fillStyle = "#cfd8dc";
         ctx.font = Math.max(9, 10 * cam.zoom) + "px system-ui,sans-serif";
@@ -657,28 +697,22 @@
     var dt = Math.min(0.1, (now - lastTick) / 1000);
     lastTick = now;
 
-    if (profile && network && mode !== "attack") {
-      CiberEconomy.tickResources(profile, network, now);
-    }
+    if (profile && network && mode !== "attack") CiberEconomy.tickResources(profile, network, now);
+    if (compiling && now >= compiling.end) finishCompile();
 
     if (attackState && attackState.status === "running") {
       CiberAttack.tickDt(attackState, dt);
       updateAttackPanel();
-      if (attackState.status !== "running") {
-        setTimeout(endAttack, 1400);
-      }
+      if (attackState.status !== "running") setTimeout(endAttack, 1400);
     }
 
-    // Fondo oscuro
     ctx.fillStyle = "#0a0e14";
     ctx.fillRect(0, 0, W, H);
     drawGrid();
 
-    if (mode === "attack" && attackState) {
-      drawNetwork(attackState.net, true);
-    } else if (network) {
-      drawNetwork(network, false);
-    } else {
+    if (mode === "attack" && attackState) drawNetwork(attackState.net, true);
+    else if (network) drawNetwork(network, false);
+    else {
       ctx.fillStyle = "#7a8a9a";
       ctx.font = "16px system-ui,sans-serif";
       ctx.textAlign = "center";
@@ -698,15 +732,14 @@
     }
 
     updateHUD();
-    if (mode === "build" && selectedNode) updateNodePanel();
-
+    if (mode === "build") {
+      if (selectedNode) updateNodePanel();
+      updateLibInfo();
+    }
     if (profile && now - lastSave > 12000) requestSave();
     requestAnimationFrame(loop);
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
 })();
