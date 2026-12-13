@@ -1,13 +1,16 @@
-/* CiberNodo v0.1 — Móvil primero, cristal limpio */
+/* CiberNodo v0.2 — Paleta oscura azul (Ric) */
 :root {
-  --bg: #eef3f8;
-  --bg2: #dce6f0;
-  --text: #1a2530;
-  --muted: #5a6a7a;
-  --crimson: #c41e3a;
-  --crimson-d: #9e1830;
-  --card: rgba(255, 255, 255, 0.82);
-  --shadow: 0 4px 18px rgba(30, 50, 80, 0.12);
+  --bg: #0a0e14;
+  --bg2: #111822;
+  --text: #e8eef5;
+  --muted: #7a8a9a;
+  --blue: #2979ff;
+  --blue-d: #1565c0;
+  --blue-glow: rgba(41, 121, 255, 0.35);
+  --crimson: #e53935;
+  --green: #00c853;
+  --card: rgba(17, 24, 34, 0.92);
+  --shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
   --radius: 14px;
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-t: env(safe-area-inset-top, 0px);
@@ -37,25 +40,25 @@ html, body {
   padding-top: var(--safe-t);
 }
 
-/* Top bar */
 #topBar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 8px 12px;
   background: var(--card);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
   box-shadow: var(--shadow);
   z-index: 20;
   gap: 8px;
   flex-shrink: 0;
+  border-bottom: 1px solid rgba(41, 121, 255, 0.15);
 }
 
 .brand {
   font-weight: 700;
   font-size: 1.05rem;
   letter-spacing: -0.02em;
-  color: var(--crimson);
+  color: var(--blue);
 }
 
 #userLabel {
@@ -69,23 +72,25 @@ html, body {
 
 .hud {
   display: flex;
-  gap: 10px;
-  font-size: 0.82rem;
+  gap: 8px;
+  font-size: 0.8rem;
   font-weight: 600;
   flex-wrap: wrap;
   justify-content: center;
 }
 
 .hud span {
-  background: rgba(255,255,255,0.7);
+  background: rgba(41, 121, 255, 0.12);
   padding: 3px 8px;
   border-radius: 999px;
-  border: 1px solid rgba(0,0,0,0.06);
+  border: 1px solid rgba(41, 121, 255, 0.25);
+  color: var(--text);
 }
 
 .auth-btns {
   display: flex;
   gap: 6px;
+  align-items: center;
 }
 
 button, .btn {
@@ -94,7 +99,7 @@ button, .btn {
   cursor: pointer;
   border-radius: 10px;
   padding: 8px 12px;
-  background: var(--crimson);
+  background: var(--blue);
   color: #fff;
   font-weight: 600;
   font-size: 0.85rem;
@@ -108,19 +113,24 @@ button:active, .btn:active {
 button.ghost {
   background: transparent;
   color: var(--text);
-  border: 1px solid rgba(0,0,0,0.12);
+  border: 1px solid rgba(255,255,255,0.15);
 }
 
 button.secondary {
-  background: #2c3e50;
+  background: #1a2332;
+  border: 1px solid rgba(41, 121, 255, 0.3);
 }
 
-/* Canvas area */
+button.danger {
+  background: var(--crimson);
+}
+
 #canvasWrap {
   flex: 1;
   position: relative;
   min-height: 0;
   overflow: hidden;
+  background: var(--bg);
 }
 
 #gameCanvas {
@@ -130,16 +140,16 @@ button.secondary {
   touch-action: none;
 }
 
-/* Bottom nav */
 #bottomBar {
   display: flex;
   gap: 8px;
   padding: 10px 12px calc(10px + var(--safe-b));
   background: var(--card);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 -4px 18px rgba(30, 50, 80, 0.1);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.4);
   z-index: 20;
   flex-shrink: 0;
+  border-top: 1px solid rgba(41, 121, 255, 0.15);
 }
 
 #bottomBar > button {
@@ -147,24 +157,25 @@ button.secondary {
   padding: 14px 8px;
   font-size: 0.95rem;
   border-radius: 12px;
-  background: #e8eef5;
+  background: #1a2332;
   color: var(--text);
+  border: 1px solid rgba(41, 121, 255, 0.2);
 }
 
 #bottomBar > button.active {
-  background: var(--crimson);
+  background: var(--blue);
   color: #fff;
+  border-color: var(--blue);
 }
 
-/* Side / bottom panels */
 .panel {
   display: none;
   flex-direction: column;
   gap: 8px;
   padding: 10px 12px;
   background: var(--card);
-  border-top: 1px solid rgba(0,0,0,0.06);
-  max-height: 42vh;
+  border-top: 1px solid rgba(41, 121, 255, 0.12);
+  max-height: 44vh;
   overflow-y: auto;
   flex-shrink: 0;
 }
@@ -178,31 +189,32 @@ button.secondary {
 .panel-row button {
   flex: 1 1 auto;
   min-width: 72px;
-  font-size: 0.78rem;
-  padding: 10px 8px;
-  background: #2c3e50;
+  font-size: 0.75rem;
+  padding: 10px 6px;
+  background: #1a2332;
+  border: 1px solid rgba(41, 121, 255, 0.2);
 }
 
-.panel-row button.danger {
-  background: var(--crimson-d);
-}
-
-#nodeInfo {
-  font-size: 0.85rem;
+#nodeInfo, #warnInfo {
+  font-size: 0.82rem;
   color: var(--muted);
-  min-height: 2.4em;
+  min-height: 1.8em;
 }
 
-/* World targets */
+#warnInfo {
+  color: #ff8a80;
+  font-weight: 600;
+}
+
 .world-target {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   width: 100%;
   text-align: left;
-  background: #fff;
+  background: #1a2332;
   color: var(--text);
-  border: 1px solid rgba(0,0,0,0.08);
+  border: 1px solid rgba(41, 121, 255, 0.2);
   margin-bottom: 6px;
   padding: 12px 14px;
 }
@@ -213,14 +225,13 @@ button.secondary {
   margin-top: 2px;
 }
 
-/* Attack */
 .prog-btn {
-  background: #34495e !important;
+  background: #1a2332 !important;
 }
 
 .prog-btn.active {
-  background: var(--crimson) !important;
-  box-shadow: 0 0 0 2px rgba(196, 30, 58, 0.35);
+  background: var(--blue) !important;
+  box-shadow: 0 0 0 2px var(--blue-glow);
 }
 
 #attackTimer, #attackLoot {
@@ -235,11 +246,10 @@ button.secondary {
   overflow: hidden;
 }
 
-/* Auth modal */
 .modal {
   position: fixed;
   inset: 0;
-  background: rgba(15, 25, 40, 0.45);
+  background: rgba(0, 0, 0, 0.65);
   display: none;
   align-items: center;
   justify-content: center;
@@ -252,28 +262,31 @@ button.secondary {
 }
 
 .modal-card {
-  background: #fff;
+  background: #111822;
   border-radius: 16px;
   padding: 20px;
   width: 100%;
   max-width: 360px;
-  box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  border: 1px solid rgba(41, 121, 255, 0.25);
 }
 
 .modal-card h2 {
   margin: 0 0 12px;
   font-size: 1.2rem;
-  color: var(--crimson);
+  color: var(--blue);
 }
 
 .modal-card input {
   width: 100%;
   padding: 12px;
   margin-bottom: 8px;
-  border: 1px solid rgba(0,0,0,0.12);
+  border: 1px solid rgba(255,255,255,0.12);
   border-radius: 10px;
   font: inherit;
   font-size: 1rem;
+  background: #0a0e14;
+  color: var(--text);
 }
 
 .modal-actions {
@@ -288,15 +301,9 @@ button.secondary {
   padding: 12px;
 }
 
-/* Landscape tweaks */
 @media (orientation: landscape) and (max-height: 500px) {
   #topBar { padding: 4px 10px; }
   #bottomBar { padding: 6px 10px calc(6px + var(--safe-b)); }
   #bottomBar > button { padding: 10px 6px; }
   .panel { max-height: 36vh; }
-}
-
-@media (min-width: 768px) {
-  .brand { font-size: 1.2rem; }
-  .hud { font-size: 0.9rem; }
 }
