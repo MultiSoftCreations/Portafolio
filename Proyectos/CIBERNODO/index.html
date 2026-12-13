@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#c41e3a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>CiberNodo · MultiSoftCreations</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top -->
+    <header id="topBar">
+      <div class="brand">CiberNodo</div>
+      <div class="hud">
+        <span id="hudMoney">—</span>
+        <span id="hudBits">—</span>
+        <span id="hudPower">—</span>
+        <span id="hudWanted">—</span>
+      </div>
+      <div class="auth-btns">
+        <span id="userLabel">Sin sesión</span>
+        <button type="button" id="btnLogin" class="ghost" style="padding:6px 10px;font-size:0.75rem">Entrar</button>
+        <button type="button" id="btnLogout" class="ghost" style="display:none;padding:6px 10px;font-size:0.75rem">Salir</button>
+      </div>
+    </header>
+
+    <!-- Canvas -->
+    <div id="canvasWrap">
+      <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <!-- Build panel -->
+    <div id="buildPanel" class="panel" style="display:none">
+      <div id="nodeInfo"><p>Toca un nodo o construye uno nuevo.</p></div>
+      <div class="panel-row">
+        <button type="button" id="btnAddResource">+ Recursos</button>
+        <button type="button" id="btnAddDefense">+ Defensa</button>
+        <button type="button" id="btnAddProgram">+ Programas</button>
+        <button type="button" id="btnAddEmpty">+ Nodo</button>
+      </div>
+      <div class="panel-row">
+        <button type="button" id="btnLink">Conectar</button>
+        <button type="button" id="btnUpgrade">Mejorar</button>
+        <button type="button" id="btnDelete" class="danger">Eliminar</button>
+        <button type="button" id="btnCode" class="secondary">Código</button>
+      </div>
+    </div>
+
+    <!-- World panel -->
+    <div id="worldPanel" class="panel" style="display:none">
+      <p style="margin:0 0 6px;font-size:0.85rem;color:#5a6a7a">Redes de la máquina · dificultad creciente</p>
+      <div id="worldList"></div>
+    </div>
+
+    <!-- Attack panel -->
+    <div id="attackPanel" class="panel" style="display:none">
+      <div id="attackTimer">Reinicio —</div>
+      <div id="attackLoot">Botín: —</div>
+      <div class="panel-row">
+        <button type="button" class="prog-btn active" id="prog_pulso">Pulso</button>
+        <button type="button" class="prog-btn" id="prog_enjambre">Enjambre</button>
+        <button type="button" class="prog-btn" id="prog_ariete">Ariete</button>
+        <button type="button" class="prog-btn" id="prog_sigilo">Sigilo</button>
+      </div>
+      <div id="attackLog"></div>
+    </div>
+
+    <!-- Bottom nav -->
+    <nav id="bottomBar">
+      <button type="button" id="btnMundo">MUNDO</button>
+      <button type="button" id="btnConstruir">CONSTRUIR</button>
+    </nav>
+  </div>
+
+  <!-- Auth modal -->
+  <div id="authModal" class="modal">
+    <div class="modal-card">
+      <h2>Cuenta MultiSoftCreations</h2>
+      <p style="margin:0 0 10px;font-size:0.85rem;color:#5a6a7a">Misma cuenta que CODEVERSE / Space Strike</p>
+      <input type="email" id="authEmail" placeholder="Correo" autocomplete="email" />
+      <input type="password" id="authPass" placeholder="Contraseña" autocomplete="current-password" />
+      <div class="modal-actions">
+        <button type="button" id="btnEmailLogin">Entrar</button>
+        <button type="button" id="btnEmailRegister" class="secondary">Crear cuenta</button>
+        <button type="button" id="btnGoogle" class="ghost">Continuar con Google</button>
+        <button type="button" id="btnCloseAuth" class="ghost">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="javascript/firebase-config.js"></script>
+  <script src="javascript/auth.js"></script>
+  <script src="javascript/programs.js"></script>
+  <script src="javascript/network.js"></script>
+  <script src="javascript/economy.js"></script>
+  <script src="javascript/attack.js"></script>
+  <script src="javascript/main.js"></script>
+</body>
+</html>
