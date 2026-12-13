@@ -55,18 +55,65 @@
     // Auth
     window.__onCiberAuthChange = function (u) {
       updateAuthUI(u);
+      // Cerrar modal siempre al autenticarse
+      var modal = document.getElementById("authModal");
+      if (modal) modal.classList.remove("open");
+
       if (u) {
         CiberAuth.pullProfile().then(function (p) {
           profile = p || CiberAuth.getProfile();
-          if (profile && profile.network) {
+          if (!profile) {
+            profile = {
+              uid: u.uid,
+              email: u.email || "",
+              displayName: u.displayName || "Operador",
+              money: 500,
+              bits: 50,
+              moneyCap: 10000,
+              bitsCap: 2000,
+              wanted: 0,
+              coreLevel: 1,
+              network: null,
+              lastResourceTick: Date.now(),
+              testMode: false,
+              version: 1
+            };
+          }
+          if (profile.network) {
             network = CiberNetwork.deserialize(profile.network);
           } else {
             network = CiberNetwork.createEmptyNetwork(1);
           }
           CiberNetwork.calcPower(network);
           generateAITargets();
-          showMsg("Red cargada. Bienvenido, operador.");
+          showMsg(profile._localOnly
+            ? "Sesión OK (modo local: falta permiso Firestore CIBERNODO)"
+            : "Red cargada. Bienvenido, operador.");
           requestSave();
+          updateHUD();
+        }).catch(function () {
+          // Fallback total: jugar en local
+          profile = {
+            uid: u.uid,
+            email: u.email || "",
+            displayName: u.displayName || "Operador",
+            money: 500,
+            bits: 50,
+            moneyCap: 10000,
+            bitsCap: 2000,
+            wanted: 0,
+            coreLevel: 1,
+            network: null,
+            lastResourceTick: Date.now(),
+            testMode: false,
+            version: 1,
+            _localOnly: true
+          };
+          network = CiberNetwork.createEmptyNetwork(1);
+          CiberNetwork.calcPower(network);
+          generateAITargets();
+          showMsg("Sesión OK (modo local: falta permiso Firestore CIBERNODO)");
+          updateHUD();
         });
       } else {
         profile = null;

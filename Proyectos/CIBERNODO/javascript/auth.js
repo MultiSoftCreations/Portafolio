@@ -97,36 +97,54 @@
     return COLLECTION;
   }
 
+  function defaultProfile(u) {
+    var now = Date.now();
+    return {
+      uid: u.uid,
+      email: u.email || "",
+      displayName: u.displayName || (u.email ? u.email.split("@")[0] : "Operador"),
+      createdAt: now,
+      updatedAt: now,
+      money: 500,
+      bits: 50,
+      moneyCap: 10000,
+      bitsCap: 2000,
+      wanted: 0,
+      coreLevel: 1,
+      network: null,
+      lastResourceTick: now,
+      testMode: false,
+      version: 1,
+      _localOnly: true
+    };
+  }
+
   function ensureProfile(u) {
-    if (!db || !u) return Promise.resolve(null);
+    if (!u) return Promise.resolve(null);
+    if (!db) {
+      profile = defaultProfile(u);
+      return Promise.resolve(profile);
+    }
     var ref = db.collection(COLLECTION).doc(u.uid);
     return ref.get().then(function (snap) {
       if (snap.exists) {
         profile = snap.data();
         return profile;
       }
-      var now = Date.now();
-      var data = {
-        uid: u.uid,
-        email: u.email || "",
-        displayName: u.displayName || (u.email ? u.email.split("@")[0] : "Operador"),
-        createdAt: now,
-        updatedAt: now,
-        money: 500,
-        bits: 50,
-        moneyCap: 10000,
-        bitsCap: 2000,
-        wanted: 0,
-        coreLevel: 1,
-        network: null, // se guarda el grafo serializado
-        lastResourceTick: now,
-        testMode: false,
-        version: 1
-      };
+      var data = defaultProfile(u);
+      delete data._localOnly;
       return ref.set(data).then(function () {
         profile = data;
         return profile;
+      }).catch(function (err) {
+        console.warn("[CiberAuth] create profile (permisos?)", err);
+        profile = defaultProfile(u);
+        return profile;
       });
+    }).catch(function (err) {
+      console.warn("[CiberAuth] read profile (permisos?)", err);
+      profile = defaultProfile(u);
+      return profile;
     });
   }
 
@@ -136,14 +154,16 @@
   }
 
   function saveProfile(partial) {
-    if (!db || !user) return Promise.resolve(false);
+    if (!user) return Promise.resolve(false);
+    if (profile) Object.assign(profile, partial || {}, { updatedAt: Date.now() });
+    if (!db) return Promise.resolve(false);
     var ref = db.collection(COLLECTION).doc(user.uid);
     var payload = Object.assign({}, partial || {}, { updatedAt: Date.now() });
     return ref.set(payload, { merge: true }).then(function () {
-      if (profile) Object.assign(profile, payload);
+      if (profile) delete profile._localOnly;
       return true;
     }).catch(function (err) {
-      console.warn("[CiberAuth] save", err);
+      console.warn("[CiberAuth] save (permisos?)", err);
       return false;
     });
   }
@@ -152,7 +172,9 @@
     return init().then(function () {
       return auth.signInWithEmailAndPassword(email, password);
     }).then(function (cred) {
-      return ensureProfile(cred.user);
+      return ensureProfile(cred.user).catch(function () {
+        return defaultProfile(cred.user);
+      });
     });
   }
 
@@ -160,7 +182,9 @@
     return init().then(function () {
       return auth.createUserWithEmailAndPassword(email, password);
     }).then(function (cred) {
-      return ensureProfile(cred.user);
+      return ensureProfile(cred.user).catch(function () {
+        return defaultProfile(cred.user);
+      });
     });
   }
 
@@ -169,7 +193,9 @@
       var provider = new firebase.auth.GoogleAuthProvider();
       return auth.signInWithPopup(provider);
     }).then(function (cred) {
-      return ensureProfile(cred.user);
+      return ensureProfile(cred.user).catch(function () {
+        return defaultProfile(cred.user);
+      });
     });
   }
 
