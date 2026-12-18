@@ -64,6 +64,21 @@
     return s || fallback;
   }
 
+  function formatDateES(iso) {
+    if (!iso || typeof iso !== "string") return iso || "";
+    const parts = iso.trim().split("-");
+    if (parts.length !== 3) return iso;
+    const months = [
+      "ene", "feb", "mar", "abr", "may", "jun",
+      "jul", "ago", "sep", "oct", "nov", "dic"
+    ];
+    const y = parts[0];
+    const m = parseInt(parts[1], 10);
+    const d = parseInt(parts[2], 10);
+    if (!m || m < 1 || m > 12 || !d) return iso;
+    return d + " " + months[m - 1] + " " + y;
+  }
+
   function createEl(tag, className, text) {
     const el = document.createElement(tag);
     if (className) el.className = className;
@@ -130,6 +145,26 @@
       const techWrap = createEl("div", "project-tech");
       techs.forEach((t) => techWrap.appendChild(createEl("span", "tech-tag", t)));
       body.appendChild(techWrap);
+    }
+
+    // Last modified + progress (shown on cards and main page)
+    const lastMod = safeText(project.lastModified);
+    const progress = safeText(project.progress);
+    if (lastMod || progress) {
+      const metaInfo = createEl("div", "project-card-meta-info");
+      metaInfo.style.cssText = "margin-top:0.65rem;font-size:0.8rem;color:var(--text-muted, #888);line-height:1.4;";
+      if (lastMod) {
+        const dateLabel = createEl("p", null, "Última actualización: " + formatDateES(lastMod));
+        dateLabel.style.margin = "0 0 0.25rem 0";
+        metaInfo.appendChild(dateLabel);
+      }
+      if (progress) {
+        const progLabel = createEl("p", null, progress);
+        progLabel.style.margin = "0";
+        progLabel.style.opacity = "0.9";
+        metaInfo.appendChild(progLabel);
+      }
+      body.appendChild(metaInfo);
     }
 
     // Actions
