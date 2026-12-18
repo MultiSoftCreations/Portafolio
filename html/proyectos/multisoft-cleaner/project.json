@@ -6,7 +6,7 @@
   "status": "development",
   "visibility": "public",
   "featured": false,
-  "description": "Herramienta de limpieza y mantenimiento para escritorio (demo v2.1.1). Actualmente fuera de servicio mientras se unifica todo en MultiSoftCreations. El escaneo y la detección de duplicados funcionaban; las funciones de limpieza seguían en corrección.",
+  "description": "Herramienta de limpieza y mantenimiento para escritorio. Actualmente fuera de servicio mientras se unifica todo en MultiSoftCreations.",
   "image": "img/portada.webp",
   "technologies": [
     "Python"
@@ -18,5 +18,7 @@
   "release": {
     "type": "public",
     "label": "Fuera de servicio"
-  }
+  },
+  "lastModified": "2026-11-28",
+  "progress": "Demo previa con escaneo y detección de duplicados. Pausado / fuera de servicio."
 }

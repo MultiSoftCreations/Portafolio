@@ -6,7 +6,7 @@
   "status": "development",
   "visibility": "public",
   "featured": true,
-  "description": "Asistente personal de IA (v2.0) con acceso seguro vía Google, memoria persistente, panel de control de reactores y capacidad de leer archivos adjuntos. Acceso restringido: sin demo pública por ahora (configuración de tokens del desarrollador). Más adelante: tokens por usuario y versión de pago.",
+  "description": "Asistente personal de IA (v2.0) con acceso seguro vía Google, memoria persistente, panel de control y capacidad de leer archivos. Acceso restringido.",
   "image": "img/portada.webp",
   "technologies": [
     "Python",
@@ -19,5 +19,7 @@
   "release": {
     "type": "restricted",
     "label": "Acceso restringido"
-  }
+  },
+  "lastModified": "2026-12-11",
+  "progress": "Base de asistente, autenticación Google, memoria y panel. Acceso restringido mientras se estabiliza."
 }

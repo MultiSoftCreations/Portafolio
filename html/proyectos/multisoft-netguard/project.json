@@ -6,7 +6,7 @@
   "status": "development",
   "visibility": "public",
   "featured": false,
-  "description": "Sistema de protección de red en desarrollo (v1.0.0). Actualmente fuera de servicio mientras se unifica todo en MultiSoftCreations. No hay demo pública disponible.",
+  "description": "Sistema de protección de red en desarrollo. Actualmente fuera de servicio mientras se unifica todo en MultiSoftCreations.",
   "image": "img/portada.webp",
   "technologies": [
     "Python"
@@ -18,5 +18,7 @@
   "release": {
     "type": "public",
     "label": "Fuera de servicio"
-  }
+  },
+  "lastModified": "2026-11-28",
+  "progress": "Versión inicial en pausa. Fuera de servicio."
 }

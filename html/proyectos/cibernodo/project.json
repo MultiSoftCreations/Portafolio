@@ -1,0 +1,27 @@
+{
+  "id": "cibernodo",
+  "name": "CiberNodo",
+  "brand": "MultiSoftCreations",
+  "category": "Videojuegos",
+  "status": "development",
+  "visibility": "public",
+  "featured": true,
+  "description": "Juego de estrategia y redes en el que construyes, conectas y defiendes nodos. Actualmente en creación. Solo acceso autorizado.",
+  "image": "",
+  "technologies": [
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "Firebase"
+  ],
+  "links": {
+    "demo": "",
+    "repository": ""
+  },
+  "release": {
+    "type": "restricted",
+    "label": "Solo acceso autorizado"
+  },
+  "lastModified": "2026-12-13",
+  "progress": "Versión 0.3.0. Núcleo, nodos, conexiones, economía básica, combate y autenticación. Aún en creación activa."
+}

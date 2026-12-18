@@ -6,14 +6,13 @@
   "status": "early_access",
   "visibility": "public",
   "featured": true,
-  "description": "Plataforma educativa de programación (v1.6.1). Academia con cursos de HTML/CSS, editor LIVE real (HTML, CSS, JS y Python con Pyodide), login con Google, progreso en la nube, túnel IA y panel de administración. Producto principal de MultiSoftCreations.",
-  "image": "img/portada.png",
+  "description": "Plataforma educativa de programación (Academia + LIVE + Comunidad). Primera versión con editor LIVE real, cursos y panel. Producto principal de MultiSoftCreations.",
+  "image": "",
   "technologies": [
     "HTML5",
     "CSS3",
     "JavaScript",
-    "Python",
-    "Firebase"
+    "Python"
   ],
   "links": {
     "demo": "Proyectos/CODEVERSE_LIVE/index.html",
@@ -22,5 +21,7 @@
   "release": {
     "type": "public",
     "label": "Abrir CODEVERSE"
-  }
+  },
+  "lastModified": "2026-12-12",
+  "progress": "Academia con cursos HTML/CSS/JS/Python, sistema de XP y niveles N1–N4, editor LIVE, economía, hotfixes y expansión intermedio. En desarrollo activo."
 }
