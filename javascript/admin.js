@@ -250,6 +250,13 @@ function renderCard(id, data) {
   return card;
 }
 
+const FORUM_DEPTS = [
+  { id: "codigo", label: "Código" },
+  { id: "diseno", label: "Diseño" },
+  { id: "marketing", label: "Marketing" },
+  { id: "seguridad", label: "Seguridad" },
+];
+
 async function loadRanks() {
   if (!ranksEl) return;
   ranksEl.innerHTML = "<p class='loading-msg'>Cargando perfiles…</p>";
@@ -267,23 +274,37 @@ async function loadRanks() {
 
     snap.forEach((d) => {
       const data = d.data();
+      const currentDepts = Array.isArray(data.departments) ? data.departments : [];
+      const deptChecks = FORUM_DEPTS.map(
+        (dep) =>
+          `<label style="display:inline-flex;align-items:center;gap:0.25rem;margin-right:0.6rem;font-size:0.8rem;">
+            <input type="checkbox" data-dept="${dep.id}" ${currentDepts.includes(dep.id) ? "checked" : ""}>
+            ${dep.label}
+          </label>`
+      ).join("");
+
       const row = document.createElement("div");
       row.className = "admin-card rank-row";
       row.innerHTML = `
         <div class="admin-card-head">
           <div>
-            <strong>${escapeHtml(data.displayName || "Sin nombre")}</strong>
+            <strong>${escapeHtml(data.displayName || data.username || "Sin nombre")}</strong>
             <span class="admin-meta">${escapeHtml(data.email || d.id)}</span>
+            ${data.username ? `<span class="admin-meta">@${escapeHtml(data.username)}</span>` : ""}
           </div>
           <span class="badge badge-category">${escapeHtml(rangoLabel(data.rango || "usuario"))}</span>
         </div>
-        <div class="admin-actions">
+        <div class="admin-actions" style="flex-wrap:wrap;gap:0.75rem;">
           <label class="rank-select-label">
             Asignar rango
             <select data-rank-select>
               ${opts}
             </select>
           </label>
+          <div style="flex:1 1 100%;margin-top:0.35rem;">
+            <span style="font-size:0.8rem;color:var(--text-muted);display:block;margin-bottom:0.35rem;">Departamentos del foro</span>
+            ${deptChecks}
+          </div>
           <button type="button" class="btn btn-primary btn-sm" data-save-rank>Guardar</button>
         </div>
       `;
@@ -291,12 +312,16 @@ async function loadRanks() {
       sel.value = data.rango || "usuario";
       row.querySelector("[data-save-rank]").onclick = async () => {
         try {
+          const depts = Array.from(row.querySelectorAll("[data-dept]:checked")).map(
+            (el) => el.getAttribute("data-dept")
+          );
           await setDoc(
             doc(db, "perfiles", d.id),
             {
               displayName: data.displayName || "Usuario",
               email: data.email || null,
               rango: sel.value,
+              departments: depts,
               updatedAt: new Date().toISOString(),
             },
             { merge: true }
@@ -304,7 +329,7 @@ async function loadRanks() {
           loadRanks();
         } catch (e) {
           console.error(e);
-          alert("No se pudo guardar el rango. Revisa reglas y ADMIN_EMAILS.");
+          alert("No se pudo guardar. Revisa reglas y ADMIN_EMAILS.");
         }
       };
       ranksEl.appendChild(row);
