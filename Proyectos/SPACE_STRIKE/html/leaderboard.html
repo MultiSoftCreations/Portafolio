@@ -58,12 +58,6 @@
         <div id="statusMsg" class="status-msg">Cargando ranking global…</div>
         <section id="list" style="width:min(420px,94vw);"></section>
 
-        <section id="adminRankingPanel" class="hidden" style="width:min(420px,94vw);margin:14px auto;padding:12px;border:1px solid rgba(255,80,80,0.45);border-radius:8px;background:rgba(40,8,8,0.85);">
-            <div style="font-size:12px;letter-spacing:2px;color:#ff8a8a;font-weight:800;margin-bottom:8px;">⚠ PANEL ADMIN · RANKING</div>
-            <p style="font-size:11px;opacity:0.8;margin:0 0 10px;line-height:1.4;">SOLO DUEÑO. Borra scores + todos los usuarios en la nube y progreso local de este dispositivo.</p>
-            <button type="button" id="adminWipeRanking" style="width:100%;height:44px;border-radius:6px;border:1px solid rgba(255,100,100,0.5);background:rgba(120,20,20,0.9);color:#ffe0e0;font-weight:800;letter-spacing:1px;cursor:pointer;">🗑 WIPE TOTAL (SOLO DUEÑO)</button>
-            <div id="adminWipeStatus" style="font-size:11px;margin-top:8px;color:#ffc9c9;"></div>
-        </section>
 
         <section class="actions" style="width:min(360px,90vw);margin-top:16px;">
             <button id="backButton" class="menu-button" type="button" style="width:100%;height:48px;border:1px solid rgba(90,170,255,0.28);border-radius:5px;background:linear-gradient(90deg,rgba(10,25,42,0.75),rgba(8,15,27,0.9));color:#dcecff;font-weight:700;letter-spacing:2px;cursor:pointer;">
@@ -244,60 +238,6 @@
 
     <script src="../javascript/managers/ad-manager.js"></script>
 
-    <script>
-    (function () {
-        function showAdmin() {
-            var panel = document.getElementById("adminRankingPanel");
-            if (!panel) return;
-            var ok = false;
-            try {
-                if (window.SpaceStrikeAdmin && window.SpaceStrikeAdmin.isOwner) {
-                    ok = !!window.SpaceStrikeAdmin.isOwner();
-                } else if (window.SpaceStrikeCodes && window.SpaceStrikeCodes.isAdmin) {
-                    ok = false; /* ranking wipe panel: owner only */
-                }
-            } catch (e) {}
-            if (ok) panel.classList.remove("hidden");
-            else panel.classList.add("hidden");
-        }
-        setTimeout(showAdmin, 800);
-        setTimeout(showAdmin, 2000);
-        var btn = document.getElementById("adminWipeRanking");
-        var st = document.getElementById("adminWipeStatus");
-        if (btn) {
-            btn.addEventListener("click", function () {
-                if (!confirm("¿WIPE TOTAL?\nSe borrarán ranking Y todos los usuarios.\nSolo el dueño. NO se puede deshacer.")) return;
-                if (!confirm("Confirma de nuevo: borrar ranking completo y high scores de usuarios.")) return;
-                st.textContent = "Borrando… espera…";
-                btn.disabled = true;
-                var api = window.SpaceStrikeGlobalLB;
-                var fn = (window.SpaceStrikeAdmin && window.SpaceStrikeAdmin.totalWipe)
-                    || (api && (api.wipeRankingAndScores || api.resetGlobalRanking));
-                if (!fn) {
-                    st.textContent = "API no disponible";
-                    btn.disabled = false;
-                    return;
-                }
-                var ctx = window.SpaceStrikeAdmin && window.SpaceStrikeAdmin.totalWipe ? window.SpaceStrikeAdmin : api;
-                Promise.resolve(fn.call(ctx, {})).then(function (res) {
-                    btn.disabled = false;
-                    if (res && res.ok) {
-                        st.textContent = res.message || ("Listo. Borrados: " + (res.deleted || 0));
-                        try {
-                            if (typeof loadBoard === "function") loadBoard();
-                            else location.reload();
-                        } catch (e) { location.reload(); }
-                    } else {
-                        st.textContent = "Error: " + ((res && res.error) || "falló");
-                    }
-                }).catch(function (err) {
-                    btn.disabled = false;
-                    st.textContent = "Error: " + err;
-                });
-            });
-        }
-    })();
-    </script>
 
 </body>
 </html>
