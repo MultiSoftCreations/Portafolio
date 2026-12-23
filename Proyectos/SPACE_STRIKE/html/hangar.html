@@ -179,10 +179,10 @@
         }
         if (tex) extras.push("../img/ships/" + tex + ".png");
         if (id === "destroyer") extras.push("../img/ships/t-wind.png");
-        if (id === "nebula") extras.push("../img/texturas-especiales/nave-especial.png", "../img/ships/nebula.png");
-        if (id === "rpd") extras.push("../img/texturas-especiales/rpd-leon.png", "../img/ships/rpd.png");
-        if (id === "cempasuchil") extras.push("../img/texturas-especiales/cempasuchil-eterno.png", "../img/ships/cempasuchil.png");
-        if (id === "vt03") extras.push("../img/ships/vt03/phase1.png", "../img/ships/vt03.png");
+        if (id === "nebula") extras.push("../img/ships/nebula.png", "../img/ships/nebula.png");
+        if (id === "rpd") extras.push("../img/ships/rpd.png", "../img/ships/rpd.png");
+        if (id === "cempasuchil") extras.push("../img/ships/cempasuchil.png", "../img/ships/cempasuchil.png");
+        if (id === "vt03") extras.push("../img/ships/vt03/phase1.png", "../img/ships/vt03/phase1.png");
         extras.forEach(function (u) {
             if (out.indexOf(u) < 0) out.push(u);
         });

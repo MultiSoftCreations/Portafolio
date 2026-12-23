@@ -144,7 +144,7 @@ const SHIP_CATALOG = {
         damageBonus: 1,
         color: "#7b6cff",
         accent: "#c4b5ff",
-        sprite: "../img/texturas-especiales/nave-especial.png",
+        sprite: "../img/ships/nebula.png",
         specialStats: {
             doubleCannon: true,
             agility: true,
@@ -169,7 +169,7 @@ const SHIP_CATALOG = {
         damageBonus: 1,
         color: "#3b82f6",
         accent: "#fbbf24",
-        sprite: "../img/texturas-especiales/rpd-leon.png",
+        sprite: "../img/ships/rpd.png",
         specialStats: {
             rpdShip: true,
             agility: true,
@@ -197,7 +197,7 @@ const SHIP_CATALOG = {
         damageBonus: 1,
         color: "#fb923c",
         accent: "#a78bfa",
-        sprite: "../img/texturas-especiales/cempasuchil-eterno.png",
+        sprite: "../img/ships/cempasuchil.png",
         specialStats: {
             cempasuchilShip: true,
             doubleCannon: true,
