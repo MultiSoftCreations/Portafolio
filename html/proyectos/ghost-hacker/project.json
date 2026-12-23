@@ -3,22 +3,22 @@
   "name": "The Ghost Hacker",
   "brand": "MultiSoftCreations",
   "category": "Videojuegos",
-  "status": "development",
+  "status": "released",
   "visibility": "public",
   "featured": true,
-  "description": "El Hacker Fantasma — juego de Android en creación. Acceso próximo. Sin descarga pública por ahora.",
+  "description": "El Hacker Fantasma — videojuego de simulación para Android. Versión estable 1.0.0 disponible para descarga.",
   "image": "",
   "technologies": [
     "Android"
   ],
   "links": {
-    "demo": "",
+    "demo": "the-ghost-hacker/index.html",
     "repository": ""
   },
   "release": {
-    "type": "restricted",
-    "label": "Acceso próximo"
+    "type": "public",
+    "label": "Descargar 1.0.0"
   },
-  "lastModified": "2026-12-18",
-  "progress": "Proyecto nuevo. En creación. Marcado como juego de Android con acceso próximo. Sin build pública todavía."
+  "lastModified": "2026-12-23",
+  "progress": "Versión estable 1.0.0 en el canal de usuarios, con actualizaciones automáticas."
 }
