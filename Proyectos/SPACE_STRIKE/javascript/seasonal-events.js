@@ -12,8 +12,16 @@
  * desbloqueada, y se quedan para siempre también al terminar el evento.
  * La nave especial NOEL ★★ sigue desbloqueándose con código de evento.
  *
+ * Día de Reyes Magos (tercer evento, 2-9 ene): nave exclusiva ESTRELLA DE
+ * BELÉN ★★ (ship_belen) + 12 skins reyes_<nave>, todo con códigos de
+ * Recompensas validados en la base de datos (nunca en el código de la página).
+ * TRANSICIÓN CON NAVIDAD: del 2 al 6 ene ambos eventos conviven; el banner
+ * muestra Reyes (prioridad mayor) pero las skins NOEL se siguen regalando
+ * hasta el 6 ene inclusive. Del 7 al 9 ene solo queda Reyes. Halloween
+ * (1 oct-2 nov) y Navidad (1 dic-6 ene) no cambian de fechas.
+ *
  * Activación automática por fecha. Para probar o forzar un evento fuera de
- * fecha: ?evento=navidad | ?evento=halloween | ?evento=off en la URL, o
+ * fecha: ?evento=reyes | ?evento=navidad | ?evento=halloween | ?evento=off, o
  * localStorage "ssSeasonalEventOverride" con esos valores ("auto" = fecha).
  * Fuera de temporada el evento se apaga solo: banner y decoración desaparecen,
  * pero las skins/naves ya canjeadas se quedan para siempre.
@@ -35,7 +43,8 @@
             desc: "Skins de horror y de ofrenda + la nave CEMPASÚCHIL ETERNO. Canjea un código de evento en Recompensas y equípalas en NAVES.",
             accent: "#fb923c",
             accent2: "#a78bfa",
-            particle: "ember"
+            particle: "ember",
+            priority: 1
         },
         navidad: {
             id: "navidad",
@@ -51,7 +60,24 @@
             desc: "🎁 ¡REGALO DE NAVIDAD! Todas las skins NOEL son GRATIS para todos durante el evento, sin códigos: ya quedaron desbloqueadas en tu colección y se quedan para siempre, también al terminar el evento. Equípalas en NAVES. La nave especial NOEL ★★ sigue con código de evento en Recompensas.",
             accent: "#ff6b6b",
             accent2: "#4ade80",
-            particle: "snow"
+            particle: "snow",
+            priority: 1
+        },
+        reyes: {
+            id: "reyes",
+            name: "DÍA DE REYES MAGOS",
+            icon: "👑",
+            start: [1, 2],    /* 2 de enero */
+            end: [1, 9],      /* 9 de enero (el 6 es el Día de Reyes) */
+            datesLabel: "2 ene – 9 ene",
+            skinEvents: ["reyes_magos"],
+            shipId: "belen",
+            shipName: "ESTRELLA DE BELÉN ★★",
+            desc: "👑 ¡Llegaron los Reyes Magos! Nave exclusiva ESTRELLA DE BELÉN ★★ con disparo triple LOS TRES DONES y 12 skins de Reyes (Melchor, Gaspar y Baltazar), todo con código de evento en Recompensas y permanente. Del 2 al 6 ene convive con Navidad: las skins NOEL siguen GRATIS hasta el 6; del 7 al 9 solo Reyes.",
+            accent: "#f5c542",
+            accent2: "#a78bfa",
+            particle: "stars",
+            priority: 2
         }
     };
 
@@ -77,16 +103,22 @@
         }
     }
 
-    function activeEvent(date) {
+    /* Todos los eventos activos en la fecha, por prioridad (banner).
+     * En el solape 2-6 ene: [reyes, navidad]. */
+    function activeEvents(date) {
         var ov = override();
-        if (ov === "off" || ov === "ninguno") return null;
-        if (ov && EVENTS[ov]) return EVENTS[ov];
+        if (ov === "off" || ov === "ninguno") return [];
+        if (ov && EVENTS[ov]) return [EVENTS[ov]];
         var now = date || new Date();
-        var ids = Object.keys(EVENTS);
-        for (var i = 0; i < ids.length; i++) {
-            if (inRange(now, EVENTS[ids[i]])) return EVENTS[ids[i]];
-        }
-        return null;
+        return Object.keys(EVENTS)
+            .map(function (id) { return EVENTS[id]; })
+            .filter(function (ev) { return inRange(now, ev); })
+            .sort(function (a, b) { return (b.priority || 0) - (a.priority || 0); });
+    }
+
+    function activeEvent(date) {
+        var list = activeEvents(date);
+        return list.length ? list[0] : null;
     }
 
     /* Regalo de temporada: agrega las skins del evento a la colección
@@ -94,8 +126,17 @@
      * toca la equipada. Idempotente; fuera de evento no regala nada y lo ya
      * regalado permanece en la colección para siempre. */
     function grantFreeSkins(ev) {
-        ev = ev || activeEvent();
-        if (!ev || !ev.freeSkins) return [];
+        if (!ev) {
+            /* Sin evento explícito: regala de TODO evento gratis activo,
+             * aunque el banner muestre otro de mayor prioridad (2-6 ene:
+             * banner Reyes, regalo NOEL sigue hasta el 6). */
+            var all = [];
+            activeEvents().forEach(function (e) {
+                if (e.freeSkins) all = all.concat(grantFreeSkins(e));
+            });
+            return all;
+        }
+        if (!ev.freeSkins) return [];
         var skinsApi = window.SpaceStrikeSkins;
         if (!skinsApi || !skinsApi.catalog) return [];
         var owned;
@@ -126,8 +167,18 @@
     }
 
     function skinInActiveEvent(skin) {
-        var ev = activeEvent();
-        return !!(ev && skin && ev.skinEvents.indexOf(skin.event) >= 0);
+        if (!skin) return false;
+        return activeEvents().some(function (ev) {
+            return ev.skinEvents.indexOf(skin.event) >= 0;
+        });
+    }
+
+    /* ¿La skin se está regalando ahora? (evento gratis activo que la incluye) */
+    function skinGiftFree(skin) {
+        if (!skin) return false;
+        return activeEvents().some(function (ev) {
+            return ev.freeSkins && ev.skinEvents.indexOf(skin.event) >= 0;
+        });
     }
 
     function rootPrefix() {
@@ -164,7 +215,7 @@
         var box = document.createElement("div");
         box.className = "ss-seasonal-particles";
         box.setAttribute("aria-hidden", "true");
-        var n = ev.particle === "snow" ? 46 : 30;
+        var n = ev.particle === "snow" ? 46 : ev.particle === "stars" ? 40 : 30;
         for (var i = 0; i < n; i++) {
             var flake = document.createElement("i");
             var size = 2 + Math.random() * 4;
@@ -172,7 +223,10 @@
             flake.style.width = size + "px";
             flake.style.height = size + "px";
             flake.style.opacity = String(0.35 + Math.random() * 0.55);
-            flake.style.background = ev.particle === "snow" ? "#ffffff" : (Math.random() < 0.5 ? "#fb923c" : "#a78bfa");
+            flake.style.background = ev.particle === "snow" ? "#ffffff"
+                : ev.particle === "stars" ? (Math.random() < 0.6 ? "#ffd56a" : "#c4b5ff")
+                : (Math.random() < 0.5 ? "#fb923c" : "#a78bfa");
+            if (ev.particle === "stars") flake.style.boxShadow = "0 0 8px #ffd56a";
             flake.style.animationDuration = 6 + Math.random() * 8 + "s";
             flake.style.animationDelay = -Math.random() * 10 + "s";
             box.appendChild(flake);
@@ -209,11 +263,12 @@
     window.SpaceStrikeSeasonal = {
         events: EVENTS,
         active: activeEvent,
+        activeAll: activeEvents,
         isActive: function (id) {
-            var ev = activeEvent();
-            return !!(ev && ev.id === id);
+            return activeEvents().some(function (ev) { return ev.id === id; });
         },
         skinInActiveEvent: skinInActiveEvent,
+        skinGiftFree: skinGiftFree,
         grantFreeSkins: grantFreeSkins,
         lastGranted: [],
         setOverride: function (v) {
@@ -227,7 +282,7 @@
 
     /* Otorgar el regalo de inmediato al cargar (antes de que el hangar
      * dibuje las skins), no solo al pintar el banner. */
-    window.SpaceStrikeSeasonal.lastGranted = grantFreeSkins(activeEvent());
+    window.SpaceStrikeSeasonal.lastGranted = grantFreeSkins();
 
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", decorate);

@@ -4,6 +4,11 @@ const NOTICES_KEY = "spaceStrikeNoticesRead";
 
 const NOTICES = [
     {
+        id: "v350_reyes_magos",
+        title: "v3.5.0 — DÍA DE REYES MAGOS 👑",
+        body: "Tercer evento de temporada (2-9 ene): nave exclusiva ESTRELLA DE BELÉN ★★ con disparo triple LOS TRES DONES (oro, incienso y mirra) y 12 skins de Reyes Magos, todo con código de evento en Recompensas y permanente. Del 2 al 6 ene convive con Navidad: las skins NOEL siguen GRATIS hasta el 6; del 7 al 9 solo Reyes."
+    },
+    {
         id: "v340_navidad_regalo",
         title: "v3.4.0 — EVENTO DE NAVIDAD 🎄",
         body: "Segundo evento de temporada (1 dic – 6 ene): 🎁 ¡todas las skins NOEL son GRATIS para todos, sin códigos! Ya quedaron desbloqueadas en tu colección (incluida la Cempasúchil NOEL) y se quedan para siempre, también al terminar el evento. Equípalas en NAVES. La nave especial NOEL ★★ sigue con código de evento en Recompensas. Las skins de Halloween/Día de Muertos ya tienen su arte propio."

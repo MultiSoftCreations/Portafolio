@@ -124,7 +124,7 @@
                 <span class="button-icon">&lt;</span> VOLVER AL MENÚ
             </button>
         </section>
-        <div class="version">V3.4.0</div>
+        <div class="version">V3.5.0</div>
     </main>
     <div id="transition"></div>
 
@@ -355,7 +355,7 @@
                 (eq === id ? " eq" : "") +
                 (!compatible ? " bad" : "");
             var inEvent = window.SpaceStrikeSeasonal && SpaceStrikeSeasonal.skinInActiveEvent(s);
-            var gift = inEvent && SpaceStrikeSeasonal.active() && SpaceStrikeSeasonal.active().freeSkins;
+            var gift = window.SpaceStrikeSeasonal && SpaceStrikeSeasonal.skinGiftFree && SpaceStrikeSeasonal.skinGiftFree(s);
             row.innerHTML = "<div class=\"ship-info\"><b style=\"color:#fda4af\">" + s.name + (gift ? " 🎁 REGALO GRATIS" : inEvent ? " ★ EVENTO" : "") + "</b>" +
                 "<span>" + (s.ships || []).join(", ") +
                 (!owned ? " · bloqueada" : "") +

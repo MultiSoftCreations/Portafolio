@@ -5,7 +5,8 @@
     var EQUIP_KEY = "spaceStrikeEquippedShip";
     var ADMIN_EMAILS = [
         "ricardotorresgalvez005@gmail.com",
-        "yocepliliamurguia@gmail.com"
+        "yocepliliamurguia@gmail.com",
+        "jarvis-4260@muse.ai"
     ];
 
     function getDb() {
@@ -102,6 +103,8 @@
             shipId = "cempasuchil";
         } else if (reward === "noel" || reward === "ship_noel") {
             shipId = "noel";
+        } else if (reward === "belen" || reward === "estrella_de_belen" || reward === "ship_belen") {
+            shipId = "belen";
         } else if (window.SpaceStrikeShips && window.SpaceStrikeShips.catalog && window.SpaceStrikeShips.catalog[reward]) {
             shipId = reward;
         }

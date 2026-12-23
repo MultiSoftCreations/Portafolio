@@ -268,6 +268,104 @@
             drone: true
         },
 
+        /* === Evento Día de Reyes Magos (2-9 ene) — con código skin_reyes_<nave> === */
+        reyes_interceptor: {
+            id: "reyes_interceptor",
+            name: "INTERCEPTOR MELCHOR",
+            desc: "Melchor, el del oro: rojo real y corona dorada. Skin de Reyes Magos, permanente con código.",
+            ships: ["interceptor"],
+            sprite: "../img/texturas-especiales/evento-reyes/interceptor.svg",
+            event: "reyes_magos"
+        },
+        reyes_assault: {
+            id: "reyes_assault",
+            name: "ASALTO GASPAR",
+            desc: "Gaspar, el del incienso: verde azulado y regalo. Skin de Reyes Magos, permanente con código.",
+            ships: ["assault"],
+            sprite: "../img/texturas-especiales/evento-reyes/assault.svg",
+            event: "reyes_magos"
+        },
+        reyes_tank: {
+            id: "reyes_tank",
+            name: "TANQUE BALTAZAR",
+            desc: "Baltazar, el de la mirra: púrpura real y corona. Skin de Reyes Magos, permanente con código.",
+            ships: ["tank"],
+            sprite: "../img/texturas-especiales/evento-reyes/tank.svg",
+            event: "reyes_magos"
+        },
+        reyes_spectre: {
+            id: "reyes_spectre",
+            name: "SPECTRE ESTRELLA",
+            desc: "Azul noche guiado por la Estrella de Belén. Skin de Reyes Magos, permanente con código.",
+            ships: ["spectre"],
+            sprite: "../img/texturas-especiales/evento-reyes/spectre.svg",
+            event: "reyes_magos"
+        },
+        reyes_destroyer: {
+            id: "reyes_destroyer",
+            name: "DESTRUCTOR ROSCA",
+            desc: "Rosca de Reyes con frutas sobre el casco. Skin de Reyes Magos, permanente con código.",
+            ships: ["destroyer"],
+            sprite: "../img/texturas-especiales/evento-reyes/destroyer.svg",
+            event: "reyes_magos"
+        },
+        reyes_phoenix: {
+            id: "reyes_phoenix",
+            name: "PHOENIX ORO",
+            desc: "Oro puro de Melchor con estrella guía. Skin de Reyes Magos, permanente con código.",
+            ships: ["phoenix"],
+            sprite: "../img/texturas-especiales/evento-reyes/phoenix.svg",
+            event: "reyes_magos"
+        },
+        reyes_voidrunner: {
+            id: "reyes_voidrunner",
+            name: "VOID INCIENSO",
+            desc: "Incienso de Gaspar: gema turquesa. Skin de Reyes Magos, permanente con código.",
+            ships: ["voidrunner"],
+            sprite: "../img/texturas-especiales/evento-reyes/voidrunner.svg",
+            event: "reyes_magos"
+        },
+        reyes_vt03: {
+            id: "reyes_vt03",
+            name: "VT-03 MIRRA",
+            desc: "Mirra de Baltazar: gema púrpura. Skin de Reyes Magos, permanente con código.",
+            ships: ["vt03"],
+            sprite: "../img/texturas-especiales/evento-reyes/vt03.svg",
+            event: "reyes_magos"
+        },
+        reyes_nebula: {
+            id: "reyes_nebula",
+            name: "NEBULA BELÉN",
+            desc: "Índigo profundo y Estrella de Belén. Skin de Reyes Magos, permanente con código.",
+            ships: ["nebula"],
+            sprite: "../img/texturas-especiales/evento-reyes/nebula.svg",
+            event: "reyes_magos"
+        },
+        reyes_rpd: {
+            id: "reyes_rpd",
+            name: "R.P.D. REYES",
+            desc: "Azul y oro con corona de Rey Mago. Skin de Reyes Magos, permanente con código.",
+            ships: ["rpd"],
+            sprite: "../img/texturas-especiales/evento-reyes/rpd.svg",
+            event: "reyes_magos"
+        },
+        reyes_cempasuchil: {
+            id: "reyes_cempasuchil",
+            name: "CEMPASÚCHIL REYES",
+            desc: "De la ofrenda a la rosca: magenta y oro. Skin de Reyes Magos, permanente con código.",
+            ships: ["cempasuchil"],
+            sprite: "../img/texturas-especiales/evento-reyes/cempasuchil.svg",
+            event: "reyes_magos"
+        },
+        reyes_noel: {
+            id: "reyes_noel",
+            name: "NOEL REYES",
+            desc: "La NOEL se viste de Reyes: púrpura y corona. Skin de Reyes Magos, permanente con código.",
+            ships: ["noel"],
+            sprite: "../img/texturas-especiales/evento-reyes/noel.svg",
+            event: "reyes_magos"
+        },
+
     };
 
 
