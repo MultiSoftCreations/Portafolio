@@ -210,7 +210,7 @@ const SHIP_CATALOG = {
     noel: {
         id: "noel",
         name: "NOEL ★★",
-        desc: "EXCLUSIVA EVENTO NAVIDAD. Nave especial de temporada. Canjea código en Recompensas.",
+        desc: "EXCLUSIVA EVENTO NAVIDAD. Nave especial de temporada: canjea código en Recompensas. Las skins NOEL del evento son gratis para todos, sin código.",
         cost: 0,
         free: false,
         special: true,

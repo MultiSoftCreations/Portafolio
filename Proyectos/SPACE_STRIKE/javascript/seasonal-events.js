@@ -3,7 +3,14 @@
  * Patrón del primer evento (Halloween + Día de Muertos, oct–nov 2026):
  * skins temáticas por nave + una nave especial exclusiva, todo desbloqueable
  * con códigos de Recompensas (skin_<id> / ship_<id>), permanentes una vez
- * canjeados. Navidad sigue el mismo patrón como segundo evento.
+ * canjeados.
+ *
+ * Navidad (segundo evento, decisión de Ric el 23 dic 2026): las skins NOEL
+ * se REGALAN a todos los jugadores durante el evento, sin códigos. Al entrar
+ * al menú, al hangar o a Recompensas en temporada se agregan a la colección
+ * guardada (spaceStrikeOwnedSkins) sin borrar ninguna skin ya comprada o
+ * desbloqueada, y se quedan para siempre también al terminar el evento.
+ * La nave especial NOEL ★★ sigue desbloqueándose con código de evento.
  *
  * Activación automática por fecha. Para probar o forzar un evento fuera de
  * fecha: ?evento=navidad | ?evento=halloween | ?evento=off en la URL, o
@@ -38,9 +45,10 @@
             end: [1, 6],      /* 6 de enero (cruza el año) */
             datesLabel: "1 dic – 6 ene",
             skinEvents: ["navidad"],
+            freeSkins: true,
             shipId: "noel",
             shipName: "NOEL ★★",
-            desc: "Skin NOEL para toda la flota + la nave especial NOEL ★★. Canjea un código de evento en Recompensas y equípalas en NAVES.",
+            desc: "🎁 ¡REGALO DE NAVIDAD! Todas las skins NOEL son GRATIS para todos durante el evento, sin códigos: ya quedaron desbloqueadas en tu colección y se quedan para siempre, también al terminar el evento. Equípalas en NAVES. La nave especial NOEL ★★ sigue con código de evento en Recompensas.",
             accent: "#ff6b6b",
             accent2: "#4ade80",
             particle: "snow"
@@ -79,6 +87,42 @@
             if (inRange(now, EVENTS[ids[i]])) return EVENTS[ids[i]];
         }
         return null;
+    }
+
+    /* Regalo de temporada: agrega las skins del evento a la colección
+     * guardada. Solo agrega: nunca quita skins compradas/desbloqueadas ni
+     * toca la equipada. Idempotente; fuera de evento no regala nada y lo ya
+     * regalado permanece en la colección para siempre. */
+    function grantFreeSkins(ev) {
+        ev = ev || activeEvent();
+        if (!ev || !ev.freeSkins) return [];
+        var skinsApi = window.SpaceStrikeSkins;
+        if (!skinsApi || !skinsApi.catalog) return [];
+        var owned;
+        if (skinsApi.loadOwned) {
+            owned = skinsApi.loadOwned().slice();
+        } else {
+            try { owned = JSON.parse(localStorage.getItem("spaceStrikeOwnedSkins") || "[]"); }
+            catch (e) { owned = []; }
+            if (!Array.isArray(owned)) owned = [];
+        }
+        var granted = [];
+        Object.keys(skinsApi.catalog).forEach(function (id) {
+            var skin = skinsApi.catalog[id];
+            if (skin && ev.skinEvents.indexOf(skin.event) >= 0 && owned.indexOf(id) < 0) {
+                owned.push(id);
+                granted.push(id);
+            }
+        });
+        if (granted.length) {
+            try { localStorage.setItem("spaceStrikeOwnedSkins", JSON.stringify(owned)); } catch (e2) {}
+            try {
+                if (window.SpaceStrikeAuth && window.SpaceStrikeAuth.pushCloud) {
+                    window.SpaceStrikeAuth.pushCloud();
+                }
+            } catch (e3) {}
+        }
+        return granted;
     }
 
     function skinInActiveEvent(skin) {
@@ -156,8 +200,8 @@
             '<div class="ss-seasonal-dates">' + ev.datesLabel.toUpperCase() + " · NAVE ESPECIAL: " + ev.shipName + "</div>" +
             '<p class="ss-seasonal-desc">' + ev.desc + "</p>" +
             '<div class="ss-seasonal-actions">' +
-            '<a href="' + pre + 'html/hangar.html">◈ VER NAVES Y SKINS</a>' +
-            '<a href="' + pre + 'html/rewards.html">◇ CANJEAR CÓDIGO</a>' +
+            '<a href="' + pre + 'html/hangar.html">' + (ev.freeSkins ? "🎁 EQUIPAR SKINS GRATIS" : "◈ VER NAVES Y SKINS") + "</a>" +
+            '<a href="' + pre + 'html/rewards.html">' + (ev.freeSkins ? "◇ NAVE " + ev.shipName + " CON CÓDIGO" : "◇ CANJEAR CÓDIGO") + "</a>" +
             "</div>";
         return ev;
     }
@@ -170,6 +214,8 @@
             return !!(ev && ev.id === id);
         },
         skinInActiveEvent: skinInActiveEvent,
+        grantFreeSkins: grantFreeSkins,
+        lastGranted: [],
         setOverride: function (v) {
             try {
                 if (!v || v === "auto") localStorage.removeItem("ssSeasonalEventOverride");
@@ -178,6 +224,10 @@
         },
         decorate: decorate
     };
+
+    /* Otorgar el regalo de inmediato al cargar (antes de que el hangar
+     * dibuje las skins), no solo al pintar el banner. */
+    window.SpaceStrikeSeasonal.lastGranted = grantFreeSkins(activeEvent());
 
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", decorate);

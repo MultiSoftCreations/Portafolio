@@ -355,7 +355,8 @@
                 (eq === id ? " eq" : "") +
                 (!compatible ? " bad" : "");
             var inEvent = window.SpaceStrikeSeasonal && SpaceStrikeSeasonal.skinInActiveEvent(s);
-            row.innerHTML = "<div class=\"ship-info\"><b style=\"color:#fda4af\">" + s.name + (inEvent ? " ★ EVENTO" : "") + "</b>" +
+            var gift = inEvent && SpaceStrikeSeasonal.active() && SpaceStrikeSeasonal.active().freeSkins;
+            row.innerHTML = "<div class=\"ship-info\"><b style=\"color:#fda4af\">" + s.name + (gift ? " 🎁 REGALO GRATIS" : inEvent ? " ★ EVENTO" : "") + "</b>" +
                 "<span>" + (s.ships || []).join(", ") +
                 (!owned ? " · bloqueada" : "") +
                 (!compatible ? " · no compatible" : "") + "</span></div>";

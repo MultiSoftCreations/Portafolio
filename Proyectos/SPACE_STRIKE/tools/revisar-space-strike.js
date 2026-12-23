@@ -19,8 +19,9 @@ function ok(msg) { console.log("  ✓ " + msg); }
 
 /* Cargar catálogos con stubs mínimos de navegador */
 global.window = global;
-global.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
-global.location = { pathname: "/index.html", search: "" };
+const store = { spaceStrikeOwnedSkins: JSON.stringify(["horror_jason"]) };
+global.localStorage = { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } };
+global.location = { pathname: "/index.html", search: "?evento=off" }; /* sin regalo al cargar: se prueba explícito abajo */
 global.document = { readyState: "complete", addEventListener: () => {}, body: null, head: null };
 for (const f of ["javascript/ships.js", "javascript/skins.js", "javascript/seasonal-events.js"]) {
     eval(fs.readFileSync(path.join(ROOT, f), "utf8"));
@@ -28,6 +29,7 @@ for (const f of ["javascript/ships.js", "javascript/skins.js", "javascript/seaso
 const ships = global.SpaceStrikeShips.catalog;
 const skins = global.SpaceStrikeSkins.catalog;
 const seasonal = global.SpaceStrikeSeasonal;
+global.location.search = ""; /* fechas reales para las pruebas de temporada */
 
 function resolveSprite(sprite) {
     /* los sprites del catálogo son relativos a html/ ("../img/...") */
@@ -108,6 +110,26 @@ const seen = {};
         }
     }
 })(path.join(ROOT, "img"));
+
+console.log("REGALO DE NAVIDAD (skins gratis sin código)");
+const navidadIds = Object.values(skins).filter(s => s.event === "navidad").map(s => s.id);
+const granted = seasonal.grantFreeSkins(seasonal.events.navidad);
+const ownedAfter = JSON.parse(store.spaceStrikeOwnedSkins);
+if (granted.length === navidadIds.length && navidadIds.every(id => ownedAfter.includes(id)))
+    ok("regala las " + navidadIds.length + " skins NOEL a la colección");
+else fail("regalo incompleto: otorgó " + granted.length + " de " + navidadIds.length);
+if (ownedAfter.includes("horror_jason")) ok("conserva las skins ya desbloqueadas (horror_jason)");
+else fail("el regalo borró una skin ya desbloqueada");
+const again = seasonal.grantFreeSkins(seasonal.events.navidad);
+if (again.length === 0 && JSON.parse(store.spaceStrikeOwnedSkins).length === ownedAfter.length)
+    ok("segunda visita no duplica ni quita nada");
+else fail("el regalo no es idempotente");
+const halloweenGranted = seasonal.grantFreeSkins(seasonal.events.halloween);
+if (halloweenGranted.length === 0) ok("Halloween sigue con código (no regala skins)");
+else fail("Halloween regaló skins sin deber");
+if (seasonal.events.navidad.freeSkins && /GRATIS|REGALO/.test(seasonal.events.navidad.desc))
+    ok("el banner anuncia el regalo gratis sin códigos");
+else fail("el banner de Navidad no anuncia el regalo");
 
 console.log("\nResultado: " + failures + " fallos, " + warnings + " avisos");
 process.exit(failures ? 1 : 0);
