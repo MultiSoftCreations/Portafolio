@@ -8,8 +8,8 @@
     "use strict";
 
     /* Solo cambia esto cuando agregues/quites archivos de verdad */
-    var CACHE_NAME = "ss-textures-v3400";
-    var MANIFEST_KEY = "ss_tex_manifest_v3400";
+    var CACHE_NAME = "ss-textures-v3500";
+    var MANIFEST_KEY = "ss_tex_manifest_v3500";
     var SESSION_READY_KEY = "ss_tex_session_ready";
 
     var ASSETS = [
@@ -28,6 +28,19 @@
         "img/texturas-especiales/evento-navidad/nebula.png",
         "img/texturas-especiales/evento-navidad/rpd.png",
         "img/texturas-especiales/evento-navidad/rpd-drone.png",
+        "img/texturas-especiales/evento-reyes/especial-reyes.svg",
+        "img/texturas-especiales/evento-reyes/interceptor.svg",
+        "img/texturas-especiales/evento-reyes/assault.svg",
+        "img/texturas-especiales/evento-reyes/tank.svg",
+        "img/texturas-especiales/evento-reyes/spectre.svg",
+        "img/texturas-especiales/evento-reyes/destroyer.svg",
+        "img/texturas-especiales/evento-reyes/phoenix.svg",
+        "img/texturas-especiales/evento-reyes/voidrunner.svg",
+        "img/texturas-especiales/evento-reyes/vt03.svg",
+        "img/texturas-especiales/evento-reyes/nebula.svg",
+        "img/texturas-especiales/evento-reyes/rpd.svg",
+        "img/texturas-especiales/evento-reyes/cempasuchil.svg",
+        "img/texturas-especiales/evento-reyes/noel.svg",
 
         "img/bosses/overlord.png",
         "img/bosses/overlord-muertos.png",

@@ -147,6 +147,26 @@ def pattern_layer(kind, color, alpha=90):
                 ang = k * math.pi / 3
                 px_, py_ = x + math.cos(ang) * r, y + math.sin(ang) * r
                 d.ellipse([px_ - r // 2, py_ - r // 2, px_ + r // 2, py_ + r // 2], fill=c)
+    elif kind == "stars":  # estrellitas doradas de Reyes
+        import random
+        rnd = random.Random(6)
+        for _ in range(42):
+            x, y = rnd.randrange(W), rnd.randrange(W)
+            r = rnd.choice([9, 13, 18]) * SS
+            pts = []
+            for k in range(8):
+                ang = k * math.pi / 4
+                rr = r if k % 2 == 0 else r * 0.34
+                pts.append((x + math.cos(ang) * rr, y + math.sin(ang) * rr))
+            d.polygon(pts, fill=color + (200,))
+    elif kind == "gems":  # gemas de corona (rombos)
+        import random
+        rnd = random.Random(3)
+        for _ in range(34):
+            x, y = rnd.randrange(W), rnd.randrange(W)
+            r = rnd.choice([10, 14, 19]) * SS
+            d.polygon([(x, y - r), (x + r * 0.7, y), (x, y + r), (x - r * 0.7, y)], fill=color + (190,))
+            d.polygon([(x, y - r), (x + r * 0.7, y), (x, y)], fill=(255, 255, 255, 90))
     return big.resize((SIZE, SIZE), Image.LANCZOS)
 
 
@@ -267,6 +287,43 @@ def emblem(kind, accent, text=None, ship=None):
                 for s in (-1, 1):
                     a2 = ang + s * 0.7
                     d.line([(bx, by), (bx + math.cos(a2) * 20 * u, by + math.sin(a2) * 20 * u)], fill=(235, 248, 255, 255), width=int(5 * u))
+    elif kind == "crown":  # corona de Rey Mago
+        pts = [(cx - 66*u, cy + 34*u), (cx - 66*u, cy - 30*u), (cx - 34*u, cy + 2*u),
+               (cx, cy - 58*u), (cx + 34*u, cy + 2*u), (cx + 66*u, cy - 30*u), (cx + 66*u, cy + 34*u)]
+        d.polygon(pts, fill=(245, 197, 66, 255), outline=(120, 70, 10, 255), width=int(5*u))
+        d.rectangle([cx - 66*u, cy + 34*u, cx + 66*u, cy + 54*u], fill=(217, 164, 32, 255), outline=(120, 70, 10, 255), width=int(4*u))
+        for dx, col in ((-66, (220, 50, 70)), (0, (60, 200, 220)), (66, (150, 90, 230))):
+            ell([cx/u + dx - 11, cy/u - 62 - (28 if dx == 0 else 0), cx/u + dx + 11, cy/u - 40 - (28 if dx == 0 else 0)], fill=col + (255,))
+        for dx, col in ((-36, (220, 50, 70)), (0, (60, 200, 220)), (36, (150, 90, 230))):
+            d.polygon([(cx + dx*u, cy + 8*u), (cx + (dx+11)*u, cy + 22*u), (cx + dx*u, cy + 36*u), (cx + (dx-11)*u, cy + 22*u)], fill=col + (255,))
+    elif kind == "star4":  # Estrella de Belén (4 puntas + cola)
+        pts = []
+        for k in range(8):
+            ang = -math.pi/2 + k * math.pi/4
+            rr = 74 if k % 2 == 0 else 20
+            if k == 4: rr = 96  # punta inferior larga
+            pts.append((cx + math.cos(ang)*rr*u, cy + math.sin(ang)*rr*u))
+        d.polygon(pts, fill=(255, 226, 130, 255), outline=(180, 120, 20, 255), width=int(4*u))
+        ell([cx/u - 17, cy/u - 17, cx/u + 17, cy/u + 17], fill=(255, 248, 220, 255))
+    elif kind == "gift":  # regalo de Reyes
+        d.rectangle([cx - 52*u, cy - 16*u, cx + 52*u, cy + 62*u], fill=accent + (255,), outline=(40, 20, 60, 255), width=int(4*u))
+        d.rectangle([cx - 60*u, cy - 36*u, cx + 60*u, cy - 12*u], fill=(245, 197, 66, 255), outline=(120, 70, 10, 255), width=int(4*u))
+        d.rectangle([cx - 9*u, cy - 36*u, cx + 9*u, cy + 62*u], fill=(245, 197, 66, 255))
+        for sgn in (-1, 1):
+            d.polygon([(cx, cy - 38*u), (cx + sgn*46*u, cy - 66*u), (cx + sgn*50*u, cy - 34*u)], fill=(245, 197, 66, 255), outline=(120, 70, 10, 255), width=int(3*u))
+        ell([cx/u - 10, cy/u - 48, cx/u + 10, cy/u - 28], fill=(245, 197, 66, 255))
+    elif kind == "rosca":  # rosca de Reyes con frutas
+        ell([cx/u - 72, cy/u - 46, cx/u + 72, cy/u + 46], fill=(214, 150, 78, 255), outline=(120, 70, 26, 255), width=int(5*u))
+        ell([cx/u - 34, cy/u - 20, cx/u + 34, cy/u + 20], fill=(30, 18, 44, 255))
+        for k in range(10):
+            ang = k * 2 * math.pi / 10
+            x, y = cx/u + math.cos(ang)*53, cy/u + math.sin(ang)*33
+            col = [(220, 50, 70), (60, 200, 140), (245, 197, 66), (240, 240, 240)][k % 4]
+            ell([x - 10, y - 8, x + 10, y + 8], fill=col + (255,))
+    elif kind == "gem":  # gema grande (incienso/mirra)
+        d.polygon([(cx - 44*u, cy - 30*u), (cx + 44*u, cy - 30*u), (cx, cy + 66*u)], fill=accent + (255,), outline=(255,255,255,255), width=int(4*u))
+        d.polygon([(cx - 44*u, cy - 30*u), (cx, cy - 30*u), (cx, cy + 66*u)], fill=(255, 255, 255, 70))
+        d.polygon([(cx - 44*u, cy - 30*u), (cx - 20*u, cy - 58*u), (cx + 20*u, cy - 58*u), (cx + 44*u, cy - 30*u)], fill=accent + (255,), outline=(255,255,255,255), width=int(4*u))
     elif kind == "badge":
         pts = []
         for k in range(10):
@@ -320,9 +377,30 @@ SKINS = [
     ("navidad_cempasuchil", "img/ships/cempasuchil.png", (26, 74, 48), (196, 44, 62), (252, 238, 204), "snow", (255, 255, 255), "santa_hat", (196, 30, 58), None),
 ]
 
+# Día de Reyes Magos (2-9 ene): una skin por nave existente (12), desbloqueable
+# con código skin_reyes_<nave>; la nave exclusiva ESTRELLA DE BELÉN se dibuja
+# aparte en make_belen_ship(). Paleta real: noche índigo + oro + gema por rey
+# (Melchor oro/rojo, Gaspar incienso verde-azul, Baltazar mirra púrpura).
+REYES_SKINS = [
+    ("reyes_interceptor", "img/ships/interceptor.png", (52, 14, 20), (168, 36, 48), (250, 214, 120), "stars", (245, 197, 66), "crown", (220, 50, 70), None),
+    ("reyes_assault", "img/ships/assault.png", (8, 44, 40), (22, 140, 120), (190, 245, 220), "gems", (245, 197, 66), "gift", (22, 140, 120), None),
+    ("reyes_tank", "img/ships/tank.png", (34, 14, 62), (110, 58, 180), (250, 220, 150), "stars", (245, 197, 66), "crown", (150, 90, 230), None),
+    ("reyes_spectre", "img/ships/spectre.png", (10, 16, 52), (44, 70, 170), (220, 235, 255), "stars", (255, 226, 130), "star4", (255, 226, 130), None),
+    ("reyes_destroyer", "img/ships/t-wind.png", (58, 30, 10), (196, 110, 40), (252, 230, 180), "dots", (220, 50, 70), "rosca", (214, 150, 78), None),
+    ("reyes_phoenix", "img/ships/phoenix.png", (66, 34, 6), (220, 150, 30), (255, 240, 190), "flames", (245, 197, 66), "star4", (255, 226, 130), None),
+    ("reyes_voidrunner", "img/ships/voidrunner.png", (6, 40, 48), (20, 150, 160), (200, 250, 240), "gems", (120, 240, 220), "gem", (30, 190, 180), None),
+    ("reyes_vt03", "img/ships/vt03/phase1.png", (40, 16, 66), (140, 80, 200), (245, 220, 255), "chevron", (245, 197, 66), "gem", (170, 100, 240), None),
+    ("reyes_nebula", "img/ships/nebula.png", (16, 12, 58), (84, 64, 200), (230, 225, 255), "stars", (255, 226, 130), "star4", (255, 226, 130), None),
+    ("reyes_rpd", "img/ships/rpd.png", (12, 26, 66), (40, 90, 190), (245, 220, 150), "stripes", (245, 197, 66), "crown", (60, 140, 240), None),
+    ("reyes_cempasuchil", "img/ships/cempasuchil.png", (62, 14, 44), (200, 60, 110), (255, 226, 150), "stars", (245, 197, 66), "rosca", (214, 150, 78), None),
+    ("reyes_noel", "img/texturas-especiales/evento-navidad/especial-navidad.png", (48, 16, 66), (150, 44, 90), (255, 230, 170), "stars", (245, 197, 66), "crown", (220, 50, 70), None),
+]
+
 OUT_DIRS = {
     "navidad_cempasuchil": "img/texturas-especiales/evento-navidad/cempasuchil.svg",
 }
+for _spec in REYES_SKINS:
+    OUT_DIRS[_spec[0]] = "img/texturas-especiales/evento-reyes/%s.svg" % _spec[0].replace("reyes_", "")
 
 
 def out_path(skin_id):
@@ -332,6 +410,8 @@ def out_path(skin_id):
 def make_skin(spec):
     skin_id, base, dark, mid, light, pat, pat_color, emb, accent, text = spec
     ship = load_ship(base)
+    if skin_id == "reyes_noel":
+        ship = ship.transpose(Image.ROTATE_270)  # la NOEL base viene de lado
     # voidrunner base trae fondo de damero quemado: se limpia antes de pintar
     if "voidrunner" in base:
         ship = clean_checkerboard(ship)
@@ -395,14 +475,87 @@ def fixed_images():
     return out
 
 
+
+def make_belen_ship():
+    """ESTRELLA DE BELÉN ★★: nave exclusiva de Reyes dibujada desde cero en el
+    estilo del juego (silueta simétrica nariz arriba, alas barridas, brillo).
+    Crucero real índigo/oro con corona en la proa, estrella de 4 puntas en el
+    fuselaje y las tres gemas (oro, incienso, mirra) en las alas."""
+    S = SIZE * 4
+    big = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(big)
+    u = S / 512.0
+    cx = 256 * u
+    def P(x, y): return (x * u, y * u)
+    def poly(pts, **kw): d.polygon([P(x, y) for x, y in pts], **kw)
+    def ell(box, **kw): d.ellipse([v * u for v in box], **kw)
+    indigo, indigo_d, gold, gold_l = (58, 48, 140, 255), (30, 24, 84, 255), (245, 197, 66, 255), (255, 232, 160, 255)
+    # alas barridas (detrás del fuselaje)
+    for sgn in (-1, 1):
+        poly([(256, 210), (256 + sgn*196, 372), (256 + sgn*208, 424), (256 + sgn*96, 392), (256 + sgn*44, 330)],
+             fill=indigo_d, outline=gold, width=int(5*u))
+        poly([(256 + sgn*30, 252), (256 + sgn*168, 378), (256 + sgn*84, 372), (256 + sgn*36, 318)],
+             fill=indigo)
+        # punta de ala dorada + gema
+        poly([(256 + sgn*196, 372), (256 + sgn*208, 424), (256 + sgn*150, 404)], fill=gold)
+    # motores
+    for dx in (-64, 64):
+        ell([256+dx-26, 392, 256+dx+26, 448], fill=(24, 20, 60, 255), outline=gold, width=int(4*u))
+        ell([256+dx-14, 404, 256+dx+14, 438], fill=(120, 220, 255, 255))
+        ell([256+dx-6, 412, 256+dx+6, 432], fill=(240, 252, 255, 255))
+    # fuselaje
+    poly([(256, 44), (292, 150), (306, 300), (292, 420), (220, 420), (206, 300), (220, 150)],
+         fill=indigo, outline=gold, width=int(5*u))
+    poly([(256, 44), (292, 150), (300, 300), (256, 300)], fill=(84, 70, 190, 255))
+    # franja dorada central
+    poly([(246, 120), (266, 120), (272, 420), (240, 420)], fill=gold)
+    # cabina
+    ell([228, 150, 284, 226], fill=(140, 225, 255, 255), outline=gold_l, width=int(4*u))
+    ell([240, 160, 268, 200], fill=(235, 250, 255, 255))
+    # corona en la proa
+    poly([(216, 108), (216, 66), (236, 88), (256, 52), (276, 88), (296, 66), (296, 108)],
+         fill=gold, outline=(120, 70, 10, 255), width=int(4*u))
+    d.rectangle([216*u, 108*u, 296*u, 122*u], fill=(217, 164, 32, 255), outline=(120, 70, 10, 255), width=int(3*u))
+    # estrella de Belén en el fuselaje
+    pts = []
+    for k in range(8):
+        ang = -math.pi/2 + k * math.pi/4
+        rr = 52 if k % 2 == 0 else 15
+        if k == 4: rr = 68
+        pts.append((256 + math.cos(ang)*rr, 308 + math.sin(ang)*rr))
+    poly(pts, fill=(255, 226, 130, 255), outline=(180, 120, 20, 255), width=int(3*u))
+    ell([244, 296, 268, 320], fill=(255, 248, 220, 255))
+    # tres gemas: oro (centro alas), incienso y mirra
+    for dx, col in ((-118, (30, 190, 180, 255)), (118, (170, 100, 240, 255))):
+        poly([(256+dx, 318), (256+dx+20, 344), (256+dx, 376), (256+dx-20, 344)], fill=col, outline=(255,255,255,255), width=int(3*u))
+    ell([240, 382, 272, 414], fill=(220, 50, 70, 255), outline=gold_l, width=int(3*u))
+    # paneles, remaches y llamas de motor (detalle estilo juego)
+    for sgn in (-1, 1):
+        d.line([P(256 + sgn*52, 300), P(256 + sgn*168, 392)], fill=gold, width=int(4*u))
+        d.line([P(256 + sgn*44, 262), P(256 + sgn*128, 352)], fill=(120, 104, 230, 255), width=int(4*u))
+        for t in (0.25, 0.5, 0.75):
+            x = 256 + sgn*(60 + 120*t); y = 306 + 76*t
+            ell([x-5, y-5, x+5, y+5], fill=gold_l)
+        poly([(256 + sgn*64 - 16, 446), (256 + sgn*64, 496), (256 + sgn*64 + 16, 446)], fill=(90, 200, 255, 200))
+        poly([(256 + sgn*64 - 8, 446), (256 + sgn*64, 478), (256 + sgn*64 + 8, 446)], fill=(235, 250, 255, 230))
+    d.line([P(228, 240), P(224, 400)], fill=(120, 104, 230, 255), width=int(4*u))
+    d.line([P(284, 240), P(288, 400)], fill=(24, 18, 70, 255), width=int(4*u))
+    ship = big.resize((SIZE, SIZE), Image.LANCZOS)
+    canvas = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
+    canvas.alpha_composite(glow_behind(ship, (245, 197, 66)))
+    canvas.alpha_composite(ship)
+    return canvas
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--png-dir", help="también exportar PNG sueltos a esta carpeta")
+    ap.add_argument("--solo-reyes", action="store_true", help="solo generar arte de Reyes Magos (no toca lo demás)")
     args = ap.parse_args()
     if args.png_dir:
         os.makedirs(args.png_dir, exist_ok=True)
     total = 0
-    for spec in SKINS:
+    specs = REYES_SKINS if args.solo_reyes else SKINS + REYES_SKINS
+    for spec in specs:
         im = make_skin(spec)
         path = out_path(spec[0])
         n = save_svg(im, path, spec[0])
@@ -410,13 +563,20 @@ def main():
         print("%-24s %6d KB  %s" % (spec[0], n // 1024, os.path.relpath(path, ROOT)))
         if args.png_dir:
             im.save(os.path.join(args.png_dir, spec[0] + ".png"))
-    for im, path, title in fixed_images():
+    belen = make_belen_ship()
+    bpath = p("img/texturas-especiales/evento-reyes/especial-reyes.svg")
+    n = save_svg(belen, bpath, "ESTRELLA DE BELÉN (nave exclusiva Reyes Magos)")
+    total += n
+    print("%-24s %6d KB  %s" % ("belen (nave)", n // 1024, os.path.relpath(bpath, ROOT)))
+    if args.png_dir:
+        belen.save(os.path.join(args.png_dir, "belen.png"))
+    for im, path, title in ([] if args.solo_reyes else fixed_images()):
         n = save_svg(im, path, title)
         total += n
         print("%-24s %6d KB  %s" % (title[:24], n // 1024, os.path.relpath(path, ROOT)))
         if args.png_dir:
             im.save(os.path.join(args.png_dir, os.path.basename(path).replace(".svg", ".png")))
-    print("TOTAL %.1f MB en %d archivos" % (total / 1048576, len(SKINS) + 3))
+    print("TOTAL %.1f MB" % (total / 1048576))
     return 0
 
 

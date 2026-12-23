@@ -999,6 +999,10 @@ loadShipSprite("noel", [
     "../img/texturas-especiales/evento-navidad/especial-navidad.svg",
     "img/texturas-especiales/evento-navidad/especial-navidad.svg"
 ]);
+loadShipSprite("belen", [
+    "../img/texturas-especiales/evento-reyes/especial-reyes.svg",
+    "img/texturas-especiales/evento-reyes/especial-reyes.svg"
+]);
     /* Horror / event skins */
     if (window.SpaceStrikeSkins && window.SpaceStrikeSkins.catalog) {
         Object.keys(window.SpaceStrikeSkins.catalog).forEach(function (kid) {
@@ -2734,7 +2738,7 @@ function attemptPlayerFire() {
     const rpdPenta = !vt03Fighter && player.rpdShip && player.rpdPentaActive > 0;
     const bColor = vt03Fighter ? "#d1d5db" : (player.specialBulletColor || null);
 
-    function pushShot(ox, vx, laser) {
+    function pushShot(ox, vx, laser, shotColor) {
         if (vt03Fighter) laser = false;
         playerProjectiles.push({
             x: player.x + (ox || 0),
@@ -2744,13 +2748,15 @@ function attemptPlayerFire() {
             damage: laser ? dmg + 1 : dmg,
             pierce: laser ? true : (vt03Fighter ? false : pierce),
             vx: vx || 0,
-            color: laser ? "#ff6b9d" : bColor,
+            color: laser ? "#ff6b9d" : (shotColor || bColor),
             laser: !!laser
         });
     }
 
     /* Nebula/VT-03 armada: doble cañón. Fase 2: un solo cañón simple */
     const forceDouble = !vt03Fighter && !!(player.specialStats && player.specialStats.doubleCannon);
+    /* ESTRELLA DE BELÉN: disparo triple en abanico LOS TRES DONES */
+    const tripleOn = !vt03Fighter && !!(player.tripleCannon || (player.specialStats && player.specialStats.tripleCannon));
     const doubleOn = !vt03Fighter && (useDouble || forceDouble);
     const multiOn = !vt03Fighter && useMulti;
 
@@ -2765,6 +2771,18 @@ function attemptPlayerFire() {
         pushShot(10, 110, false);
         pushShot(-18, -200, false);
         pushShot(18, 200, false);
+        createMuzzleParticles(player.x, player.y - 27);
+    } else if (tripleOn && multiOn) {
+        pushShot(-18, -150, isLaser, "#2ee6c8");
+        pushShot(-8, -60, isLaser, "#ffd56a");
+        pushShot(8, 60, isLaser, "#ffd56a");
+        pushShot(18, 150, isLaser, "#c084fc");
+        createMuzzleParticles(player.x, player.y - 27);
+    } else if (tripleOn) {
+        /* oro al centro, incienso y mirra a los lados */
+        pushShot(0, 0, isLaser, "#ffd56a");
+        pushShot(-14, -95, isLaser, "#2ee6c8");
+        pushShot(14, 95, isLaser, "#c084fc");
         createMuzzleParticles(player.x, player.y - 27);
     } else if (doubleOn && multiOn) {
         pushShot(-14, -70, isLaser);

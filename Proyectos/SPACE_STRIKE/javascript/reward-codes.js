@@ -102,6 +102,8 @@
             shipId = "cempasuchil";
         } else if (reward === "noel" || reward === "ship_noel") {
             shipId = "noel";
+        } else if (reward === "belen" || reward === "estrella_de_belen" || reward === "ship_belen") {
+            shipId = "belen";
         } else if (window.SpaceStrikeShips && window.SpaceStrikeShips.catalog && window.SpaceStrikeShips.catalog[reward]) {
             shipId = reward;
         }

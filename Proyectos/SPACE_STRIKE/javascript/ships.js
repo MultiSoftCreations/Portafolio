@@ -232,6 +232,31 @@ const SHIP_CATALOG = {
         }
     },
 
+    belen: {
+        id: "belen",
+        name: "ESTRELLA DE BELÉN ★★",
+        desc: "EXCLUSIVA EVENTO DÍA DE REYES MAGOS (2-9 ene). Disparo triple en abanico LOS TRES DONES (oro, incienso y mirra), escudo 1 y balas doradas. Canjea código en Recompensas; permanente.",
+        cost: 0,
+        free: false,
+        special: true,
+        codeOnly: true,
+        event: "reyes_magos_2027",
+        speed: 445,
+        fireRate: 155,
+        maxHealth: 4,
+        damageBonus: 1,
+        color: "#3a3090",
+        accent: "#f5c542",
+        sprite: "../img/texturas-especiales/evento-reyes/especial-reyes.svg",
+        specialStats: {
+            tripleCannon: true,
+            agility: true,
+            shieldMax: 1,
+            shieldRegenSec: 50,
+            bulletColor: "#ffd56a",
+            laserChance: 0.06
+        }
+    },
 
 };
 
@@ -463,6 +488,7 @@ function applyShipToPlayer(player) {
     player.specialStats = ship.specialStats || null;
     if (ship.specialStats) {
         if (ship.specialStats.doubleCannon) player.doubleCannon = true;
+        player.tripleCannon = !!ship.specialStats.tripleCannon;
         if (ship.specialStats.agility) {
             player.baseSpeed = Math.max(player.baseSpeed || 0, ship.speed);
             player.specialAgility = true;
@@ -487,6 +513,7 @@ function applyShipToPlayer(player) {
             player.nebulaShieldCdMax = 22;
         }
     } else {
+        player.tripleCannon = false;
         player.specialAgility = false;
         player.specialShieldMax = 0;
         player.specialShieldRegenSec = 60;
