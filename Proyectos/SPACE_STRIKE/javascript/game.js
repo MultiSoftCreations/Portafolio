@@ -937,17 +937,14 @@ function loadShipSprite(id, srcList) {
 function ensureVt03Sprites() {
     loadShipSprite("vt03", [
         "../img/ships/vt03/phase1.png",
-        "../img/ships/vt03.png",
-        "../img/texturas-especiales/vt03-phase1.png",
+        "../img/ships/vt03/phase1.png",
         "img/ships/vt03/phase1.png",
-        "img/ships/vt03.png",
-        "img/texturas-especiales/vt03-phase1.png",
+        "img/ships/vt03/phase1.png",
         "/img/ships/vt03/phase1.png",
-        "/img/ships/vt03.png"
+        "/img/ships/vt03/phase1.png"
     ]);
     loadShipSprite("vt03-core", [
         "../img/ships/vt03/core.png",
-        "../img/texturas-especiales/vt03-core.png",
         "img/ships/vt03/core.png",
         "/img/ships/vt03/core.png"
     ]);
@@ -965,24 +962,24 @@ function ensureVt03Sprites() {
 /* Try several relative paths (localhost / netlify / nested) */
 loadShipSprite("assault", [
     "../img/ships/assault.png",
-    "../img/texturas-especiales/assault.png",
+    "../img/ships/assault.png",
     "img/ships/assault.png"
 ]);
 loadShipSprite("tank", [
     "../img/ships/tank.png",
-    "../img/texturas-especiales/tank.png",
+    "../img/ships/tank.png",
     "img/ships/tank.png"
 ]);
 loadShipSprite("spectre", [
     "../img/ships/spectre.png",
-    "../img/texturas-especiales/spectre.png",
+    "../img/ships/spectre.png",
     "img/ships/spectre.png"
 ]);
 loadShipSprite("interceptor", [
     "../img/ships/interceptor.png",
-    "../img/texturas-especiales/interceptor.png",
+    "../img/ships/interceptor.png",
     "img/ships/interceptor.png",
-    "img/texturas-especiales/interceptor.png"
+    "img/ships/interceptor.png"
 ]);
 loadShipSprite("destroyer", [
     "../img/ships/t-wind.png",
@@ -1001,18 +998,18 @@ loadShipSprite("destroyer", [
     }
 
     loadShipSprite("cempasuchil", [
-        "../img/texturas-especiales/cempasuchil-eterno.png",
         "../img/ships/cempasuchil.png",
-        "img/texturas-especiales/cempasuchil-eterno.png",
+        "../img/ships/cempasuchil.png",
         "img/ships/cempasuchil.png",
-        "/img/texturas-especiales/cempasuchil-eterno.png"
+        "img/ships/cempasuchil.png",
+        "/img/ships/cempasuchil.png"
     ]);
 loadShipSprite("nebula", [
-    "../img/texturas-especiales/nave-especial.png",
     "../img/ships/nebula.png",
-    "img/texturas-especiales/nave-especial.png",
+    "../img/ships/nebula.png",
     "img/ships/nebula.png",
-    "/img/texturas-especiales/nave-especial.png",
+    "img/ships/nebula.png",
+    "/img/ships/nebula.png",
     "/img/ships/nebula.png"
 ]);
 loadShipSprite("overlord", [
@@ -1021,15 +1018,15 @@ loadShipSprite("overlord", [
     "/img/bosses/overlord-muertos.png"
 ]);
 loadShipSprite("rpd", [
-    "../img/texturas-especiales/rpd-leon.png",
     "../img/ships/rpd.png",
-    "img/texturas-especiales/rpd-leon.png",
+    "../img/ships/rpd.png",
+    "img/ships/rpd.png",
     "img/ships/rpd.png"
 ]);
 loadShipSprite("rpd-drone", [
-    "../img/texturas-especiales/rpd-drone.png",
     "../img/ships/rpd-drone.png",
-    "img/texturas-especiales/rpd-drone.png",
+    "../img/ships/rpd-drone.png",
+    "img/ships/rpd-drone.png",
     "img/ships/rpd-drone.png"
 ]);
 /* VT-03 premium (phase1 + parts) */
@@ -1038,9 +1035,9 @@ if (typeof ensureVt03Sprites === "function") {
 } else {
     loadShipSprite("vt03", [
         "../img/ships/vt03/phase1.png",
-        "../img/ships/vt03.png",
+        "../img/ships/vt03/phase1.png",
         "img/ships/vt03/phase1.png",
-        "img/ships/vt03.png",
+        "img/ships/vt03/phase1.png",
         "/img/ships/vt03/phase1.png"
     ]);
     loadShipSprite("vt03-core", [
@@ -1438,9 +1435,9 @@ function applyOwnedUpgrades() {
         if (typeof loadShipSprite === "function") {
             loadShipSprite("interceptor", [
                 "../img/ships/interceptor.png",
-                "../img/texturas-especiales/interceptor.png",
+                "../img/ships/interceptor.png",
                 "img/ships/interceptor.png",
-                "img/texturas-especiales/interceptor.png"
+                "img/ships/interceptor.png"
             ]);
         }
     }
@@ -1448,7 +1445,7 @@ function applyOwnedUpgrades() {
         if (typeof loadShipSprite === "function") {
             loadShipSprite("assault", [
                 "../img/ships/assault.png",
-                "../img/texturas-especiales/assault.png",
+                "../img/ships/assault.png",
                 "img/ships/assault.png"
             ]);
         }
@@ -1457,7 +1454,7 @@ function applyOwnedUpgrades() {
         if (typeof loadShipSprite === "function") {
             loadShipSprite("tank", [
                 "../img/ships/tank.png",
-                "../img/texturas-especiales/tank.png",
+                "../img/ships/tank.png",
                 "img/ships/tank.png"
             ]);
         }
@@ -1466,7 +1463,7 @@ function applyOwnedUpgrades() {
         if (typeof loadShipSprite === "function") {
             loadShipSprite("spectre", [
                 "../img/ships/spectre.png",
-                "../img/texturas-especiales/spectre.png",
+                "../img/ships/spectre.png",
                 "img/ships/spectre.png"
             ]);
         }
@@ -1489,9 +1486,9 @@ function applyOwnedUpgrades() {
         }
         if (typeof loadShipSprite === "function") {
             loadShipSprite("nebula", [
-                "../img/texturas-especiales/nave-especial.png",
                 "../img/ships/nebula.png",
-                "img/texturas-especiales/nave-especial.png",
+                "../img/ships/nebula.png",
+                "img/ships/nebula.png",
                 "img/ships/nebula.png",
                 "/img/ships/nebula.png"
             ]);
@@ -1502,9 +1499,9 @@ function applyOwnedUpgrades() {
         player.rpdShip = true;
         if (typeof loadShipSprite === "function") {
             loadShipSprite("rpd", [
-                "../img/texturas-especiales/rpd-leon.png",
                 "../img/ships/rpd.png",
-                "img/texturas-especiales/rpd-leon.png",
+                "../img/ships/rpd.png",
+                "img/ships/rpd.png",
                 "img/ships/rpd.png"
             ]);
         }
@@ -1531,9 +1528,9 @@ function applyOwnedUpgrades() {
         } else if (typeof loadShipSprite === "function") {
             loadShipSprite("vt03", [
                 "../img/ships/vt03/phase1.png",
-                "../img/ships/vt03.png",
+                "../img/ships/vt03/phase1.png",
                 "img/ships/vt03/phase1.png",
-                "img/ships/vt03.png",
+                "img/ships/vt03/phase1.png",
                 "/img/ships/vt03/phase1.png"
             ]);
             loadShipSprite("vt03-core", [

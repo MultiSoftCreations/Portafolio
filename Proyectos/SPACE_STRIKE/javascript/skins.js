@@ -108,7 +108,7 @@
             name: "ASALTO CEMPASÚCHIL",
             desc: "Asalto en tonos de ofrenda. Solo naves no especiales.",
             ships: ["assault", "phoenix"],
-            sprite: "../img/texturas-especiales/assault.png",
+            sprite: "../img/ships/assault.png",
             event: "dia_muertos"
         },
         muertos_interceptor: {
@@ -116,7 +116,7 @@
             name: "INTERCEPTOR OFRENDA",
             desc: "Interceptor temático Día de Muertos.",
             ships: ["interceptor", "voidrunner"],
-            sprite: "../img/texturas-especiales/interceptor.png",
+            sprite: "../img/ships/interceptor.png",
             event: "dia_muertos"
         },
         muertos_tank: {
@@ -124,7 +124,7 @@
             name: "TANQUE CALAVERA",
             desc: "Tanque en colores de altar.",
             ships: ["tank", "vt03"],
-            sprite: "../img/texturas-especiales/tank.png",
+            sprite: "../img/ships/tank.png",
             event: "dia_muertos"
         },
         muertos_spectre: {
@@ -132,7 +132,7 @@
             name: "SPECTRE VELADA",
             desc: "Spectre en púrpura y cempasúchil.",
             ships: ["spectre", "voidrunner"],
-            sprite: "../img/texturas-especiales/spectre.png",
+            sprite: "../img/ships/spectre.png",
             event: "dia_muertos"
         },
         muertos_destroyer: {
@@ -148,7 +148,7 @@
             name: "VT-03 NOCHE DE MUERTOS",
             desc: "Skin premium VT-03 del evento.",
             ships: ["vt03"],
-            sprite: "../img/ships/vt03.png",
+            sprite: "../img/ships/vt03/phase1.png",
             event: "dia_muertos"
         },
         muertos_phoenix: {
