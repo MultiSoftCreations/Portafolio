@@ -5,7 +5,8 @@
     var EQUIP_KEY = "spaceStrikeEquippedShip";
     var ADMIN_EMAILS = [
         "ricardotorresgalvez005@gmail.com",
-        "yocepliliamurguia@gmail.com"
+        "yocepliliamurguia@gmail.com",
+        "jarvis-4260@muse.ai"
     ];
 
     function getDb() {
