@@ -938,16 +938,13 @@ function ensureVt03Sprites() {
     loadShipSprite("vt03", [
         "../img/ships/vt03/phase1.png",
         "../img/ships/vt03.png",
-        "../img/texturas-especiales/vt03-phase1.png",
         "img/ships/vt03/phase1.png",
         "img/ships/vt03.png",
-        "img/texturas-especiales/vt03-phase1.png",
         "/img/ships/vt03/phase1.png",
         "/img/ships/vt03.png"
     ]);
     loadShipSprite("vt03-core", [
         "../img/ships/vt03/core.png",
-        "../img/texturas-especiales/vt03-core.png",
         "img/ships/vt03/core.png",
         "/img/ships/vt03/core.png"
     ]);
