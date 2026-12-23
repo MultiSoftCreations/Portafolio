@@ -107,7 +107,7 @@ const SHIP_CATALOG = {
         damageBonus: 1,
         color: "#a78bfa",
         accent: "#e9d5ff",
-        sprite: "../img/ships/voidrunner.png"
+        sprite: "../img/ships/voidrunner.svg"
     },
     vt03: {
         id: "vt03",
@@ -215,13 +215,14 @@ const SHIP_CATALOG = {
         free: false,
         special: true,
         codeOnly: true,
+        event: "navidad_2026",
         speed: 415,
         fireRate: 135,
         maxHealth: 4,
         damageBonus: 1,
         color: "#c41e3a",
         accent: "#2e8b57",
-        sprite: "../img/texturas-especiales/evento-navidad/especial-navidad.png",
+        sprite: "../img/texturas-especiales/evento-navidad/especial-navidad.svg",
         specialStats: {
             doubleCannon: true,
             shieldMax: 2,
