@@ -82,6 +82,16 @@ function deptLabel(id) {
   return DEPTS.find((d) => d.id === id)?.label || id;
 }
 
+// Nombre visible real de una persona: username, o su nombre del
+// perfil, o la parte local de su correo. Nunca un genérico.
+function profileDisplayName(profile, email) {
+  if (profile?.username) return profile.username;
+  if (profile?.displayName) return profile.displayName;
+  const mail = email || profile?.email || "";
+  if (mail.includes("@")) return mail.split("@")[0];
+  return "Miembro del equipo";
+}
+
 function show(el) {
   if (el) el.classList.remove("hidden");
 }
@@ -101,11 +111,12 @@ async function loadProfile(uid) {
   const ref = doc(db, "perfiles", uid);
   const snap = await getDoc(ref);
   if (!snap.exists()) {
-    return { username: null, departments: [], rango: "usuario" };
+    return { username: null, displayName: null, departments: [], rango: "usuario" };
   }
   const data = snap.data();
   return {
-    username: data.username || null,
+    username: data.username || data.userName || data.nombreUsuario || null,
+    displayName: data.displayName || data.nombre || data.name || null,
     departments: Array.isArray(data.departments) ? data.departments : [],
     rango: data.rango || "usuario",
     email: data.email || null,
@@ -207,30 +218,32 @@ async function loadThreads() {
     const dept = STATE.currentDept;
     let threads = [];
 
-    // Hilos donde este dept es origen o destino
-    // Sin orderBy del servidor: así no se necesita índice compuesto.
-    // El orden por actividad se hace abajo, en el cliente.
-    const qOrigin = query(
-      collection(db, "forum_threads"),
-      where("originDept", "==", dept),
-      limit(100)
-    );
-    const qTarget = query(
-      collection(db, "forum_threads"),
-      where("targetDepts", "array-contains", dept),
-      limit(100)
-    );
-
-    const [snapO, snapT] = await Promise.all([getDocs(qOrigin), getDocs(qTarget)]);
+    // Consulta comprobable por las reglas: cada hilo lleva
+    // visibleUids con los uid que pueden verlo, y se pide solo
+    // los que me incluyen. Firestore no puede comprobar una regla
+    // compuesta origen/destino en consultas de lista; con
+    // visibleUids sí. El admin ve todo por regla.
+    // Sin orderBy del servidor: no se necesita índice compuesto.
+    const q = STATE.isAdmin
+      ? query(collection(db, "forum_threads"), limit(200))
+      : query(
+          collection(db, "forum_threads"),
+          where("visibleUids", "array-contains", STATE.user.uid),
+          limit(200)
+        );
+    const snap = await getDocs(q);
     const map = new Map();
-    snapO.forEach((s) => map.set(s.id, { id: s.id, ...s.data() }));
-    snapT.forEach((s) => map.set(s.id, { id: s.id, ...s.data() }));
+    snap.forEach((s) => map.set(s.id, { id: s.id, ...s.data() }));
 
-    threads = Array.from(map.values()).sort((a, b) => {
+    threads = Array.from(map.values())
+      .filter(
+        (t) => t.originDept === dept || (t.targetDepts || []).includes(dept)
+      )
+      .sort((a, b) => {
       const ta = a.lastActivity?.toMillis?.() || 0;
-      const tb = b.lastActivity?.toMillis?.() || 0;
-      return tb - ta;
-    });
+        const tb = b.lastActivity?.toMillis?.() || 0;
+        return tb - ta;
+      });
 
     // Filtrar por pestaña
     if (STATE.currentTab === "inbox") {
@@ -462,10 +475,20 @@ async function submitNewThread(e) {
     const targetDepts = Array.from(STATE.selectedTargetDepts);
     const tags = Array.from(STATE.selectedTopics);
 
+    // visibleUids: miembros de origen y destino según dept_roster
+    // (solo uid + departamento, sin nombres), más el autor siempre.
+    // El admin ve todo por regla, no necesita estar en la lista.
+    const visibleUids = await collectVisibleUids([
+      STATE.currentDept,
+      ...targetDepts,
+    ]);
+    if (!visibleUids.includes(STATE.user.uid)) visibleUids.push(STATE.user.uid);
+
     const threadRef = await addDoc(collection(db, "forum_threads"), {
       title,
       originDept: STATE.currentDept,
       targetDepts,
+      visibleUids,
       tags,
       status: "abierto",
       createdBy: STATE.user.uid,
@@ -477,7 +500,7 @@ async function submitNewThread(e) {
     await addDoc(collection(db, "forum_threads", threadRef.id, "messages"), {
       text: body,
       authorUid: STATE.user.uid,
-      authorUsername: STATE.profile.username || "usuario",
+      authorUsername: profileDisplayName(STATE.profile, STATE.user.email),
       authorDept: STATE.currentDept,
       createdAt: serverTimestamp(),
     });
@@ -505,7 +528,7 @@ async function submitReply(e) {
     await addDoc(collection(db, "forum_threads", STATE.currentThreadId, "messages"), {
       text,
       authorUid: STATE.user.uid,
-      authorUsername: STATE.profile.username || "usuario",
+      authorUsername: profileDisplayName(STATE.profile, STATE.user.email),
       authorDept: STATE.currentDept,
       createdAt: serverTimestamp(),
     });
@@ -566,8 +589,11 @@ async function loadMembers() {
       const d = s.data();
       const item = document.createElement("div");
       item.className = "member-item";
+      const label = d.username
+        ? "@" + d.username
+        : d.displayName || "Miembro del equipo";
       item.innerHTML = `
-        <span class="uname">@${escapeHtml(d.username || "usuario")}</span>
+        <span class="uname">${escapeHtml(label)}</span>
       `;
       list.appendChild(item);
     });
@@ -583,31 +609,138 @@ async function loadMembers() {
 async function syncOwnDeptMembers() {
   // Cada quien registra su propia ficha solo en sus departamentos.
   // El admin no se registra en todos: solo en los de su perfil.
+  // dept_members lleva el nombre (solo lo ve ese equipo);
+  // dept_roster lleva solo uid + departamento, para poder armar
+  // visibleUids de hilos dirigidos a otros departamentos sin
+  // exponer nombres de equipos ajenos.
   const own = (STATE.profile.departments || []).filter((id) =>
     DEPTS.some((d) => d.id === id)
   );
   await Promise.all(
-    own.map((dept) =>
+    own.flatMap((dept) => [
       setDoc(
         doc(db, "dept_members", `${dept}_${STATE.user.uid}`),
-        { dept, uid: STATE.user.uid, username: STATE.profile.username || "usuario" },
+        {
+          dept,
+          uid: STATE.user.uid,
+          username: STATE.profile.username || null,
+          displayName: profileDisplayName(STATE.profile, STATE.user.email),
+        },
         { merge: true }
-      ).catch(() => {})
-    )
+      ).catch(() => {}),
+      setDoc(
+        doc(db, "dept_roster", `${dept}_${STATE.user.uid}`),
+        { dept, uid: STATE.user.uid },
+        { merge: true }
+      ).catch(() => {}),
+    ])
   );
 }
 
-async function syncDeptMembersFor(uid, username, depts) {
+async function syncDeptMembersFor(uid, username, depts, displayName) {
   await Promise.all(
-    DEPTS.map(async (d) => {
-      const ref = doc(db, "dept_members", `${d.id}_${uid}`);
+    DEPTS.flatMap((d) => {
+      const memberRef = doc(db, "dept_members", `${d.id}_${uid}`);
+      const rosterRef = doc(db, "dept_roster", `${d.id}_${uid}`);
       if (depts.includes(d.id)) {
-        await setDoc(ref, { dept: d.id, uid, username: username || "usuario" }, { merge: true });
-      } else {
-        await deleteDoc(ref).catch(() => {});
+        return [
+          setDoc(
+            memberRef,
+            { dept: d.id, uid, username: username || null, displayName: displayName || username || null },
+            { merge: true }
+          ),
+          setDoc(rosterRef, { dept: d.id, uid }, { merge: true }),
+        ];
       }
+      return [deleteDoc(memberRef).catch(() => {}), deleteDoc(rosterRef).catch(() => {})];
     })
   );
+}
+
+// uid de los miembros de unos departamentos, desde dept_roster.
+async function collectVisibleUids(deptIds) {
+  const uids = new Set();
+  await Promise.all(
+    [...new Set(deptIds)].map(async (dept) => {
+      try {
+        const snap = await getDocs(
+          query(collection(db, "dept_roster"), where("dept", "==", dept), limit(100))
+        );
+        snap.forEach((s) => {
+          if (s.data().uid) uids.add(s.data().uid);
+        });
+      } catch (_) {}
+    })
+  );
+  return Array.from(uids);
+}
+
+// visibleUids correcto de un hilo según dept_members (admin) o
+// dept_roster. El autor siempre queda incluido.
+async function computeVisibleUids(thread, source) {
+  const depts = [thread.originDept, ...(thread.targetDepts || [])].filter(Boolean);
+  const uids = new Set();
+  await Promise.all(
+    [...new Set(depts)].map(async (dept) => {
+      try {
+        const snap = await getDocs(
+          query(collection(db, source), where("dept", "==", dept), limit(100))
+        );
+        snap.forEach((s) => {
+          if (s.data().uid) uids.add(s.data().uid);
+        });
+      } catch (_) {}
+    })
+  );
+  if (thread.createdBy) uids.add(thread.createdBy);
+  return Array.from(uids).sort();
+}
+
+function sameUidSet(a, b) {
+  const sa = [...(a || [])].sort();
+  const sb = [...(b || [])].sort();
+  return sa.length === sb.length && sa.every((v, i) => v === sb[i]);
+}
+
+// Migración y refresco (solo admin, al entrar): rellena
+// visibleUids en hilos viejos que no lo tienen —como el hilo de
+// prueba de Ric— y corrige los que quedaron desactualizados.
+// Así nadie tiene que recrear hilos a mano.
+async function migrateThreadVisibility() {
+  if (!STATE.isAdmin) return;
+  try {
+    const snap = await getDocs(query(collection(db, "forum_threads"), limit(200)));
+    for (const t of snap.docs) {
+      const data = t.data();
+      const correct = await computeVisibleUids(data, "dept_members");
+      if (!sameUidSet(data.visibleUids, correct)) {
+        await updateDoc(doc(db, "forum_threads", t.id), { visibleUids: correct }).catch(() => {});
+      }
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+// Tras cambiar asignaciones: actualiza visibleUids de los hilos
+// de los departamentos tocados, para que el que entra vea lo que
+// debe y el que sale deje de verlo.
+async function resyncVisibleUidsForDepts(deptIds) {
+  if (!STATE.isAdmin || !deptIds.length) return;
+  try {
+    const snap = await getDocs(query(collection(db, "forum_threads"), limit(200)));
+    for (const t of snap.docs) {
+      const data = t.data();
+      const involved = [data.originDept, ...(data.targetDepts || [])];
+      if (!involved.some((d) => deptIds.includes(d))) continue;
+      const correct = await computeVisibleUids(data, "dept_members");
+      if (!sameUidSet(data.visibleUids, correct)) {
+        await updateDoc(doc(db, "forum_threads", t.id), { visibleUids: correct }).catch(() => {});
+      }
+    }
+  } catch (err) {
+    console.error(err);
+  }
 }
 
 // ---------- Contadores de no leídos ----------
@@ -621,21 +754,26 @@ async function refreshUnreadBadges() {
       lastRead.set(r.id, r.data().lastReadAt?.toMillis?.() || 0);
     });
 
+    const snap = STATE.isAdmin
+      ? await getDocs(query(collection(db, "forum_threads"), limit(200)))
+      : await getDocs(
+          query(
+            collection(db, "forum_threads"),
+            where("visibleUids", "array-contains", STATE.user.uid),
+            limit(200)
+          )
+        );
+    const allThreads = [];
+    snap.forEach((t) => allThreads.push({ id: t.id, ...t.data() }));
+
     for (const dept of STATE.myDepts) {
-      const snap = await getDocs(
-        query(
-          collection(db, "forum_threads"),
-          where("targetDepts", "array-contains", dept),
-          limit(100)
-        )
-      );
       let count = 0;
-      snap.forEach((t) => {
-        const d = t.data();
+      allThreads.forEach((d) => {
+        if (!(d.targetDepts || []).includes(dept)) return;
         if (d.originDept === dept) return;
         if (d.createdBy === STATE.user.uid) return;
         const activity = d.lastActivity?.toMillis?.() || 0;
-        if (activity > (lastRead.get(t.id) || 0)) count += 1;
+        if (activity > (lastRead.get(d.id) || 0)) count += 1;
       });
       const badge = document.querySelector(`[data-unread="${dept}"]`);
       if (badge) {
@@ -704,10 +842,22 @@ async function submitAssign(e) {
     }
 
     const depts = Array.from(STATE.adminSelectedDepts);
+    const perfilSnap = await getDoc(doc(db, "perfiles", uid)).catch(() => null);
+    const perfil = perfilSnap?.exists() ? perfilSnap.data() : {};
+    const oldDepts = Array.isArray(perfil.departments) ? perfil.departments : [];
     await updateDoc(doc(db, "perfiles", uid), {
       departments: depts,
     });
-    await syncDeptMembersFor(uid, username, depts);
+    await syncDeptMembersFor(
+      uid,
+      username,
+      depts,
+      perfil.displayName || perfil.nombre || username
+    );
+    const changed = DEPTS.map((d) => d.id).filter(
+      (id) => oldDepts.includes(id) !== depts.includes(id)
+    );
+    await resyncVisibleUidsForDepts(changed);
 
     setStatus(statusEl, `Asignado: @${username} → ${depts.map(deptLabel).join(", ") || "(ninguno)"}`, "ok");
     STATE.adminSelectedDepts.clear();
@@ -795,11 +945,12 @@ onAuthStateChanged(auth, async (user) => {
     // UI
     $("sidebar-uname").textContent = STATE.profile.username
       ? `@${STATE.profile.username}`
-      : maskEmail(user.email);
+      : profileDisplayName(STATE.profile, user.email);
 
     showGate("app");
     renderDeptList();
     await syncOwnDeptMembers();
+    await migrateThreadVisibility();
     selectDept(STATE.myDepts[0]);
     refreshUnreadBadges();
   } catch (err) {

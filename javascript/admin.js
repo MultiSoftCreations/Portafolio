@@ -12,6 +12,7 @@ import {
   updateDoc,
   deleteDoc,
   query,
+  where,
   orderBy,
   arrayUnion,
   increment,
@@ -257,6 +258,52 @@ const FORUM_DEPTS = [
   { id: "seguridad", label: "Seguridad" },
 ];
 
+// visibleUids de un hilo según dept_members; el autor siempre va.
+async function computeVisibleUidsAdmin(thread) {
+  const depts = [thread.originDept, ...(thread.targetDepts || [])].filter(Boolean);
+  const uids = new Set();
+  await Promise.all(
+    [...new Set(depts)].map(async (dept) => {
+      try {
+        const snap = await getDocs(
+          query(collection(db, "dept_members"), where("dept", "==", dept))
+        );
+        snap.forEach((m) => {
+          if (m.data().uid) uids.add(m.data().uid);
+        });
+      } catch (_) {}
+    })
+  );
+  if (thread.createdBy) uids.add(thread.createdBy);
+  return Array.from(uids).sort();
+}
+
+// Tras cambiar asignaciones, actualiza visibleUids de los hilos
+// de los departamentos tocados.
+async function resyncVisibleUidsAdmin(deptIds) {
+  if (!deptIds.length) return;
+  try {
+    const snap = await getDocs(collection(db, "forum_threads"));
+    for (const t of snap.docs) {
+      const data = t.data();
+      const involved = [data.originDept, ...(data.targetDepts || [])];
+      if (!involved.some((d) => deptIds.includes(d))) continue;
+      const correct = await computeVisibleUidsAdmin(data);
+      const current = [...(data.visibleUids || [])].sort();
+      const same =
+        current.length === correct.length &&
+        current.every((v, i) => v === correct[i]);
+      if (!same) {
+        await updateDoc(doc(db, "forum_threads", t.id), {
+          visibleUids: correct,
+        }).catch(() => {});
+      }
+    }
+  } catch (e) {
+    console.error(e);
+  }
+}
+
 async function loadRanks() {
   if (!ranksEl) return;
   ranksEl.innerHTML = "<p class='loading-msg'>Cargando perfiles…</p>";
@@ -327,20 +374,39 @@ async function loadRanks() {
             { merge: true }
           );
           // Sincronizar la lista de miembros por departamento
+          // (dept_members con nombre, dept_roster solo uid+dept)
           await Promise.all(
-            FORUM_DEPTS.map(async (dep) => {
-              const ref = doc(db, "dept_members", `${dep.id}_${d.id}`);
+            FORUM_DEPTS.flatMap((dep) => {
+              const memberRef = doc(db, "dept_members", `${dep.id}_${d.id}`);
+              const rosterRef = doc(db, "dept_roster", `${dep.id}_${d.id}`);
               if (depts.includes(dep.id)) {
-                await setDoc(
-                  ref,
-                  { dept: dep.id, uid: d.id, username: data.username || "usuario" },
-                  { merge: true }
-                );
-              } else {
-                await deleteDoc(ref).catch(() => {});
+                return [
+                  setDoc(
+                    memberRef,
+                    {
+                      dept: dep.id,
+                      uid: d.id,
+                      username: data.username || null,
+                      displayName:
+                        data.displayName || data.nombre || data.username || null,
+                    },
+                    { merge: true }
+                  ),
+                  setDoc(rosterRef, { dept: dep.id, uid: d.id }, { merge: true }),
+                ];
               }
+              return [
+                deleteDoc(memberRef).catch(() => {}),
+                deleteDoc(rosterRef).catch(() => {}),
+              ];
             })
           );
+          // Que los hilos de esos departamentos se vean según la
+          // nueva asignación.
+          const changedDepts = FORUM_DEPTS.map((dep) => dep.id).filter(
+            (id) => currentDepts.includes(id) !== depts.includes(id)
+          );
+          await resyncVisibleUidsAdmin(changedDepts);
           loadRanks();
         } catch (e) {
           console.error(e);
