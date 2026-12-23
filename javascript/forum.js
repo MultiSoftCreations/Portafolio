@@ -13,6 +13,8 @@ import {
   getDoc,
   setDoc,
   updateDoc,
+  deleteDoc,
+  increment,
   query,
   orderBy,
   where,
@@ -206,17 +208,17 @@ async function loadThreads() {
     let threads = [];
 
     // Hilos donde este dept es origen o destino
+    // Sin orderBy del servidor: así no se necesita índice compuesto.
+    // El orden por actividad se hace abajo, en el cliente.
     const qOrigin = query(
       collection(db, "forum_threads"),
       where("originDept", "==", dept),
-      orderBy("lastActivity", "desc"),
-      limit(50)
+      limit(100)
     );
     const qTarget = query(
       collection(db, "forum_threads"),
       where("targetDepts", "array-contains", dept),
-      orderBy("lastActivity", "desc"),
-      limit(50)
+      limit(100)
     );
 
     const [snapO, snapT] = await Promise.all([getDocs(qOrigin), getDocs(qTarget)]);
@@ -363,6 +365,7 @@ async function openThread(threadId) {
         { merge: true }
       );
     } catch (_) {}
+    refreshUnreadBadges();
   } catch (err) {
     console.error(err);
     header.innerHTML = "<p>Error al cargar el hilo.</p>";
@@ -376,7 +379,7 @@ function renderMessage(id, data, thread) {
   // Visibilidad del autor:
   // - Si soy del mismo dept de origen o admin → veo username
   // - Si es inter-dept y no soy admin ni del origen → solo veo el departamento de origen
-  const sameDeptAsAuthor = data.authorDept === STATE.currentDept || data.authorDept === thread.originDept;
+  const sameDeptAsAuthor = data.authorDept === STATE.currentDept;
   const showPerson =
     STATE.isAdmin || data.authorUid === STATE.user.uid || sameDeptAsAuthor;
 
@@ -466,7 +469,6 @@ async function submitNewThread(e) {
       tags,
       status: "abierto",
       createdBy: STATE.user.uid,
-      createdByUsername: STATE.profile.username || "usuario",
       createdAt: serverTimestamp(),
       lastActivity: serverTimestamp(),
       messageCount: 1,
@@ -510,7 +512,7 @@ async function submitReply(e) {
 
     await updateDoc(doc(db, "forum_threads", STATE.currentThreadId), {
       lastActivity: serverTimestamp(),
-      messageCount: (await getDoc(doc(db, "forum_threads", STATE.currentThreadId))).data()?.messageCount + 1 || 1,
+      messageCount: increment(1),
     });
 
     form.reset();
@@ -547,10 +549,11 @@ async function loadMembers() {
   list.innerHTML = "<p class='foro-loading'>Cargando miembros…</p>";
 
   try {
-    // Solo miembros del departamento actual. Admin también solo ve los de ese dept aquí.
+    // Miembros desde dept_members: colección separada legible solo
+    // por ese departamento y el admin. Perfiles no se abre a nadie.
     const q = query(
-      collection(db, "perfiles"),
-      where("departments", "array-contains", STATE.currentDept),
+      collection(db, "dept_members"),
+      where("dept", "==", STATE.currentDept),
       limit(50)
     );
     const snap = await getDocs(q);
@@ -565,7 +568,6 @@ async function loadMembers() {
       item.className = "member-item";
       item.innerHTML = `
         <span class="uname">@${escapeHtml(d.username || "usuario")}</span>
-        <span class="email-mask">${escapeHtml(maskEmail(d.email || ""))}</span>
       `;
       list.appendChild(item);
     });
@@ -573,6 +575,83 @@ async function loadMembers() {
     console.error(err);
     list.innerHTML =
       "<p class='foro-empty'>No se pudo cargar la lista de miembros (permisos).</p>";
+  }
+}
+
+
+// ---------- dept_members (lista de miembros por departamento) ----------
+async function syncOwnDeptMembers() {
+  // Cada quien registra su propia ficha solo en sus departamentos.
+  // El admin no se registra en todos: solo en los de su perfil.
+  const own = (STATE.profile.departments || []).filter((id) =>
+    DEPTS.some((d) => d.id === id)
+  );
+  await Promise.all(
+    own.map((dept) =>
+      setDoc(
+        doc(db, "dept_members", `${dept}_${STATE.user.uid}`),
+        { dept, uid: STATE.user.uid, username: STATE.profile.username || "usuario" },
+        { merge: true }
+      ).catch(() => {})
+    )
+  );
+}
+
+async function syncDeptMembersFor(uid, username, depts) {
+  await Promise.all(
+    DEPTS.map(async (d) => {
+      const ref = doc(db, "dept_members", `${d.id}_${uid}`);
+      if (depts.includes(d.id)) {
+        await setDoc(ref, { dept: d.id, uid, username: username || "usuario" }, { merge: true });
+      } else {
+        await deleteDoc(ref).catch(() => {});
+      }
+    })
+  );
+}
+
+// ---------- Contadores de no leídos ----------
+async function refreshUnreadBadges() {
+  try {
+    const readsSnap = await getDocs(
+      collection(db, "perfiles", STATE.user.uid, "forum_reads")
+    );
+    const lastRead = new Map();
+    readsSnap.forEach((r) => {
+      lastRead.set(r.id, r.data().lastReadAt?.toMillis?.() || 0);
+    });
+
+    for (const dept of STATE.myDepts) {
+      const snap = await getDocs(
+        query(
+          collection(db, "forum_threads"),
+          where("targetDepts", "array-contains", dept),
+          limit(100)
+        )
+      );
+      let count = 0;
+      snap.forEach((t) => {
+        const d = t.data();
+        if (d.originDept === dept) return;
+        if (d.createdBy === STATE.user.uid) return;
+        const activity = d.lastActivity?.toMillis?.() || 0;
+        if (activity > (lastRead.get(t.id) || 0)) count += 1;
+      });
+      const badge = document.querySelector(`[data-unread="${dept}"]`);
+      if (badge) {
+        badge.textContent = String(count);
+        badge.classList.toggle("hidden", count === 0);
+      }
+      if (dept === STATE.currentDept) {
+        const inboxBadge = $("inbox-unread");
+        if (inboxBadge) {
+          inboxBadge.textContent = String(count);
+          inboxBadge.classList.toggle("hidden", count === 0);
+        }
+      }
+    }
+  } catch (err) {
+    console.error(err);
   }
 }
 
@@ -628,6 +707,7 @@ async function submitAssign(e) {
     await updateDoc(doc(db, "perfiles", uid), {
       departments: depts,
     });
+    await syncDeptMembersFor(uid, username, depts);
 
     setStatus(statusEl, `Asignado: @${username} → ${depts.map(deptLabel).join(", ") || "(ninguno)"}`, "ok");
     STATE.adminSelectedDepts.clear();
@@ -719,7 +799,9 @@ onAuthStateChanged(auth, async (user) => {
 
     showGate("app");
     renderDeptList();
+    await syncOwnDeptMembers();
     selectDept(STATE.myDepts[0]);
+    refreshUnreadBadges();
   } catch (err) {
     console.error(err);
     showGate("nologin");

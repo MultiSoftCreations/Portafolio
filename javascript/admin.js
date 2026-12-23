@@ -326,6 +326,21 @@ async function loadRanks() {
             },
             { merge: true }
           );
+          // Sincronizar la lista de miembros por departamento
+          await Promise.all(
+            FORUM_DEPTS.map(async (dep) => {
+              const ref = doc(db, "dept_members", `${dep.id}_${d.id}`);
+              if (depts.includes(dep.id)) {
+                await setDoc(
+                  ref,
+                  { dept: dep.id, uid: d.id, username: data.username || "usuario" },
+                  { merge: true }
+                );
+              } else {
+                await deleteDoc(ref).catch(() => {});
+              }
+            })
+          );
           loadRanks();
         } catch (e) {
           console.error(e);
