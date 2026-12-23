@@ -43,6 +43,7 @@ const STATE = {
   currentDept: null,
   currentTab: "inbox",
   currentThreadId: null,
+  currentThreadStatus: null,
   selectedTargetDepts: new Set(),
   selectedTopics: new Set(),
   adminSelectedDepts: new Set(),
@@ -97,6 +98,26 @@ function show(el) {
 }
 function hide(el) {
   if (el) el.classList.add("hidden");
+}
+
+// Hilo cerrado: se oculta el formulario de respuesta (cuadro y botón)
+// y en su lugar se muestra el aviso «Hilo cerrado». El aviso se crea
+// una sola vez, justo después del formulario.
+function setReplyFormState(isClosed) {
+  const form = $("reply-form");
+  if (!form) return;
+  let notice = $("thread-closed-notice");
+  if (!notice) {
+    notice = document.createElement("p");
+    notice.id = "thread-closed-notice";
+    notice.className = "foro-empty";
+    notice.textContent = "Hilo cerrado. Ya no acepta respuestas.";
+    form.after(notice);
+  }
+  form.classList.toggle("hidden", isClosed);
+  notice.classList.toggle("hidden", !isClosed);
+  form.querySelector("textarea").disabled = isClosed;
+  form.querySelector('button[type="submit"]').disabled = isClosed;
 }
 
 function setStatus(el, msg, type) {
@@ -314,6 +335,10 @@ async function openThread(threadId) {
   const msgList = $("messages-list");
   header.innerHTML = "<p class='foro-loading'>Cargando…</p>";
   msgList.innerHTML = "";
+  // Mientras carga (o si no hay acceso), ni formulario ni aviso:
+  // el estado real del hilo decide al terminar de cargar.
+  hide($("reply-form"));
+  hide($("thread-closed-notice"));
 
   try {
     const tRef = doc(db, "forum_threads", threadId);
@@ -351,8 +376,8 @@ async function openThread(threadId) {
 
     $("status-select").value = t.status || "abierto";
     $("status-select").disabled = !canChangeStatus || t.status === "cerrado";
-    $("reply-form").querySelector("textarea").disabled = t.status === "cerrado";
-    $("reply-form").querySelector('button[type="submit"]').disabled = t.status === "cerrado";
+    STATE.currentThreadStatus = t.status || "abierto";
+    setReplyFormState(t.status === "cerrado");
 
     // Mensajes
     const mq = query(
@@ -520,6 +545,7 @@ async function submitReply(e) {
   const form = e.target;
   const text = form.text.value.trim();
   if (!text || !STATE.currentThreadId || !STATE.user) return;
+  if (STATE.currentThreadStatus === "cerrado") return;
 
   const btn = form.querySelector('button[type="submit"]');
   btn.disabled = true;
