@@ -4,6 +4,11 @@ const NOTICES_KEY = "spaceStrikeNoticesRead";
 
 const NOTICES = [
     {
+        id: "v340_navidad",
+        title: "v3.4.0 — EVENTO DE NAVIDAD 🎄",
+        body: "Segundo evento de temporada (1 dic – 6 ene): skin NOEL para toda la flota, incluida la Cempasúchil, y la nave especial NOEL ★★. Canjea un código de evento en Recompensas; lo canjeado se queda para siempre. Las skins de Halloween/Día de Muertos ya tienen su arte propio."
+    },
+    {
         id: "v335_skins",
         title: "v3.3.11 — TEXTURAS ESPECIALES",
         body: "12 texturas especiales montables. Canjéalas con código (skin_...). Se guardan para siempre y se equipan si la nave es compatible."

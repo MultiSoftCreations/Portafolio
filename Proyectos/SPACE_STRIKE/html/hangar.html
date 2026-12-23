@@ -14,6 +14,8 @@
         .preview-wrap {
             width: 100%;
             max-width: 320px;
+            height: min(320px, 92vw);
+            flex: none;
             margin: 12px auto 16px;
             aspect-ratio: 1;
             border-radius: 12px;
@@ -100,6 +102,7 @@
             <div class="page-subtitle">HANGAR // EQUIPAR Y SKINS</div>
         </header>
         <div class="separator"></div>
+        <div id="seasonalBanner"></div>
 
         <div class="preview-label">VISTA PREVIA</div>
         <div class="preview-name" id="previewName">—</div>
@@ -121,7 +124,7 @@
                 <span class="button-icon">&lt;</span> VOLVER AL MENÚ
             </button>
         </section>
-        <div class="version">V3.3.11</div>
+        <div class="version">V3.4.0</div>
     </main>
     <div id="transition"></div>
 
@@ -130,6 +133,7 @@
     <script src="../javascript/core/save-manager.js"></script>
     <script src="../javascript/ships.js"></script>
     <script src="../javascript/skins.js"></script>
+    <script src="../javascript/seasonal-events.js"></script>
     <script src="../javascript/premium.js"></script>
     <script src="../javascript/auth.js"></script>
     <script src="../javascript/fullscreen.js"></script>
@@ -350,7 +354,8 @@
                 (owned ? " owned" : "") +
                 (eq === id ? " eq" : "") +
                 (!compatible ? " bad" : "");
-            row.innerHTML = "<div class=\"ship-info\"><b style=\"color:#fda4af\">" + s.name + "</b>" +
+            var inEvent = window.SpaceStrikeSeasonal && SpaceStrikeSeasonal.skinInActiveEvent(s);
+            row.innerHTML = "<div class=\"ship-info\"><b style=\"color:#fda4af\">" + s.name + (inEvent ? " ★ EVENTO" : "") + "</b>" +
                 "<span>" + (s.ships || []).join(", ") +
                 (!owned ? " · bloqueada" : "") +
                 (!compatible ? " · no compatible" : "") + "</span></div>";
