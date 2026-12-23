@@ -987,12 +987,24 @@ loadShipSprite("destroyer", [
     "/img/ships/t-wind.png"
 ]);
     
+loadShipSprite("phoenix", [
+    "../img/ships/phoenix.png",
+    "img/ships/phoenix.png"
+]);
+loadShipSprite("voidrunner", [
+    "../img/ships/voidrunner.svg",
+    "img/ships/voidrunner.svg"
+]);
+loadShipSprite("noel", [
+    "../img/texturas-especiales/evento-navidad/especial-navidad.svg",
+    "img/texturas-especiales/evento-navidad/especial-navidad.svg"
+]);
     /* Horror / event skins */
     if (window.SpaceStrikeSkins && window.SpaceStrikeSkins.catalog) {
         Object.keys(window.SpaceStrikeSkins.catalog).forEach(function (kid) {
             var sk = window.SpaceStrikeSkins.catalog[kid];
             if (sk && sk.sprite) {
-                loadShipSprite("skin_" + kid, [sk.sprite, sk.sprite.replace("../", ""), "img/texturas-especiales/skins/" + kid + ".png"]);
+                loadShipSprite("skin_" + kid, [sk.sprite, sk.sprite.replace("../", ""), "img/texturas-especiales/skins/" + kid + ".svg"]);
             }
         });
     }

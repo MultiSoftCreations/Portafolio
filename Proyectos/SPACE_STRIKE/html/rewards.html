@@ -40,6 +40,7 @@ body{margin:0;background:#030407;color:#fff;font-family:system-ui,sans-serif;}
   <div class="page-title">RECOMPENSAS</div>
   <div class="page-subtitle">CÓDIGOS ESPECIALES // NAVES EXCLUSIVAS</div>
   <p class="note">Ingresa un código de recompensa (uso limitado). Se recomienda iniciar sesión con Google para no perder el desbloqueo.</p>
+  <div id="seasonalBanner"></div>
   <div class="box">
     <input id="codeInput" type="text" placeholder="CÓDIGO" maxlength="40" autocomplete="off">
     <button type="button" id="redeemBtn">CANJEAR</button>
@@ -53,14 +54,14 @@ body{margin:0;background:#030407;color:#fff;font-family:system-ui,sans-serif;}
     <label>TIPO DE RECOMPENSA</label>
     <select id="adminRewardType">
       <option value="ship">NAVE ESPECIAL</option>
-      <option value="skin">SKIN (DÍA DE MUERTOS / HORROR)</option>
+      <option value="skin">SKIN (NAVIDAD / DÍA DE MUERTOS / HORROR)</option>
     </select>
     <label id="adminRewardLabel">NAVE ESPECIAL</label>
     <select id="adminShip"></select>
     <label>USOS (1–1000)</label>
     <input id="adminUses" type="number" min="1" max="1000" value="10" style="text-transform:none;">
     <label>PREFIJO (opcional)</label>
-    <input id="adminPrefix" type="text" placeholder="ESP / SKIN / MUERTOS" maxlength="12" value="ESP">
+    <input id="adminPrefix" type="text" placeholder="ESP / NAVIDAD / MUERTOS" maxlength="12" value="ESP">
     <button type="button" id="createCodeBtn">OBTENER NUEVO CÓDIGO</button>
     <div id="adminMsg"></div>
     <div id="generatedCode"></div>
@@ -70,7 +71,7 @@ body{margin:0;background:#030407;color:#fff;font-family:system-ui,sans-serif;}
   <div class="box" style="margin-top:16px;">
     <button type="button" class="menu-button" id="backButton">&lt; VOLVER</button>
   </div>
-  <div class="version">V3.3.9</div>
+  <div class="version">V3.4.0</div>
 </main>
 <div id="transition"></div>
     <script src="../javascript/core/game-state.js"></script>
@@ -83,6 +84,7 @@ body{margin:0;background:#030407;color:#fff;font-family:system-ui,sans-serif;}
 
 <script src="../javascript/ships.js"></script>
 <script src="../javascript/skins.js"></script>
+<script src="../javascript/seasonal-events.js"></script>
 <script src="../javascript/auth.js"></script>
 <script src="../javascript/reward-codes.js"></script>
 <script src="../javascript/fullscreen.js"></script>
@@ -109,7 +111,7 @@ body{margin:0;background:#030407;color:#fff;font-family:system-ui,sans-serif;}
     var isSkin = typeEl && typeEl.value === "skin";
     if (label) label.textContent = isSkin ? "SKIN" : "NAVE ESPECIAL";
     if (prefix && !prefix.dataset.touched) {
-      prefix.value = isSkin ? "MUERTOS" : "ESP";
+      prefix.value = isSkin ? "NAVIDAD" : "ESP";
     }
     var list = [];
     if (isSkin) {

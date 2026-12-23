@@ -8,15 +8,17 @@
     "use strict";
 
     /* Solo cambia esto cuando agregues/quites archivos de verdad */
-    var CACHE_NAME = "ss-textures-v3313";
-    var MANIFEST_KEY = "ss_tex_manifest_v3313";
+    var CACHE_NAME = "ss-textures-v3400";
+    var MANIFEST_KEY = "ss_tex_manifest_v3400";
     var SESSION_READY_KEY = "ss_tex_session_ready";
 
     var ASSETS = [
         "img/marca.png",
-        "img/texturas-especiales/evento-navidad/especial-navidad.png",
+        "img/texturas-especiales/evento-navidad/especial-navidad.svg",
         "img/texturas-especiales/evento-navidad/interceptor.png",
-        "img/texturas-especiales/evento-navidad/assault.png",
+        "img/texturas-especiales/evento-navidad/assault.svg",
+        "img/texturas-especiales/evento-navidad/cempasuchil.svg",
+        "img/ships/voidrunner.svg",
         "img/texturas-especiales/evento-navidad/tank.png",
         "img/texturas-especiales/evento-navidad/spectre.png",
         "img/texturas-especiales/evento-navidad/destroyer.png",

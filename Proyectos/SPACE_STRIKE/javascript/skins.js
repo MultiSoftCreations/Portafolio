@@ -9,7 +9,7 @@
             name: "JASON · VIERNES 13",
             desc: "Skin de combate con máscaras hockey. Montable en Assalto / Interceptor.",
             ships: ["assault", "interceptor", "phoenix", "voidrunner"],
-            sprite: "../img/ships/assault.png",
+            sprite: "../img/texturas-especiales/skins/horror_jason.svg",
             event: "horror_pack"
         },
         horror_chucky: {
@@ -17,7 +17,7 @@
             name: "CHUCKY · MUÑECO",
             desc: "Skin roja con caras de muñeco. Assalto / Interceptor.",
             ships: ["assault", "interceptor", "phoenix", "voidrunner"],
-            sprite: "../img/ships/interceptor.png",
+            sprite: "../img/texturas-especiales/skins/horror_chucky.svg",
             event: "horror_pack"
         },
         horror_freddy: {
@@ -25,7 +25,7 @@
             name: "FREDDY · ALAS",
             desc: "Rostros de pesadilla en las alas. Assalto / Spectre.",
             ships: ["assault", "spectre", "phoenix"],
-            sprite: "../img/ships/spectre.png",
+            sprite: "../img/texturas-especiales/skins/horror_freddy.svg",
             event: "horror_pack"
         },
         horror_rpd_drone: {
@@ -33,7 +33,7 @@
             name: "DRON FANTASMA",
             desc: "Dron temático de evento (visual en naves acorazadas).",
             ships: ["destroyer", "vt03", "tank"],
-            sprite: "../img/ships/rpd-drone.png",
+            sprite: "../img/texturas-especiales/skins/horror_rpd_drone.svg",
             event: "horror_pack",
             drone: true
         },
@@ -42,7 +42,7 @@
             name: "R.P.D. TACTICAL HORROR",
             desc: "Casco militar R.P.D. con sangre. Solo R.P.D. LEON.",
             ships: ["destroyer", "vt03", "tank"],
-            sprite: "../img/ships/rpd.png",
+            sprite: "../img/texturas-especiales/skins/horror_rpd.svg",
             event: "horror_pack"
         },
         horror_jason_mil: {
@@ -50,7 +50,7 @@
             name: "JASON MILITAR",
             desc: "Caza militar con máscaras. Tanque / Assalto.",
             ships: ["tank", "assault", "vt03"],
-            sprite: "../img/ships/tank.png",
+            sprite: "../img/texturas-especiales/skins/horror_jason_mil.svg",
             event: "horror_pack"
         },
         horror_jason_02: {
@@ -58,7 +58,7 @@
             name: "JASON 02/20",
             desc: "Caza pesado numerado. Assalto / Tanque.",
             ships: ["assault", "tank", "voidrunner"],
-            sprite: "../img/ships/assault.png",
+            sprite: "../img/texturas-especiales/skins/horror_jason_02.svg",
             event: "horror_pack"
         },
         horror_freddy_hat: {
@@ -66,7 +66,7 @@
             name: "FREDDY SOMBRERO",
             desc: "Pesadilla con sombrero y garras. Tanque / Destructor.",
             ships: ["tank", "destroyer", "vt03"],
-            sprite: "../img/ships/tank.png",
+            sprite: "../img/texturas-especiales/skins/horror_freddy_hat.svg",
             event: "horror_pack"
         },
         horror_freddy_claw: {
@@ -74,7 +74,7 @@
             name: "FREDDY GARRA",
             desc: "Guante de garras doradas. R.P.D. / Tanque.",
             ships: ["tank", "destroyer", "phoenix"],
-            sprite: "../img/ships/phoenix.png",
+            sprite: "../img/texturas-especiales/skins/horror_freddy_claw.svg",
             event: "horror_pack"
         },
         horror_delta: {
@@ -82,7 +82,7 @@
             name: "DELTA JASON",
             desc: "Ala delta con máscaras. Spectre / Interceptor.",
             ships: ["spectre", "interceptor", "voidrunner"],
-            sprite: "../img/ships/voidrunner.png",
+            sprite: "../img/texturas-especiales/skins/horror_delta.svg",
             event: "horror_pack"
         },
         horror_freddy_heavy: {
@@ -90,7 +90,7 @@
             name: "FREDDY HEAVY",
             desc: "Acorazado de pesadilla. Tanque / Destructor.",
             ships: ["tank", "destroyer", "vt03"],
-            sprite: "../img/ships/tank.png",
+            sprite: "../img/texturas-especiales/skins/horror_freddy_heavy.svg",
             event: "horror_pack"
         },
         horror_freddy_delta: {
@@ -98,7 +98,7 @@
             name: "FREDDY DELTA",
             desc: "Caza delta con garras en motores. Spectre / Assalto.",
             ships: ["spectre", "assault", "phoenix"],
-            sprite: "../img/ships/spectre.png",
+            sprite: "../img/texturas-especiales/skins/horror_freddy_delta.svg",
             event: "horror_pack"
         },
 
@@ -108,7 +108,7 @@
             name: "ASALTO CEMPASÚCHIL",
             desc: "Asalto en tonos de ofrenda. Solo naves no especiales.",
             ships: ["assault", "phoenix"],
-            sprite: "../img/ships/assault.png",
+            sprite: "../img/texturas-especiales/skins/muertos_assault.svg",
             event: "dia_muertos"
         },
         muertos_interceptor: {
@@ -116,7 +116,7 @@
             name: "INTERCEPTOR OFRENDA",
             desc: "Interceptor temático Día de Muertos.",
             ships: ["interceptor", "voidrunner"],
-            sprite: "../img/ships/interceptor.png",
+            sprite: "../img/texturas-especiales/skins/muertos_interceptor.svg",
             event: "dia_muertos"
         },
         muertos_tank: {
@@ -124,7 +124,7 @@
             name: "TANQUE CALAVERA",
             desc: "Tanque en colores de altar.",
             ships: ["tank", "vt03"],
-            sprite: "../img/ships/tank.png",
+            sprite: "../img/texturas-especiales/skins/muertos_tank.svg",
             event: "dia_muertos"
         },
         muertos_spectre: {
@@ -132,7 +132,7 @@
             name: "SPECTRE VELADA",
             desc: "Spectre en púrpura y cempasúchil.",
             ships: ["spectre", "voidrunner"],
-            sprite: "../img/ships/spectre.png",
+            sprite: "../img/texturas-especiales/skins/muertos_spectre.svg",
             event: "dia_muertos"
         },
         muertos_destroyer: {
@@ -140,7 +140,7 @@
             name: "DESTRUCTOR ALTAREÑO",
             desc: "Destructor temático del evento.",
             ships: ["destroyer", "vt03", "phoenix"],
-            sprite: "../img/ships/t-wind.png",
+            sprite: "../img/texturas-especiales/skins/muertos_destroyer.svg",
             event: "dia_muertos"
         },
         muertos_vt03: {
@@ -148,7 +148,7 @@
             name: "VT-03 NOCHE DE MUERTOS",
             desc: "Skin premium VT-03 del evento.",
             ships: ["vt03"],
-            sprite: "../img/ships/vt03/phase1.png",
+            sprite: "../img/texturas-especiales/skins/muertos_vt03.svg",
             event: "dia_muertos"
         },
         muertos_phoenix: {
@@ -156,7 +156,7 @@
             name: "PHOENIX OFRENDA",
             desc: "Skin premium Phoenix del evento.",
             ships: ["phoenix"],
-            sprite: "../img/ships/phoenix.png",
+            sprite: "../img/texturas-especiales/skins/muertos_phoenix.svg",
             event: "dia_muertos"
         },
         muertos_voidrunner: {
@@ -164,7 +164,7 @@
             name: "VOID RUNNER VELATORIO",
             desc: "Skin premium Void Runner del evento.",
             ships: ["voidrunner"],
-            sprite: "../img/ships/voidrunner.png",
+            sprite: "../img/texturas-especiales/skins/muertos_voidrunner.svg",
             event: "dia_muertos"
         },
 
@@ -183,7 +183,7 @@
             name: "ASALTO NOEL",
             desc: "Skin navideña del Asalto.",
             ships: ["assault"],
-            sprite: "../img/texturas-especiales/evento-navidad/assault.png",
+            sprite: "../img/texturas-especiales/evento-navidad/assault.svg",
             event: "navidad"
         },
         navidad_tank: {
@@ -248,6 +248,14 @@
             desc: "Skin navideña exclusiva R.P.D. Leon.",
             ships: ["rpd"],
             sprite: "../img/texturas-especiales/evento-navidad/rpd.png",
+            event: "navidad"
+        },
+        navidad_cempasuchil: {
+            id: "navidad_cempasuchil",
+            name: "CEMPASÚCHIL NOEL",
+            desc: "Skin navideña de la Cempasúchil Eterno: gorro, guirnalda y nieve.",
+            ships: ["cempasuchil"],
+            sprite: "../img/texturas-especiales/evento-navidad/cempasuchil.svg",
             event: "navidad"
         },
         navidad_rpd_drone: {
