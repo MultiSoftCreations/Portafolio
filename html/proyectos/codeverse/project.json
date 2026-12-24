@@ -1,12 +1,12 @@
 {
   "id": "codeverse",
   "name": "CODEVERSE",
-  "brand": "MultiSoftCreations",
+  "brand": "MultiSoftCreations™",
   "category": "Educación",
   "status": "early_access",
   "visibility": "public",
   "featured": true,
-  "description": "Plataforma educativa de programación (Academia + LIVE + Comunidad). Primera versión con editor LIVE real, cursos y panel. Producto principal de MultiSoftCreations.",
+  "description": "Plataforma educativa de programación (Academia + LIVE + Comunidad). Primera versión con editor LIVE real, cursos y panel. Producto principal de MultiSoftCreations™.",
   "image": "",
   "technologies": [
     "HTML5",

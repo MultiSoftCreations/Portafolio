@@ -1,12 +1,12 @@
 {
   "id": "multisoft-cleaner",
   "name": "MultiSoftCleaner",
-  "brand": "MultiSoftCreations",
+  "brand": "MultiSoftCreations™",
   "category": "Utilidades",
   "status": "development",
   "visibility": "public",
   "featured": false,
-  "description": "Herramienta de limpieza y mantenimiento para escritorio. Actualmente fuera de servicio mientras se unifica todo en MultiSoftCreations.",
+  "description": "Herramienta de limpieza y mantenimiento para escritorio. Actualmente fuera de servicio mientras se unifica todo en MultiSoftCreations™.",
   "image": "img/portada.webp",
   "technologies": [
     "Python"

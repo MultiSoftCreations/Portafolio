@@ -92,7 +92,7 @@ function badgeHtml(perfil) {
   const name = escapeHtml(perfil.displayName || perfil.username || "Usuario");
   const uname = perfil.username ? `<span class="comment-username">@${escapeHtml(perfil.username)}</span>` : "";
   const team = isTeamRango(rango)
-    ? `<img src="${LOGO_SRC}" alt="" class="team-verify" width="22" height="22" title="Equipo MultiSoftCreations">`
+    ? `<img src="${LOGO_SRC}" alt="" class="team-verify" width="22" height="22" title="Equipo MultiSoftCreations™">`
     : "";
   return `
     <span class="comment-identity">
