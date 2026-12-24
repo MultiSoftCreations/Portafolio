@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Ghost Hacker 1.0.0 — Descarga oficial | MultiSoftCreations</title>
-<meta name="description" content="Presentamos The Ghost Hacker, un videojuego de simulación para Android desarrollado por MultiSoftCreations. Descarga oficial de la versión estable 1.0.0.">
+<meta name="description" content="Presentamos The Ghost Hacker, un videojuego de simulación para Android y Windows desarrollado por MultiSoftCreations. Descarga oficial de la versión estable 1.0.0.">
 <link rel="icon" type="image/png" href="../assets/img/logo-icon.png">
 <link rel="canonical" href="https://multisoftcreations.com.mx/the-ghost-hacker/">
 <style>
@@ -28,6 +28,9 @@ h1 .ghost{color:var(--green);text-shadow:0 0 28px rgba(55,229,139,.45)}
 .badge{border:1px solid var(--line);background:rgba(55,229,139,.07);color:#c9f5dc;padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:600}
 .cta{display:inline-block;background:linear-gradient(180deg,var(--green),var(--green2));color:var(--ink);font-weight:800;font-size:1.12rem;padding:16px 38px;border-radius:14px;box-shadow:0 10px 34px rgba(55,229,139,.35);transition:transform .15s ease,box-shadow .15s ease}
 .cta:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(55,229,139,.45)}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta-secondary{background:transparent;color:var(--green);border:2px solid var(--green);box-shadow:none}
+.cta-secondary:hover{box-shadow:0 10px 30px rgba(55,229,139,.22)}
 .cta-note{color:var(--muted);font-size:.9rem;margin-top:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;padding:34px 0}
 .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:24px}
@@ -40,7 +43,7 @@ section.block{padding:10px 0 30px}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.92rem}
 .footer-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer nav{gap:18px}
-@media(max-width:640px){.hero{padding:48px 0 32px}.cta{width:100%;text-align:center}}
+@media(max-width:640px){.hero{padding:48px 0 32px}.cta-row{flex-direction:column}.cta{width:100%;text-align:center}.terminal{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
@@ -57,21 +60,26 @@ footer nav{gap:18px}
 
 <main class="wrap">
   <section class="hero">
-    <p class="kicker">Versión estable · Android</p>
+    <p class="kicker">Versión estable · Android y Windows</p>
     <h1>The <span class="ghost">Ghost</span> Hacker</h1>
     <p class="sub">Presentamos The Ghost Hacker, un videojuego de simulación desarrollado por MultiSoftCreations. Construye tu red, completa misiones y haz crecer tu reputación país por país, todo dentro de un mundo completamente ficticio.</p>
     <div class="badges">
       <span class="badge">Versión 1.0.0 estable</span>
       <span class="badge">Android</span>
+      <span class="badge">Windows (PC)</span>
       <span class="badge">Simulación pura</span>
       <span class="badge">Actualizaciones automáticas</span>
     </div>
-    <a class="cta" href="https://github.com/MultiSoftCreations/Portafolio/releases/download/the-ghost-hacker-v1.0.0/the-ghost-hacker-1.0.0.apk" rel="noopener">Descargar The Ghost Hacker 1.0.0</a>
-    <p class="cta-note">Archivo APK oficial · Canal de usuarios · Al instalar una versión nueva, tu progreso se conserva.</p>
+    <div class="cta-row">
+      <a class="cta" href="https://github.com/MultiSoftCreations/Portafolio/releases/download/the-ghost-hacker-v1.0.0/the-ghost-hacker-1.0.0.apk" rel="noopener">Descargar para Android</a>
+      <a class="cta cta-secondary" href="https://github.com/MultiSoftCreations/Portafolio/releases/download/the-ghost-hacker-v1.0.0/the-ghost-hacker-pc-1.0.0.zip" rel="noopener">Descargar para Windows</a>
+    </div>
+    <p class="cta-note">Android: archivo APK oficial, canal de usuarios · Windows: archivo ZIP oficial, canal PC · Al instalar una versión nueva, tu progreso se conserva.</p>
   </section>
 
   <div class="terminal" aria-label="Resumen de la versión"><span class="dim">ghost@multisoftcreations:~$</span> version
-The Ghost Hacker 1.0.0 (código 26) · canal: usuarios · estado: estable</div>
+The Ghost Hacker 1.0.0 (código 26) · Android · canal: usuarios · estado: estable
+The Ghost Hacker 1.0.0 · Windows (PC) · canal: pc · estado: estable</div>
 
   <div class="grid">
     <article class="card">
@@ -84,14 +92,14 @@ The Ghost Hacker 1.0.0 (código 26) · canal: usuarios · estado: estable</div>
     </article>
     <article class="card">
       <h2>Siempre al día</h2>
-      <p>El juego revisa si hay una versión nueva del canal de usuarios y te ofrece actualizar sin perder tu progreso.</p>
+      <p>El juego revisa si hay una versión nueva de tu canal —usuarios en Android y PC en Windows— y te ofrece actualizar sin perder tu progreso.</p>
     </article>
   </div>
 
   <section class="block">
     <div class="grid" style="padding:0">
       <article class="card">
-        <h2>Cómo instalar</h2>
+        <h2>Cómo instalar en Android</h2>
         <ol>
           <li>Toca el botón de descarga y espera a que baje el archivo APK.</li>
           <li>Ábrelo desde tus descargas o notificaciones.</li>
@@ -100,8 +108,17 @@ The Ghost Hacker 1.0.0 (código 26) · canal: usuarios · estado: estable</div>
         </ol>
       </article>
       <article class="card">
-        <h2>Aviso de Android</h2>
-        <p>Como el juego se distribuye desde esta página oficial y aún no está en Google Play, Android puede mostrar un aviso de «desarrollador no conocido». Es el aviso normal para aplicaciones instaladas fuera de la tienda; verifica que la descarga provenga de multisoftcreations.com.mx antes de instalar.</p>
+        <h2>Cómo jugar en Windows</h2>
+        <ol>
+          <li>Toca «Descargar para Windows» y espera a que baje el archivo ZIP.</li>
+          <li>Descomprime el ZIP completo en una carpeta de tu computadora (clic derecho → «Extraer todo…»). No juegues desde dentro del ZIP.</li>
+          <li>Abre la carpeta descomprimida y ejecuta el archivo .exe del juego.</li>
+          <li>Deja todos los archivos del juego juntos en esa misma carpeta; si mueves el .exe solo, puede no abrir.</li>
+        </ol>
+      </article>
+      <article class="card">
+        <h2>Avisos de Android y Windows</h2>
+        <p>Como el juego se distribuye desde esta página oficial y aún no está en Google Play, Android puede mostrar un aviso de «desarrollador no conocido». En Windows, SmartScreen puede mostrar «Windows protegió tu PC» porque el juego aún no tiene firma de editor reconocido: si descargaste el ZIP desde multisoftcreations.com.mx, toca «Más información» y luego «Ejecutar de todas formas». Verifica siempre que la descarga provenga de esta página oficial antes de instalar o ejecutar.</p>
       </article>
       <article class="card">
         <h2>Simulación pura</h2>
