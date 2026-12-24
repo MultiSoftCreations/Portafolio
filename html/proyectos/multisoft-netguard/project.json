@@ -1,12 +1,12 @@
 {
   "id": "multisoft-netguard",
   "name": "MultiSoft NetGuard",
-  "brand": "MultiSoftCreations",
+  "brand": "MultiSoftCreations™",
   "category": "Herramientas",
   "status": "development",
   "visibility": "public",
   "featured": false,
-  "description": "Sistema de protección de red en desarrollo. Actualmente fuera de servicio mientras se unifica todo en MultiSoftCreations.",
+  "description": "Sistema de protección de red en desarrollo. Actualmente fuera de servicio mientras se unifica todo en MultiSoftCreations™.",
   "image": "img/portada.webp",
   "technologies": [
     "Python"
