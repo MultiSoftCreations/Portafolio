@@ -33,9 +33,9 @@ import {
 
 const LOGO_SRC = (() => {
   const path = window.location.pathname;
-  if (path.includes("/html/proyectos/")) return "../../../assets/img/logo.png";
-  if (path.includes("/html/")) return "../assets/img/logo.png";
-  return "assets/img/logo.png";
+  if (path.includes("/html/proyectos/")) return "../../../assets/img/logo-tm.svg";
+  if (path.includes("/html/")) return "../assets/img/logo-tm.svg";
+  return "assets/img/logo-tm.svg";
 })();
 
 const root = document.getElementById("comments-root");
