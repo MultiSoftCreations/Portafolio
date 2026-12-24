@@ -6,10 +6,11 @@
   "status": "released",
   "visibility": "public",
   "featured": true,
-  "description": "El Hacker Fantasma — videojuego de simulación para Android. Versión estable 1.0.0 disponible para descarga.",
+  "description": "El Hacker Fantasma — videojuego de simulación para Android y Windows. Versión estable 1.0.0 disponible para descarga.",
   "image": "",
   "technologies": [
-    "Android"
+    "Android",
+    "Windows"
   ],
   "links": {
     "demo": "the-ghost-hacker/index.html",
@@ -20,5 +21,5 @@
     "label": "Descargar 1.0.0"
   },
   "lastModified": "2026-12-23",
-  "progress": "Versión estable 1.0.0 en el canal de usuarios, con actualizaciones automáticas."
+  "progress": "Versión estable 1.0.0 para Android (canal de usuarios) y Windows (canal PC), con actualizaciones automáticas."
 }
