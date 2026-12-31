@@ -1,10 +1,10 @@
 // CODEVERSE — Cursos y progreso (bloqueo de lecciones)
 // MultiSoftCreations
 
-import { onUserChanged, getCurrentUser, hasValidAITunnelSession, getAITunnelInfo } from "./auth.js";
-import { gatePage } from "./site-access.js";
-import { getCourseProgress, saveCourseProgress } from "./projects.js";
-import { levelProgress, xpRewardForLesson, applyXp } from "./xp.js";
+import { onUserChanged, getCurrentUser, hasValidAITunnelSession, getAITunnelInfo } from "./auth.js?v=20261230-1";
+import { gatePage } from "./site-access.js?v=20261230-1";
+import { getCourseProgress, saveCourseProgress } from "./projects.js?v=20261230-1";
+import { levelProgress, xpRewardForLesson, applyXp } from "./xp.js?v=20261230-1";
 
 
 /**
@@ -299,4 +299,4 @@ export function courseListPath() {
 
 
 /** Reexport del sistema de niveles (Academia / lecciones) */
-export { levelProgress, xpRewardForLesson, applyXp } from "./xp.js";
+export { levelProgress, xpRewardForLesson, applyXp } from "./xp.js?v=20261230-1";

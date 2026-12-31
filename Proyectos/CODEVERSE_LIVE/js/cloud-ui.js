@@ -1,7 +1,7 @@
 // CODEVERSE — Cloud UI (guardar / cargar / actualizar proyectos)
 // MultiSoftCreations
 
-import { onUserChanged, getCurrentUser, hasValidAITunnelSession } from "./auth.js";
+import { onUserChanged, getCurrentUser, hasValidAITunnelSession } from "./auth.js?v=20261230-1";
 import {
   listProjects,
   createProject,
@@ -9,7 +9,7 @@ import {
   getProject,
   deleteProject,
   saveProjectToCloud
-} from "./projects.js";
+} from "./projects.js?v=20261230-1";
 
 const CLOUD_CURRENT_KEY = "codeverse_live_cloud_project_id";
 const CLOUD_CURRENT_NAME = "codeverse_live_cloud_project_name";

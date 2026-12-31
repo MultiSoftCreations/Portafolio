@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Professional Certificate en Python Development de Ricardo Torres Galvez, emitido por Mimo el 7 de diciembre de 2026.">
+  <title>Certificado Python Development | MultiSoftCreations™</title>
+  <link rel="icon" type="image/png" href="../assets/img/logo-icon.png">
+  <link rel="stylesheet" href="../css/styles.css?v=20261230-1">
+  <link rel="stylesheet" href="../css/responsive.css?v=20261230-1">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">
+        <img src="../assets/img/logo-tm.svg" alt="MultiSoftCreations™" class="logo-img" width="42" height="42">
+        <span class="logo-text">MultiSoftCreations™</span>
+      </a>
+    </div>
+  </header>
+  <main>
+    <section class="section">
+      <div class="container">
+        <p><a href="../index.html#logros">← Volver a logros</a></p>
+        <h1 class="section-title">Professional Certificate en Python Development</h1>
+        <p class="section-intro">Ricardo Torres Galvez · Mimo · 7 de diciembre de 2026</p>
+        <img id="certificado-img" alt="Certificado Professional Certificate en Python Development de Ricardo Torres Galvez, emitido por Mimo" style="width:100%;height:auto;border-radius:16px;display:block;margin:1.5rem 0;">
+        <p id="certificado-estado">Cargando certificado…</p>
+        <p style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="ver-pdf">Ver PDF</button>
+          <button type="button" class="btn btn-secondary" id="descargar-pdf">Descargar PDF</button>
+          <a class="btn btn-secondary" href="https://www.virtualbadge.io/certificate-validator?credential=f774d29b-9f7f-42a5-9fe3-734cb0e4b86f" target="_blank" rel="noopener noreferrer">Validar credencial</a>
+        </p>
+        <iframe id="certificado-pdf" title="PDF del certificado Python Development" style="width:100%;height:80vh;border:0;border-radius:16px;margin-top:1.5rem;" hidden></iframe>
+      </div>
+    </section>
+  </main>
+  <script>
+    const estado = document.getElementById("certificado-estado");
+    let pdfUrl = null;
+    function base64ToBlob(b64, type) {
+      const bin = atob(b64.trim());
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new Blob([bytes], { type });
+    }
+    fetch("../assets/certificados/certificado-python-mimo.webp.b64?v=20261230-1")
+      .then((r) => { if (!r.ok) throw new Error("imagen"); return r.text(); })
+      .then((b64) => {
+        document.getElementById("certificado-img").src = "data:image/webp;base64," + b64.trim();
+        estado.textContent = "Certificado emitido por Mimo. La credencial puede validarse en el enlace oficial.";
+      })
+      .catch(() => { estado.textContent = "No se pudo cargar la imagen. Puedes validar la credencial en el enlace oficial."; });
+    async function cargarPdf() {
+      if (pdfUrl) return pdfUrl;
+      const r = await fetch("../assets/certificados/certificado-python-mimo.pdf.b64?v=20261230-1");
+      if (!r.ok) throw new Error("pdf");
+      pdfUrl = URL.createObjectURL(base64ToBlob(await r.text(), "application/pdf"));
+      return pdfUrl;
+    }
+    document.getElementById("ver-pdf").addEventListener("click", async () => {
+      try {
+        const frame = document.getElementById("certificado-pdf");
+        frame.src = await cargarPdf();
+        frame.hidden = false;
+        frame.scrollIntoView({ behavior: "smooth" });
+      } catch (_) { estado.textContent = "No se pudo cargar el PDF. Inténtalo de nuevo."; }
+    });
+    document.getElementById("descargar-pdf").addEventListener("click", async () => {
+      try {
+        const a = document.createElement("a");
+        a.href = await cargarPdf();
+        a.download = "certificado-python-development-ricardo-torres-galvez.pdf";
+        a.click();
+      } catch (_) { estado.textContent = "No se pudo descargar el PDF. Inténtalo de nuevo."; }
+    });
+  </script>
+  <script src="../javascript/main.js?v=20261230-1"></script>
+</body>
+</html>

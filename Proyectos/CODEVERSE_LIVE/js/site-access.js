@@ -3,8 +3,8 @@
 // MultiSoftCreations
 
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-import { db } from "./firebase-config.js";
-import { getCurrentUser, hasValidAITunnelSession, onUserChanged } from "./auth.js";
+import { db } from "./firebase-config.js?v=20261230-1";
+import { getCurrentUser, hasValidAITunnelSession, onUserChanged } from "./auth.js?v=20261230-1";
 
 const DEFAULT = {
   globalLock: false,

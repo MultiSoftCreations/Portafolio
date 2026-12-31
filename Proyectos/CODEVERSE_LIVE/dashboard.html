@@ -2,12 +2,13 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
+  <script src="js/cache-version.js?v=20261230-1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Dashboard CODEVERSE — Progreso, proyectos y perfil." />
   <meta name="theme-color" content="#0a0a0f" />
   <link rel="icon" href="favicon.png" type="image/png" />
   <title>Dashboard — CODEVERSE</title>
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=20261230-1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -39,8 +40,8 @@
         <p class="page__eyebrow">Dashboard</p>
         <h1 class="page__title">Tu progreso</h1>
         <p class="page__desc">
-          Cursos, ejercicios, proyectos y habilidades demostradas.
-          Aquí verás el resumen cuando exista autenticación y guardado.
+          Tu cuenta de CODEVERSE ya está activa. Aquí se reunirá tu resumen
+          de cursos, ejercicios, proyectos y habilidades demostradas.
         </p>
       </div>
 
@@ -64,13 +65,18 @@
       </div>
 
       <div class="placeholder-card">
-        <span class="status">Requiere autenticación</span>
-        <h3>Perfil y progreso aún no disponibles</h3>
-        <p>
-          El dashboard se activará cuando exista registro de usuarios,
-          sistema de proyectos y seguimiento de avance (etapas 1 y 4 del roadmap).
+        <span class="status" id="dashboard-session-status">Sesión activa</span>
+        <h3 id="dashboard-session-title">Tu cuenta está lista</h3>
+        <p id="dashboard-session-detail">
+          El registro de usuarios ya funciona. El resumen detallado de perfil
+          y progreso sigue en desarrollo y aparecerá aquí cuando esté listo.
         </p>
-        <a href="live.html" class="btn btn--primary btn--sm">Ir a LIVE</a>
+        <p style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+          <a href="academy.html" class="btn btn--primary btn--sm">Ir a Academia</a>
+          <a href="live.html" class="btn btn--ghost btn--sm">Ir a LIVE</a>
+          <button type="button" id="dashboard-logout" class="btn btn--ghost btn--sm" hidden>Cerrar sesión</button>
+          <a href="login.html" id="dashboard-login" class="btn btn--ghost btn--sm" hidden>Iniciar sesión</a>
+        </p>
       </div>
     </div>
   </main>
@@ -99,9 +105,54 @@
     </div>
   </footer>
     <script type="module">
-    import { protectPage } from "./js/auth-guard.js";
-    protectPage({ allowAI: true });
+    import { protectPage } from "./js/auth-guard.js?v=20261230-1";
+    import { logout, maskEmail, onUserChanged, hasValidAITunnelSession, clearAITunnelSession } from "./js/auth.js?v=20261230-1";
+
+    const statusEl = document.getElementById("dashboard-session-status");
+    const titleEl = document.getElementById("dashboard-session-title");
+    const detailEl = document.getElementById("dashboard-session-detail");
+    const logoutBtn = document.getElementById("dashboard-logout");
+    const loginLink = document.getElementById("dashboard-login");
+
+    protectPage({ allowAI: true }).then((session) => {
+      if (session?.type === "ai_tunnel") {
+        statusEl.textContent = "Sesión de acceso temporal";
+        titleEl.textContent = "Estás explorando CODEVERSE";
+        detailEl.textContent = "Esta sesión temporal no guarda progreso en una cuenta. Inicia sesión para usar tu perfil.";
+        logoutBtn.hidden = false;
+        loginLink.hidden = false;
+      }
+    });
+
+    onUserChanged((user) => {
+      if (!user) {
+        if (!hasValidAITunnelSession()) {
+          statusEl.textContent = "Sin sesión";
+          titleEl.textContent = "Inicia sesión para continuar";
+          detailEl.textContent = "Tu cuenta guarda tu acceso a Academia, LIVE y Comunidad.";
+          logoutBtn.hidden = true;
+          loginLink.hidden = false;
+        }
+        return;
+      }
+      statusEl.textContent = user.emailVerified ? "Cuenta verificada" : "Cuenta activa";
+      titleEl.textContent = "Sesión iniciada";
+      detailEl.textContent = "Cuenta: " + maskEmail(user.email || "") + ". El resumen detallado de progreso sigue en desarrollo.";
+      logoutBtn.hidden = false;
+      loginLink.hidden = true;
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      logoutBtn.disabled = true;
+      try {
+        clearAITunnelSession();
+        await logout();
+      } catch (_) {
+        // Si no había sesión de Firebase, basta limpiar la temporal.
+      }
+      window.location.replace("login.html");
+    });
   </script>
-<script src="js/main.js"></script>
+<script src="js/main.js?v=20261230-1"></script>
 </body>
 </html>

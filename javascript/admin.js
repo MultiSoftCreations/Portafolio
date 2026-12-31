@@ -22,7 +22,7 @@ import {
   isAdminEmail,
   RANGOS,
   rangoLabel,
-} from "./firebase.js";
+} from "./firebase.js?v=20261230-1";
 
 const loginView = document.getElementById("login-view");
 const panelView = document.getElementById("panel-view");
@@ -262,6 +262,7 @@ const FORUM_DEPTS = [
 async function computeVisibleUidsAdmin(thread) {
   const depts = [thread.originDept, ...(thread.targetDepts || [])].filter(Boolean);
   const uids = new Set();
+  let failed = false;
   await Promise.all(
     [...new Set(depts)].map(async (dept) => {
       try {
@@ -271,9 +272,12 @@ async function computeVisibleUidsAdmin(thread) {
         snap.forEach((m) => {
           if (m.data().uid) uids.add(m.data().uid);
         });
-      } catch (_) {}
+      } catch (_) {
+        failed = true;
+      }
     })
   );
+  if (failed) return null;
   if (thread.createdBy) uids.add(thread.createdBy);
   return Array.from(uids).sort();
 }
@@ -291,8 +295,9 @@ async function resyncVisibleUidsAdmin(deptIds) {
       const correct = await computeVisibleUidsAdmin(data);
       const current = [...(data.visibleUids || [])].sort();
       const same =
-        current.length === correct.length &&
-        current.every((v, i) => v === correct[i]);
+        !correct ||
+        (current.length === correct.length &&
+          current.every((v, i) => v === correct[i]));
       if (!same) {
         await updateDoc(doc(db, "forum_threads", t.id), {
           visibleUids: correct,

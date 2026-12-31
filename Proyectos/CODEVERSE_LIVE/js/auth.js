@@ -27,7 +27,7 @@ import {
   limit
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-import { auth, db } from "./firebase-config.js";
+import { auth, db } from "./firebase-config.js?v=20261230-1";
 
 // Correos con privilegios de administrador (pueden generar códigos para IAs)
 const ADMIN_EMAILS = [

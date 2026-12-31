@@ -24,7 +24,7 @@ import {
   signOut,
   onAuthStateChanged,
   isAdminEmail,
-} from "./firebase.js";
+} from "./firebase.js?v=20261230-1";
 
 const DEPTS = [
   { id: "codigo", label: "Código" },
@@ -191,6 +191,7 @@ function selectDept(id) {
   });
   showListView();
   loadCurrentView();
+  refreshUnreadBadges();
   if (STATE.isAdmin) show($("admin-dept-section"));
   else hide($("admin-dept-section"));
 }
@@ -517,6 +518,7 @@ async function submitNewThread(e) {
       tags,
       status: "abierto",
       createdBy: STATE.user.uid,
+      lastActorUid: STATE.user.uid,
       createdAt: serverTimestamp(),
       lastActivity: serverTimestamp(),
       messageCount: 1,
@@ -583,6 +585,7 @@ async function onStatusChange() {
     await updateDoc(doc(db, "forum_threads", STATE.currentThreadId), {
       status: newStatus,
       lastActivity: serverTimestamp(),
+      lastActorUid: STATE.user.uid,
     });
     openThread(STATE.currentThreadId);
   } catch (err) {
@@ -706,6 +709,7 @@ async function collectVisibleUids(deptIds) {
 async function computeVisibleUids(thread, source) {
   const depts = [thread.originDept, ...(thread.targetDepts || [])].filter(Boolean);
   const uids = new Set();
+  let failed = false;
   await Promise.all(
     [...new Set(depts)].map(async (dept) => {
       try {
@@ -715,9 +719,13 @@ async function computeVisibleUids(thread, source) {
         snap.forEach((s) => {
           if (s.data().uid) uids.add(s.data().uid);
         });
-      } catch (_) {}
+      } catch (_) {
+        failed = true;
+      }
     })
   );
+  // Si una consulta falla, no recortar visibleUids con datos parciales.
+  if (failed) return null;
   if (thread.createdBy) uids.add(thread.createdBy);
   return Array.from(uids).sort();
 }
@@ -739,7 +747,7 @@ async function migrateThreadVisibility() {
     for (const t of snap.docs) {
       const data = t.data();
       const correct = await computeVisibleUids(data, "dept_members");
-      if (!sameUidSet(data.visibleUids, correct)) {
+      if (correct && !sameUidSet(data.visibleUids, correct)) {
         await updateDoc(doc(db, "forum_threads", t.id), { visibleUids: correct }).catch(() => {});
       }
     }
@@ -760,7 +768,7 @@ async function resyncVisibleUidsForDepts(deptIds) {
       const involved = [data.originDept, ...(data.targetDepts || [])];
       if (!involved.some((d) => deptIds.includes(d))) continue;
       const correct = await computeVisibleUids(data, "dept_members");
-      if (!sameUidSet(data.visibleUids, correct)) {
+      if (correct && !sameUidSet(data.visibleUids, correct)) {
         await updateDoc(doc(db, "forum_threads", t.id), { visibleUids: correct }).catch(() => {});
       }
     }
@@ -794,12 +802,18 @@ async function refreshUnreadBadges() {
 
     for (const dept of STATE.myDepts) {
       let count = 0;
+      let inboxCount = 0;
       allThreads.forEach((d) => {
-        if (!(d.targetDepts || []).includes(dept)) return;
-        if (d.originDept === dept) return;
-        if (d.createdBy === STATE.user.uid) return;
-        const activity = d.lastActivity?.toMillis?.() || 0;
-        if (activity > (lastRead.get(d.id) || 0)) count += 1;
+        const involved = d.originDept === dept || (d.targetDepts || []).includes(dept);
+        if (!involved) return;
+        const activity = d.lastActivity?.toMillis?.() || d.createdAt?.toMillis?.() || 0;
+        if (activity <= (lastRead.get(d.id) || 0)) return;
+        // Hilos nuevos llevan lastActorUid: no contar mi propia actividad,
+        // pero sí respuestas de otros aunque yo haya creado el hilo.
+        const lastActor = d.lastActorUid || d.createdBy;
+        if (lastActor === STATE.user.uid) return;
+        count += 1;
+        if (d.originDept !== dept && (d.targetDepts || []).includes(dept)) inboxCount += 1;
       });
       const badge = document.querySelector(`[data-unread="${dept}"]`);
       if (badge) {
@@ -809,8 +823,8 @@ async function refreshUnreadBadges() {
       if (dept === STATE.currentDept) {
         const inboxBadge = $("inbox-unread");
         if (inboxBadge) {
-          inboxBadge.textContent = String(count);
-          inboxBadge.classList.toggle("hidden", count === 0);
+          inboxBadge.textContent = String(inboxCount);
+          inboxBadge.classList.toggle("hidden", inboxCount === 0);
         }
       }
     }
@@ -871,9 +885,15 @@ async function submitAssign(e) {
     const perfilSnap = await getDoc(doc(db, "perfiles", uid)).catch(() => null);
     const perfil = perfilSnap?.exists() ? perfilSnap.data() : {};
     const oldDepts = Array.isArray(perfil.departments) ? perfil.departments : [];
-    await updateDoc(doc(db, "perfiles", uid), {
-      departments: depts,
-    });
+    await setDoc(
+      doc(db, "perfiles", uid),
+      {
+        username,
+        displayName: perfil.displayName || perfil.nombre || username,
+        departments: depts,
+      },
+      { merge: true }
+    );
     await syncDeptMembersFor(
       uid,
       username,

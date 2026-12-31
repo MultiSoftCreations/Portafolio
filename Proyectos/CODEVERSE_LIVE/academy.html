@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <script src="js/cache-version.js"></script>
+  <script src="js/cache-version.js?v=20261230-1"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Academia CODEVERSE — Cursos y ejercicios de programación." />
   <meta name="theme-color" content="#0a0a0f" />
   <link rel="icon" href="favicon.png" type="image/png" />
   <title>Academia — CODEVERSE</title>
-  <link rel="stylesheet" href="css/styles.css" />
-  <link rel="stylesheet" href="css/courses.css" />
+  <link rel="stylesheet" href="css/styles.css?v=20261230-1" />
+  <link rel="stylesheet" href="css/courses.css?v=20261230-1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -115,16 +115,16 @@
   </footer>
 
   <script type="module">
-    import { protectPage } from "./js/auth-guard.js";
-    import { loadCourse, loadProgress, isLessonUnlocked, isLessonCompleted, courseFolder, levelProgress } from "./js/courses.js";
-    import { evaluateAccess, showAccessBlock } from "./js/site-access.js";
+    import { protectPage } from "./js/auth-guard.js?v=20261230-1";
+    import { loadCourse, loadProgress, isLessonUnlocked, isLessonCompleted, courseFolder, levelProgress } from "./js/courses.js?v=20261230-1";
+    import { evaluateAccess, showAccessBlock } from "./js/site-access.js?v=20261230-1";
 
     // Economía OPCIONAL: nunca tumba el listado de cursos si falta el archivo
     let eco = null;
     async function loadEconomy() {
       if (eco) return eco;
       try {
-        eco = await import("./js/economy.js");
+        eco = await import("./js/economy.js?v=20261230-1");
       } catch (err) {
         console.warn("[CODEVERSE] Economía no disponible:", err);
         eco = null;
@@ -398,6 +398,6 @@
     }
   </script>
   </script>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261230-1"></script>
 </body>
 </html>

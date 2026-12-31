@@ -1,6 +1,6 @@
 {
-  "version": "1.14.2",
+  "version": "1.14.3",
   "name": "CODEVERSE LIVE",
-  "updatedAt": "2026-12-12",
-  "notes": "Parche cuenta real: verificación en comentarios+reenvío; dashboard/logout; Space piloto+sesión correo; hora local comentarios"
+  "updatedAt": "2026-12-30",
+  "notes": "Dashboard con sesión y cerrar sesión; rutas de scripts versionadas contra caché"
 }
