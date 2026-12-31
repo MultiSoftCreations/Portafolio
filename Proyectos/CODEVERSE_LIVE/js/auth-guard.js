@@ -1,8 +1,8 @@
 // CODEVERSE — Auth Guard + acceso / mantenimiento
 // MultiSoftCreations
 
-import { onUserChanged, hasValidAITunnelSession } from "./auth.js";
-import { gatePage } from "./site-access.js";
+import { onUserChanged, hasValidAITunnelSession } from "./auth.js?v=20261230-1";
+import { gatePage } from "./site-access.js?v=20261230-1";
 
 /**
  * Protege la página actual.

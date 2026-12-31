@@ -1,4 +1,4 @@
-import { db, collection, addDoc, serverTimestamp } from "./firebase.js";
+import { db, collection, addDoc, serverTimestamp } from "./firebase.js?v=20261230-1";
 
 const form = document.getElementById("contact-form");
 const statusEl = document.getElementById("form-status");

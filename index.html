@@ -7,8 +7,8 @@
   <meta name="author" content="Ricardo Torres">
   <title>Ricardo Torres | MultiSoftCreations™</title>
   <link rel="icon" type="image/png" href="assets/img/logo-icon.png">
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/styles.css?v=20261230-1">
+  <link rel="stylesheet" href="css/responsive.css?v=20261230-1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -30,6 +30,7 @@
         <ul>
           <li><a href="index.html" class="active">Inicio</a></li>
           <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#logros">Logros</a></li>
           <li><a href="html/proyectos.html">Proyectos</a></li>
           <li><a href="#servicios">Servicios</a></li>
           <li><a href="html/contacto.html">Contacto</a></li>
@@ -96,6 +97,28 @@
       </div>
     </section>
 
+    <section class="section achievements" id="logros">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Logros y certificaciones</h2>
+        </div>
+        <article class="highlight-card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;align-items:center;">
+          <a href="html/certificado-python.html" aria-label="Ver certificado Professional Certificate en Python Development">
+            <img id="certificado-python-img" alt="Certificado Professional Certificate en Python Development de Ricardo Torres Galvez, emitido por Mimo" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block;">
+          </a>
+          <div>
+            <span class="highlight-icon">Mimo · 2026</span>
+            <h3>Professional Certificate en Python Development</h3>
+            <p>Certificación obtenida por Ricardo Torres Galvez el 7 de diciembre de 2026. Incluye conceptos centrales de Python, paradigmas funcional y orientado a objetos, módulos, APIs e introducción al desarrollo con inteligencia artificial.</p>
+            <p style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1rem;">
+              <a href="html/certificado-python.html" class="btn btn-primary">Ver certificado</a>
+              <a href="https://www.virtualbadge.io/certificate-validator?credential=f774d29b-9f7f-42a5-9fe3-734cb0e4b86f" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Validar credencial</a>
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section class="section projects-preview" id="proyectos">
       <div class="container">
         <div class="section-header">
@@ -143,7 +166,13 @@
     </div>
   </footer>
 
-  <script src="javascript/main.js"></script>
-  <script src="javascript/projects.js"></script>
+  <script>
+    fetch("assets/certificados/certificado-python-mimo.webp.b64?v=20261230-1")
+      .then((r) => { if (!r.ok) throw new Error("certificado"); return r.text(); })
+      .then((b64) => { document.getElementById("certificado-python-img").src = "data:image/webp;base64," + b64.trim(); })
+      .catch(() => {});
+  </script>
+  <script src="javascript/main.js?v=20261230-1"></script>
+  <script src="javascript/projects.js?v=20261230-1"></script>
 </body>
 </html>
